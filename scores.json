@@ -1,0 +1,7855 @@
+{
+  "targets": {
+    "shackleton": {
+      "name": "Shackleton Crater",
+      "body": "Moon",
+      "weights": {
+        "topography": 0.35,
+        "thermal": 0.3,
+        "dryness": 0.2,
+        "vegetation": 0.15
+      },
+      "directions": {
+        "topography": 1,
+        "thermal": -1,
+        "dryness": -1,
+        "vegetation": -1
+      }
+    },
+    "jezero": {
+      "name": "Jezero Crater",
+      "body": "Mars",
+      "weights": {
+        "topography": 0.3,
+        "dryness": 0.35,
+        "vegetation": 0.2,
+        "thermal": 0.15
+      },
+      "directions": {
+        "topography": -1,
+        "dryness": -1,
+        "vegetation": -1,
+        "thermal": -1
+      }
+    },
+    "gale": {
+      "name": "Gale Crater",
+      "body": "Mars",
+      "weights": {
+        "dryness": 0.4,
+        "vegetation": 0.3,
+        "thermal": 0.3
+      },
+      "directions": {
+        "dryness": -1,
+        "vegetation": -1,
+        "thermal": -1
+      }
+    },
+    "tranquillitatis": {
+      "name": "Mare Tranquillitatis (Apollo 11)",
+      "body": "Moon",
+      "weights": {
+        "topography": 0.4,
+        "dryness": 0.3,
+        "vegetation": 0.3
+      },
+      "directions": {
+        "topography": -1,
+        "dryness": -1,
+        "vegetation": -1
+      }
+    },
+    "meridiani": {
+      "name": "Meridiani Planum (Opportunity)",
+      "body": "Mars",
+      "weights": {
+        "topography": 0.4,
+        "dryness": 0.3,
+        "vegetation": 0.3
+      },
+      "directions": {
+        "topography": -1,
+        "dryness": -1,
+        "vegetation": -1
+      }
+    }
+  },
+  "results": {
+    "shackleton": [
+      {
+        "site": "Atacama Desert, Chile",
+        "kind": "known",
+        "lat": -24.5,
+        "lon": -69.25,
+        "score": 0.909,
+        "topography": 0.892,
+        "thermal": 0.925,
+        "dryness": 0.897,
+        "vegetation": 0.933,
+        "rank": 1
+      },
+      {
+        "site": "Wadi Rum, Jordan",
+        "kind": "known",
+        "lat": 29.574,
+        "lon": 35.422,
+        "score": 0.84,
+        "topography": 0.979,
+        "thermal": 0.828,
+        "dryness": 0.854,
+        "vegetation": 0.518,
+        "rank": 2
+      },
+      {
+        "site": "cell 28.5,34.5",
+        "kind": "grid",
+        "lat": 28.5,
+        "lon": 34.5,
+        "score": 0.833,
+        "topography": 0.914,
+        "thermal": 0.675,
+        "dryness": 0.951,
+        "vegetation": 0.804,
+        "rank": 3
+      },
+      {
+        "site": "Svalbard, Norway",
+        "kind": "known",
+        "lat": 78.223,
+        "lon": 15.627,
+        "score": 0.816,
+        "topography": 0.993,
+        "thermal": 0.996,
+        "dryness": 0.108,
+        "vegetation": 0.985,
+        "rank": 4
+      },
+      {
+        "site": "Haughton Crater, Canada",
+        "kind": "known",
+        "lat": 75.38,
+        "lon": -89.88,
+        "score": 0.816,
+        "topography": 0.817,
+        "thermal": 0.998,
+        "dryness": 0.407,
+        "vegetation": 0.993,
+        "rank": 5
+      },
+      {
+        "site": "Laguna Negra, Chile",
+        "kind": "known",
+        "lat": -33.65,
+        "lon": -70.13,
+        "score": 0.807,
+        "topography": 1.0,
+        "thermal": 0.989,
+        "dryness": 0.069,
+        "vegetation": 0.978,
+        "rank": 6
+      },
+      {
+        "site": "cell 28.5,35.5",
+        "kind": "grid",
+        "lat": 28.5,
+        "lon": 35.5,
+        "score": 0.799,
+        "topography": 0.908,
+        "thermal": 0.669,
+        "dryness": 0.869,
+        "vegetation": 0.708,
+        "rank": 7
+      },
+      {
+        "site": "cell 29.5,35.5",
+        "kind": "grid",
+        "lat": 29.5,
+        "lon": 35.5,
+        "score": 0.789,
+        "topography": 0.858,
+        "thermal": 0.811,
+        "dryness": 0.832,
+        "vegetation": 0.527,
+        "rank": 8
+      },
+      {
+        "site": "cell 27.5,36.5",
+        "kind": "grid",
+        "lat": 27.5,
+        "lon": 36.5,
+        "score": 0.77,
+        "topography": 0.888,
+        "thermal": 0.557,
+        "dryness": 0.912,
+        "vegetation": 0.729,
+        "rank": 9
+      },
+      {
+        "site": "Mauna Loa, Hawaii",
+        "kind": "known",
+        "lat": 19.48,
+        "lon": -155.592,
+        "score": 0.766,
+        "topography": 0.94,
+        "thermal": 0.961,
+        "dryness": 0.0,
+        "vegetation": 0.991,
+        "rank": 10
+      }
+    ],
+    "jezero": [
+      {
+        "site": "cell 23.5,36.5",
+        "kind": "grid",
+        "lat": 23.5,
+        "lon": 36.5,
+        "score": 0.926,
+        "topography": 0.989,
+        "dryness": 0.938,
+        "vegetation": 0.994,
+        "thermal": 0.679,
+        "rank": 1
+      },
+      {
+        "site": "cell 26.5,35.5",
+        "kind": "grid",
+        "lat": 26.5,
+        "lon": 35.5,
+        "score": 0.897,
+        "topography": 0.985,
+        "dryness": 0.968,
+        "vegetation": 0.905,
+        "thermal": 0.542,
+        "rank": 2
+      },
+      {
+        "site": "cell 27.5,34.5",
+        "kind": "grid",
+        "lat": 27.5,
+        "lon": 34.5,
+        "score": 0.823,
+        "topography": 0.834,
+        "dryness": 0.931,
+        "vegetation": 0.841,
+        "thermal": 0.529,
+        "rank": 3
+      },
+      {
+        "site": "cell 22.5,38.5",
+        "kind": "grid",
+        "lat": 22.5,
+        "lon": 38.5,
+        "score": 0.817,
+        "topography": 0.978,
+        "dryness": 0.837,
+        "vegetation": 0.979,
+        "thermal": 0.23,
+        "rank": 4
+      },
+      {
+        "site": "cell 23.5,42.5",
+        "kind": "grid",
+        "lat": 23.5,
+        "lon": 42.5,
+        "score": 0.811,
+        "topography": 0.815,
+        "dryness": 0.856,
+        "vegetation": 0.923,
+        "thermal": 0.548,
+        "rank": 5
+      },
+      {
+        "site": "cell 26.5,34.5",
+        "kind": "grid",
+        "lat": 26.5,
+        "lon": 34.5,
+        "score": 0.81,
+        "topography": 0.809,
+        "dryness": 0.936,
+        "vegetation": 0.946,
+        "thermal": 0.333,
+        "rank": 6
+      },
+      {
+        "site": "cell 21.5,38.5",
+        "kind": "grid",
+        "lat": 21.5,
+        "lon": 38.5,
+        "score": 0.799,
+        "topography": 0.993,
+        "dryness": 0.641,
+        "vegetation": 0.989,
+        "thermal": 0.525,
+        "rank": 7
+      },
+      {
+        "site": "cell 25.5,36.5",
+        "kind": "grid",
+        "lat": 25.5,
+        "lon": 36.5,
+        "score": 0.799,
+        "topography": 0.959,
+        "dryness": 0.766,
+        "vegetation": 0.981,
+        "thermal": 0.31,
+        "rank": 8
+      },
+      {
+        "site": "cell 24.5,49.5",
+        "kind": "grid",
+        "lat": 24.5,
+        "lon": 49.5,
+        "score": 0.792,
+        "topography": 0.794,
+        "dryness": 0.976,
+        "vegetation": 0.686,
+        "thermal": 0.503,
+        "rank": 9
+      },
+      {
+        "site": "cell 19.5,56.5",
+        "kind": "grid",
+        "lat": 19.5,
+        "lon": 56.5,
+        "score": 0.79,
+        "topography": 0.903,
+        "dryness": 0.978,
+        "vegetation": 0.572,
+        "thermal": 0.417,
+        "rank": 10
+      }
+    ],
+    "gale": [
+      {
+        "site": "Atacama Desert, Chile",
+        "kind": "known",
+        "lat": -24.5,
+        "lon": -69.25,
+        "score": 0.916,
+        "dryness": 0.897,
+        "vegetation": 0.933,
+        "thermal": 0.925,
+        "rank": 1
+      },
+      {
+        "site": "cell 23.5,36.5",
+        "kind": "grid",
+        "lat": 23.5,
+        "lon": 36.5,
+        "score": 0.877,
+        "dryness": 0.938,
+        "vegetation": 0.994,
+        "thermal": 0.679,
+        "rank": 2
+      },
+      {
+        "site": "cell 28.5,34.5",
+        "kind": "grid",
+        "lat": 28.5,
+        "lon": 34.5,
+        "score": 0.824,
+        "dryness": 0.951,
+        "vegetation": 0.804,
+        "thermal": 0.675,
+        "rank": 3
+      },
+      {
+        "site": "cell 26.5,35.5",
+        "kind": "grid",
+        "lat": 26.5,
+        "lon": 35.5,
+        "score": 0.821,
+        "dryness": 0.968,
+        "vegetation": 0.905,
+        "thermal": 0.542,
+        "rank": 4
+      },
+      {
+        "site": "cell 23.5,42.5",
+        "kind": "grid",
+        "lat": 23.5,
+        "lon": 42.5,
+        "score": 0.784,
+        "dryness": 0.856,
+        "vegetation": 0.923,
+        "thermal": 0.548,
+        "rank": 5
+      },
+      {
+        "site": "cell 27.5,34.5",
+        "kind": "grid",
+        "lat": 27.5,
+        "lon": 34.5,
+        "score": 0.783,
+        "dryness": 0.931,
+        "vegetation": 0.841,
+        "thermal": 0.529,
+        "rank": 6
+      },
+      {
+        "site": "cell 24.5,35.5",
+        "kind": "grid",
+        "lat": 24.5,
+        "lon": 35.5,
+        "score": 0.771,
+        "dryness": 0.959,
+        "vegetation": 0.974,
+        "thermal": 0.318,
+        "rank": 7
+      },
+      {
+        "site": "cell 25.5,34.5",
+        "kind": "grid",
+        "lat": 25.5,
+        "lon": 34.5,
+        "score": 0.77,
+        "dryness": 0.979,
+        "vegetation": 0.959,
+        "thermal": 0.301,
+        "rank": 8
+      },
+      {
+        "site": "cell 28.5,35.5",
+        "kind": "grid",
+        "lat": 28.5,
+        "lon": 35.5,
+        "score": 0.761,
+        "dryness": 0.869,
+        "vegetation": 0.708,
+        "thermal": 0.669,
+        "rank": 9
+      },
+      {
+        "site": "Haughton Crater, Canada",
+        "kind": "known",
+        "lat": 75.38,
+        "lon": -89.88,
+        "score": 0.76,
+        "dryness": 0.407,
+        "vegetation": 0.993,
+        "thermal": 0.998,
+        "rank": 10
+      }
+    ],
+    "tranquillitatis": [
+      {
+        "site": "cell 23.5,36.5",
+        "kind": "grid",
+        "lat": 23.5,
+        "lon": 36.5,
+        "score": 0.975,
+        "topography": 0.989,
+        "dryness": 0.938,
+        "vegetation": 0.994,
+        "rank": 1
+      },
+      {
+        "site": "cell 26.5,35.5",
+        "kind": "grid",
+        "lat": 26.5,
+        "lon": 35.5,
+        "score": 0.956,
+        "topography": 0.985,
+        "dryness": 0.968,
+        "vegetation": 0.905,
+        "rank": 2
+      },
+      {
+        "site": "cell 22.5,38.5",
+        "kind": "grid",
+        "lat": 22.5,
+        "lon": 38.5,
+        "score": 0.936,
+        "topography": 0.978,
+        "dryness": 0.837,
+        "vegetation": 0.979,
+        "rank": 3
+      },
+      {
+        "site": "cell 25.5,36.5",
+        "kind": "grid",
+        "lat": 25.5,
+        "lon": 36.5,
+        "score": 0.908,
+        "topography": 0.959,
+        "dryness": 0.766,
+        "vegetation": 0.981,
+        "rank": 4
+      },
+      {
+        "site": "cell 26.5,34.5",
+        "kind": "grid",
+        "lat": 26.5,
+        "lon": 34.5,
+        "score": 0.888,
+        "topography": 0.809,
+        "dryness": 0.936,
+        "vegetation": 0.946,
+        "rank": 5
+      },
+      {
+        "site": "cell 21.5,38.5",
+        "kind": "grid",
+        "lat": 21.5,
+        "lon": 38.5,
+        "score": 0.886,
+        "topography": 0.993,
+        "dryness": 0.641,
+        "vegetation": 0.989,
+        "rank": 6
+      },
+      {
+        "site": "cell 21.5,57.5",
+        "kind": "grid",
+        "lat": 21.5,
+        "lon": 57.5,
+        "score": 0.884,
+        "topography": 0.849,
+        "dryness": 0.955,
+        "vegetation": 0.862,
+        "rank": 7
+      },
+      {
+        "site": "cell 21.5,56.5",
+        "kind": "grid",
+        "lat": 21.5,
+        "lon": 56.5,
+        "score": 0.881,
+        "topography": 0.845,
+        "dryness": 0.981,
+        "vegetation": 0.83,
+        "rank": 8
+      },
+      {
+        "site": "cell 27.5,34.5",
+        "kind": "grid",
+        "lat": 27.5,
+        "lon": 34.5,
+        "score": 0.865,
+        "topography": 0.834,
+        "dryness": 0.931,
+        "vegetation": 0.841,
+        "rank": 9
+      },
+      {
+        "site": "cell 23.5,42.5",
+        "kind": "grid",
+        "lat": 23.5,
+        "lon": 42.5,
+        "score": 0.86,
+        "topography": 0.815,
+        "dryness": 0.856,
+        "vegetation": 0.923,
+        "rank": 10
+      }
+    ],
+    "meridiani": [
+      {
+        "site": "cell 23.5,36.5",
+        "kind": "grid",
+        "lat": 23.5,
+        "lon": 36.5,
+        "score": 0.975,
+        "topography": 0.989,
+        "dryness": 0.938,
+        "vegetation": 0.994,
+        "rank": 1
+      },
+      {
+        "site": "cell 26.5,35.5",
+        "kind": "grid",
+        "lat": 26.5,
+        "lon": 35.5,
+        "score": 0.956,
+        "topography": 0.985,
+        "dryness": 0.968,
+        "vegetation": 0.905,
+        "rank": 2
+      },
+      {
+        "site": "cell 22.5,38.5",
+        "kind": "grid",
+        "lat": 22.5,
+        "lon": 38.5,
+        "score": 0.936,
+        "topography": 0.978,
+        "dryness": 0.837,
+        "vegetation": 0.979,
+        "rank": 3
+      },
+      {
+        "site": "cell 25.5,36.5",
+        "kind": "grid",
+        "lat": 25.5,
+        "lon": 36.5,
+        "score": 0.908,
+        "topography": 0.959,
+        "dryness": 0.766,
+        "vegetation": 0.981,
+        "rank": 4
+      },
+      {
+        "site": "cell 26.5,34.5",
+        "kind": "grid",
+        "lat": 26.5,
+        "lon": 34.5,
+        "score": 0.888,
+        "topography": 0.809,
+        "dryness": 0.936,
+        "vegetation": 0.946,
+        "rank": 5
+      },
+      {
+        "site": "cell 21.5,38.5",
+        "kind": "grid",
+        "lat": 21.5,
+        "lon": 38.5,
+        "score": 0.886,
+        "topography": 0.993,
+        "dryness": 0.641,
+        "vegetation": 0.989,
+        "rank": 6
+      },
+      {
+        "site": "cell 21.5,57.5",
+        "kind": "grid",
+        "lat": 21.5,
+        "lon": 57.5,
+        "score": 0.884,
+        "topography": 0.849,
+        "dryness": 0.955,
+        "vegetation": 0.862,
+        "rank": 7
+      },
+      {
+        "site": "cell 21.5,56.5",
+        "kind": "grid",
+        "lat": 21.5,
+        "lon": 56.5,
+        "score": 0.881,
+        "topography": 0.845,
+        "dryness": 0.981,
+        "vegetation": 0.83,
+        "rank": 8
+      },
+      {
+        "site": "cell 27.5,34.5",
+        "kind": "grid",
+        "lat": 27.5,
+        "lon": 34.5,
+        "score": 0.865,
+        "topography": 0.834,
+        "dryness": 0.931,
+        "vegetation": 0.841,
+        "rank": 9
+      },
+      {
+        "site": "cell 23.5,42.5",
+        "kind": "grid",
+        "lat": 23.5,
+        "lon": 42.5,
+        "score": 0.86,
+        "topography": 0.815,
+        "dryness": 0.856,
+        "vegetation": 0.923,
+        "rank": 10
+      }
+    ]
+  },
+  "known_ranks": {
+    "shackleton": [
+      {
+        "site": "Atacama Desert, Chile",
+        "rank": 1,
+        "score": 0.909
+      },
+      {
+        "site": "Wadi Rum, Jordan",
+        "rank": 2,
+        "score": 0.84
+      },
+      {
+        "site": "Svalbard, Norway",
+        "rank": 4,
+        "score": 0.816
+      },
+      {
+        "site": "Haughton Crater, Canada",
+        "rank": 5,
+        "score": 0.816
+      },
+      {
+        "site": "Laguna Negra, Chile",
+        "rank": 6,
+        "score": 0.807
+      },
+      {
+        "site": "Mauna Loa, Hawaii",
+        "rank": 10,
+        "score": 0.766
+      },
+      {
+        "site": "Death Valley, USA",
+        "rank": 23,
+        "score": 0.724
+      },
+      {
+        "site": "Icelandic Volcanic Fields, Iceland",
+        "rank": 35,
+        "score": 0.696
+      },
+      {
+        "site": "Mojave Desert, USA",
+        "rank": 36,
+        "score": 0.695
+      },
+      {
+        "site": "Namib Desert, Namibia",
+        "rank": 39,
+        "score": 0.693
+      },
+      {
+        "site": "Moab, Utah, USA",
+        "rank": 47,
+        "score": 0.678
+      },
+      {
+        "site": "Cinder Lake Crater Field, USA",
+        "rank": 64,
+        "score": 0.661
+      },
+      {
+        "site": "San Rafael Swell, Utah, USA",
+        "rank": 76,
+        "score": 0.648
+      },
+      {
+        "site": "Sunset Crater, Arizona, USA",
+        "rank": 89,
+        "score": 0.632
+      },
+      {
+        "site": "Lake Salda, Turkey",
+        "rank": 98,
+        "score": 0.626
+      },
+      {
+        "site": "Lanzarote, Spain",
+        "rank": 119,
+        "score": 0.607
+      },
+      {
+        "site": "Yellowstone, USA",
+        "rank": 124,
+        "score": 0.604
+      },
+      {
+        "site": "Hopi Buttes, Arizona, USA",
+        "rank": 126,
+        "score": 0.601
+      },
+      {
+        "site": "Verde Valley, Arizona, USA",
+        "rank": 127,
+        "score": 0.601
+      },
+      {
+        "site": "Lava Beds National Monument, USA",
+        "rank": 129,
+        "score": 0.599
+      },
+      {
+        "site": "Rio Tinto, Spain",
+        "rank": 134,
+        "score": 0.594
+      },
+      {
+        "site": "SP Mountain, Arizona, USA",
+        "rank": 141,
+        "score": 0.588
+      },
+      {
+        "site": "Black Point Lava Flow, Arizona, USA",
+        "rank": 183,
+        "score": 0.567
+      },
+      {
+        "site": "Qaidam Basin, China",
+        "rank": 231,
+        "score": 0.529
+      },
+      {
+        "site": "Kīlauea Volcano, Hawaii, USA",
+        "rank": 237,
+        "score": 0.526
+      },
+      {
+        "site": "Sudbury Impact Structure, Canada",
+        "rank": 273,
+        "score": 0.498
+      },
+      {
+        "site": "Meteor Crater, Arizona, USA",
+        "rank": 313,
+        "score": 0.478
+      },
+      {
+        "site": "Ries Crater, Germany",
+        "rank": 358,
+        "score": 0.448
+      },
+      {
+        "site": "Lonar Crater, India",
+        "rank": 443,
+        "score": 0.378
+      },
+      {
+        "site": "Pilbara Craton, Australia",
+        "rank": 492,
+        "score": 0.302
+      },
+      {
+        "site": "Dallol, Ethiopia",
+        "rank": 513,
+        "score": 0.23
+      }
+    ],
+    "jezero": [
+      {
+        "site": "Qaidam Basin, China",
+        "rank": 35,
+        "score": 0.736
+      },
+      {
+        "site": "Atacama Desert, Chile",
+        "rank": 77,
+        "score": 0.672
+      },
+      {
+        "site": "Death Valley, USA",
+        "rank": 200,
+        "score": 0.588
+      },
+      {
+        "site": "Haughton Crater, Canada",
+        "rank": 250,
+        "score": 0.546
+      },
+      {
+        "site": "Wadi Rum, Jordan",
+        "rank": 267,
+        "score": 0.533
+      },
+      {
+        "site": "Namib Desert, Namibia",
+        "rank": 286,
+        "score": 0.516
+      },
+      {
+        "site": "Dallol, Ethiopia",
+        "rank": 291,
+        "score": 0.513
+      },
+      {
+        "site": "Mojave Desert, USA",
+        "rank": 297,
+        "score": 0.51
+      },
+      {
+        "site": "Icelandic Volcanic Fields, Iceland",
+        "rank": 336,
+        "score": 0.453
+      },
+      {
+        "site": "Hopi Buttes, Arizona, USA",
+        "rank": 358,
+        "score": 0.42
+      },
+      {
+        "site": "Meteor Crater, Arizona, USA",
+        "rank": 362,
+        "score": 0.413
+      },
+      {
+        "site": "Black Point Lava Flow, Arizona, USA",
+        "rank": 367,
+        "score": 0.411
+      },
+      {
+        "site": "Svalbard, Norway",
+        "rank": 392,
+        "score": 0.387
+      },
+      {
+        "site": "San Rafael Swell, Utah, USA",
+        "rank": 393,
+        "score": 0.385
+      },
+      {
+        "site": "Laguna Negra, Chile",
+        "rank": 403,
+        "score": 0.368
+      },
+      {
+        "site": "Mauna Loa, Hawaii",
+        "rank": 408,
+        "score": 0.36
+      },
+      {
+        "site": "Lanzarote, Spain",
+        "rank": 414,
+        "score": 0.347
+      },
+      {
+        "site": "SP Mountain, Arizona, USA",
+        "rank": 421,
+        "score": 0.341
+      },
+      {
+        "site": "Ries Crater, Germany",
+        "rank": 429,
+        "score": 0.327
+      },
+      {
+        "site": "Lava Beds National Monument, USA",
+        "rank": 440,
+        "score": 0.304
+      },
+      {
+        "site": "Yellowstone, USA",
+        "rank": 442,
+        "score": 0.301
+      },
+      {
+        "site": "Sudbury Impact Structure, Canada",
+        "rank": 443,
+        "score": 0.296
+      },
+      {
+        "site": "Pilbara Craton, Australia",
+        "rank": 462,
+        "score": 0.275
+      },
+      {
+        "site": "Lonar Crater, India",
+        "rank": 464,
+        "score": 0.274
+      },
+      {
+        "site": "Verde Valley, Arizona, USA",
+        "rank": 472,
+        "score": 0.256
+      },
+      {
+        "site": "Sunset Crater, Arizona, USA",
+        "rank": 474,
+        "score": 0.252
+      },
+      {
+        "site": "Moab, Utah, USA",
+        "rank": 475,
+        "score": 0.251
+      },
+      {
+        "site": "Kīlauea Volcano, Hawaii, USA",
+        "rank": 485,
+        "score": 0.232
+      },
+      {
+        "site": "Lake Salda, Turkey",
+        "rank": 487,
+        "score": 0.225
+      },
+      {
+        "site": "Cinder Lake Crater Field, USA",
+        "rank": 499,
+        "score": 0.213
+      },
+      {
+        "site": "Rio Tinto, Spain",
+        "rank": 500,
+        "score": 0.209
+      }
+    ],
+    "gale": [
+      {
+        "site": "Atacama Desert, Chile",
+        "rank": 1,
+        "score": 0.916
+      },
+      {
+        "site": "Haughton Crater, Canada",
+        "rank": 10,
+        "score": 0.76
+      },
+      {
+        "site": "Wadi Rum, Jordan",
+        "rank": 26,
+        "score": 0.745
+      },
+      {
+        "site": "Death Valley, USA",
+        "rank": 33,
+        "score": 0.732
+      },
+      {
+        "site": "Qaidam Basin, China",
+        "rank": 43,
+        "score": 0.718
+      },
+      {
+        "site": "Mojave Desert, USA",
+        "rank": 121,
+        "score": 0.639
+      },
+      {
+        "site": "Svalbard, Norway",
+        "rank": 124,
+        "score": 0.638
+      },
+      {
+        "site": "Namib Desert, Namibia",
+        "rank": 133,
+        "score": 0.632
+      },
+      {
+        "site": "Laguna Negra, Chile",
+        "rank": 150,
+        "score": 0.618
+      },
+      {
+        "site": "Icelandic Volcanic Fields, Iceland",
+        "rank": 160,
+        "score": 0.61
+      },
+      {
+        "site": "Mauna Loa, Hawaii",
+        "rank": 188,
+        "score": 0.585
+      },
+      {
+        "site": "San Rafael Swell, Utah, USA",
+        "rank": 296,
+        "score": 0.49
+      },
+      {
+        "site": "Hopi Buttes, Arizona, USA",
+        "rank": 301,
+        "score": 0.484
+      },
+      {
+        "site": "Black Point Lava Flow, Arizona, USA",
+        "rank": 326,
+        "score": 0.458
+      },
+      {
+        "site": "Lanzarote, Spain",
+        "rank": 338,
+        "score": 0.441
+      },
+      {
+        "site": "SP Mountain, Arizona, USA",
+        "rank": 365,
+        "score": 0.413
+      },
+      {
+        "site": "Moab, Utah, USA",
+        "rank": 373,
+        "score": 0.402
+      },
+      {
+        "site": "Meteor Crater, Arizona, USA",
+        "rank": 381,
+        "score": 0.397
+      },
+      {
+        "site": "Lava Beds National Monument, USA",
+        "rank": 390,
+        "score": 0.388
+      },
+      {
+        "site": "Yellowstone, USA",
+        "rank": 391,
+        "score": 0.387
+      },
+      {
+        "site": "Sunset Crater, Arizona, USA",
+        "rank": 408,
+        "score": 0.369
+      },
+      {
+        "site": "Dallol, Ethiopia",
+        "rank": 416,
+        "score": 0.361
+      },
+      {
+        "site": "Cinder Lake Crater Field, USA",
+        "rank": 421,
+        "score": 0.356
+      },
+      {
+        "site": "Verde Valley, Arizona, USA",
+        "rank": 424,
+        "score": 0.352
+      },
+      {
+        "site": "Lake Salda, Turkey",
+        "rank": 429,
+        "score": 0.344
+      },
+      {
+        "site": "Sudbury Impact Structure, Canada",
+        "rank": 456,
+        "score": 0.313
+      },
+      {
+        "site": "Rio Tinto, Spain",
+        "rank": 458,
+        "score": 0.31
+      },
+      {
+        "site": "Ries Crater, Germany",
+        "rank": 467,
+        "score": 0.303
+      },
+      {
+        "site": "Kīlauea Volcano, Hawaii, USA",
+        "rank": 480,
+        "score": 0.282
+      },
+      {
+        "site": "Lonar Crater, India",
+        "rank": 506,
+        "score": 0.22
+      },
+      {
+        "site": "Pilbara Craton, Australia",
+        "rank": 513,
+        "score": 0.178
+      }
+    ],
+    "tranquillitatis": [
+      {
+        "site": "Qaidam Basin, China",
+        "rank": 41,
+        "score": 0.767
+      },
+      {
+        "site": "Dallol, Ethiopia",
+        "rank": 104,
+        "score": 0.686
+      },
+      {
+        "site": "Atacama Desert, Chile",
+        "rank": 203,
+        "score": 0.592
+      },
+      {
+        "site": "Death Valley, USA",
+        "rank": 230,
+        "score": 0.57
+      },
+      {
+        "site": "Haughton Crater, Canada",
+        "rank": 316,
+        "score": 0.493
+      },
+      {
+        "site": "Mojave Desert, USA",
+        "rank": 343,
+        "score": 0.453
+      },
+      {
+        "site": "Namib Desert, Namibia",
+        "rank": 355,
+        "score": 0.436
+      },
+      {
+        "site": "Icelandic Volcanic Fields, Iceland",
+        "rank": 357,
+        "score": 0.433
+      },
+      {
+        "site": "Wadi Rum, Jordan",
+        "rank": 366,
+        "score": 0.42
+      },
+      {
+        "site": "Meteor Crater, Arizona, USA",
+        "rank": 407,
+        "score": 0.339
+      },
+      {
+        "site": "Svalbard, Norway",
+        "rank": 413,
+        "score": 0.331
+      },
+      {
+        "site": "Black Point Lava Flow, Arizona, USA",
+        "rank": 417,
+        "score": 0.324
+      },
+      {
+        "site": "Mauna Loa, Hawaii",
+        "rank": 419,
+        "score": 0.321
+      },
+      {
+        "site": "Hopi Buttes, Arizona, USA",
+        "rank": 420,
+        "score": 0.315
+      },
+      {
+        "site": "Laguna Negra, Chile",
+        "rank": 421,
+        "score": 0.314
+      },
+      {
+        "site": "Pilbara Craton, Australia",
+        "rank": 437,
+        "score": 0.274
+      },
+      {
+        "site": "San Rafael Swell, Utah, USA",
+        "rank": 438,
+        "score": 0.271
+      },
+      {
+        "site": "Lanzarote, Spain",
+        "rank": 439,
+        "score": 0.267
+      },
+      {
+        "site": "Ries Crater, Germany",
+        "rank": 457,
+        "score": 0.236
+      },
+      {
+        "site": "SP Mountain, Arizona, USA",
+        "rank": 460,
+        "score": 0.232
+      },
+      {
+        "site": "Lonar Crater, India",
+        "rank": 464,
+        "score": 0.222
+      },
+      {
+        "site": "Sudbury Impact Structure, Canada",
+        "rank": 470,
+        "score": 0.194
+      },
+      {
+        "site": "Lava Beds National Monument, USA",
+        "rank": 476,
+        "score": 0.182
+      },
+      {
+        "site": "Yellowstone, USA",
+        "rank": 481,
+        "score": 0.172
+      },
+      {
+        "site": "Verde Valley, Arizona, USA",
+        "rank": 492,
+        "score": 0.131
+      },
+      {
+        "site": "Kīlauea Volcano, Hawaii, USA",
+        "rank": 495,
+        "score": 0.122
+      },
+      {
+        "site": "Sunset Crater, Arizona, USA",
+        "rank": 497,
+        "score": 0.118
+      },
+      {
+        "site": "Moab, Utah, USA",
+        "rank": 500,
+        "score": 0.113
+      },
+      {
+        "site": "Lake Salda, Turkey",
+        "rank": 508,
+        "score": 0.088
+      },
+      {
+        "site": "Rio Tinto, Spain",
+        "rank": 512,
+        "score": 0.081
+      },
+      {
+        "site": "Cinder Lake Crater Field, USA",
+        "rank": 519,
+        "score": 0.063
+      }
+    ],
+    "meridiani": [
+      {
+        "site": "Qaidam Basin, China",
+        "rank": 41,
+        "score": 0.767
+      },
+      {
+        "site": "Dallol, Ethiopia",
+        "rank": 104,
+        "score": 0.686
+      },
+      {
+        "site": "Atacama Desert, Chile",
+        "rank": 203,
+        "score": 0.592
+      },
+      {
+        "site": "Death Valley, USA",
+        "rank": 230,
+        "score": 0.57
+      },
+      {
+        "site": "Haughton Crater, Canada",
+        "rank": 316,
+        "score": 0.493
+      },
+      {
+        "site": "Mojave Desert, USA",
+        "rank": 343,
+        "score": 0.453
+      },
+      {
+        "site": "Namib Desert, Namibia",
+        "rank": 355,
+        "score": 0.436
+      },
+      {
+        "site": "Icelandic Volcanic Fields, Iceland",
+        "rank": 357,
+        "score": 0.433
+      },
+      {
+        "site": "Wadi Rum, Jordan",
+        "rank": 366,
+        "score": 0.42
+      },
+      {
+        "site": "Meteor Crater, Arizona, USA",
+        "rank": 407,
+        "score": 0.339
+      },
+      {
+        "site": "Svalbard, Norway",
+        "rank": 413,
+        "score": 0.331
+      },
+      {
+        "site": "Black Point Lava Flow, Arizona, USA",
+        "rank": 417,
+        "score": 0.324
+      },
+      {
+        "site": "Mauna Loa, Hawaii",
+        "rank": 419,
+        "score": 0.321
+      },
+      {
+        "site": "Hopi Buttes, Arizona, USA",
+        "rank": 420,
+        "score": 0.315
+      },
+      {
+        "site": "Laguna Negra, Chile",
+        "rank": 421,
+        "score": 0.314
+      },
+      {
+        "site": "Pilbara Craton, Australia",
+        "rank": 437,
+        "score": 0.274
+      },
+      {
+        "site": "San Rafael Swell, Utah, USA",
+        "rank": 438,
+        "score": 0.271
+      },
+      {
+        "site": "Lanzarote, Spain",
+        "rank": 439,
+        "score": 0.267
+      },
+      {
+        "site": "Ries Crater, Germany",
+        "rank": 457,
+        "score": 0.236
+      },
+      {
+        "site": "SP Mountain, Arizona, USA",
+        "rank": 460,
+        "score": 0.232
+      },
+      {
+        "site": "Lonar Crater, India",
+        "rank": 464,
+        "score": 0.222
+      },
+      {
+        "site": "Sudbury Impact Structure, Canada",
+        "rank": 470,
+        "score": 0.194
+      },
+      {
+        "site": "Lava Beds National Monument, USA",
+        "rank": 476,
+        "score": 0.182
+      },
+      {
+        "site": "Yellowstone, USA",
+        "rank": 481,
+        "score": 0.172
+      },
+      {
+        "site": "Verde Valley, Arizona, USA",
+        "rank": 492,
+        "score": 0.131
+      },
+      {
+        "site": "Kīlauea Volcano, Hawaii, USA",
+        "rank": 495,
+        "score": 0.122
+      },
+      {
+        "site": "Sunset Crater, Arizona, USA",
+        "rank": 497,
+        "score": 0.118
+      },
+      {
+        "site": "Moab, Utah, USA",
+        "rank": 500,
+        "score": 0.113
+      },
+      {
+        "site": "Lake Salda, Turkey",
+        "rank": 508,
+        "score": 0.088
+      },
+      {
+        "site": "Rio Tinto, Spain",
+        "rank": 512,
+        "score": 0.081
+      },
+      {
+        "site": "Cinder Lake Crater Field, USA",
+        "rank": 519,
+        "score": 0.063
+      }
+    ]
+  },
+  "validation": {
+    "shackleton": [
+      {
+        "site": "Haughton Crater, Canada",
+        "strength": "direct",
+        "source": "NASA Ames, Haughton-Mars Project, \"Haughton Crater\" page (archived: ti.arc.nasa.gov/projects/haughton_field/haughton_crater.php)",
+        "note": "Impact crater on Devon Island; rock chemistry similar to Gale",
+        "rank": 5,
+        "of": 535,
+        "top_percent": 0.9,
+        "rank_among_known": 4,
+        "known_total": 31,
+        "score": 0.816
+      }
+    ],
+    "jezero": [
+      {
+        "site": "Lake Salda, Turkey",
+        "strength": "direct",
+        "source": "NASA Earth Observatory, \"Jez-like Mars\" (science.nasa.gov/earth/earth-observatory/jez-like-mars-147041/)",
+        "note": "Carbonate shoreline and delta deposits similar to Jezero",
+        "rank": 487,
+        "of": 535,
+        "top_percent": 91.0,
+        "rank_among_known": 29,
+        "known_total": 31,
+        "score": 0.225
+      },
+      {
+        "site": "Atacama Desert, Chile",
+        "strength": "general",
+        "source": "Wikipedia, \"Terrestrial analogue site\": Atacama as a close Mars-surface analog",
+        "note": "Hyperarid, salt-rich soils; one of the closest Mars-surface analogs",
+        "rank": 77,
+        "of": 535,
+        "top_percent": 14.4,
+        "rank_among_known": 2,
+        "known_total": 31,
+        "score": 0.672
+      },
+      {
+        "site": "Qaidam Basin, China",
+        "strength": "general",
+        "source": "Frontiers in Astronomy and Space Sciences, editorial 2023, doi:10.3389/fspas.2023.1208367 (Qaidam, Mojave, Atacama as Mars analog plains)",
+        "note": "Hyperarid basin cited as a Mars analog plain",
+        "rank": 35,
+        "of": 535,
+        "top_percent": 6.5,
+        "rank_among_known": 1,
+        "known_total": 31,
+        "score": 0.736
+      },
+      {
+        "site": "Mojave Desert, USA",
+        "strength": "general",
+        "source": "Frontiers in Astronomy and Space Sciences, editorial 2023, doi:10.3389/fspas.2023.1208367 (Qaidam, Mojave, Atacama as Mars analog plains)",
+        "note": "Desert basin cited as a Mars analog plain",
+        "rank": 297,
+        "of": 535,
+        "top_percent": 55.5,
+        "rank_among_known": 8,
+        "known_total": 31,
+        "score": 0.51
+      },
+      {
+        "site": "Rio Tinto, Spain",
+        "strength": "general",
+        "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)",
+        "note": "Acidic, sulfate-rich environment compared to Mars (e.g. Meridiani)",
+        "rank": 500,
+        "of": 535,
+        "top_percent": 93.5,
+        "rank_among_known": 31,
+        "known_total": 31,
+        "score": 0.209
+      },
+      {
+        "site": "Pilbara Craton, Australia",
+        "strength": "general",
+        "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)",
+        "note": "Ancient rocks, analog for Martian phyllosilicate formation",
+        "rank": 462,
+        "of": 535,
+        "top_percent": 86.4,
+        "rank_among_known": 23,
+        "known_total": 31,
+        "score": 0.275
+      },
+      {
+        "site": "Lonar Crater, India",
+        "strength": "general",
+        "source": "Frontiers in Astronomy and Space Sciences, editorial 2022, doi:10.3389/fspas.2022.1031832 (Atacama and Devon Island vs Gale rocks)",
+        "note": "Basaltic impact crater studied alongside other Mars analogs",
+        "rank": 464,
+        "of": 535,
+        "top_percent": 86.7,
+        "rank_among_known": 24,
+        "known_total": 31,
+        "score": 0.274
+      },
+      {
+        "site": "Kilauea, Hawaii, USA",
+        "strength": "general",
+        "source": "NASA, \"What is BASALT?\" (nasa.gov/missions/analog-field-testing/what-is-basalt/)",
+        "note": "Basaltic volcano used by NASA BASALT as an early-Mars analog",
+        "rank": null,
+        "note_missing": "not scored (incomplete data)"
+      },
+      {
+        "site": "Mauna Loa, Hawaii, USA",
+        "strength": "general",
+        "source": "Aerospace Testing International, Haughton-Mars Project article (list of active analog test sites; secondary source)",
+        "note": "Volcano hosting the HI-SEAS analog site",
+        "rank": null,
+        "note_missing": "not scored (incomplete data)"
+      },
+      {
+        "site": "Iceland",
+        "strength": "general",
+        "source": "Fox Weather, Artemis geology team article quoting USGS scientist (Iceland as a common Moon and Mars analog; secondary source)",
+        "note": "Described by a USGS scientist as a common Moon and Mars analog",
+        "rank": null,
+        "note_missing": "not scored (incomplete data)"
+      }
+    ],
+    "gale": [
+      {
+        "site": "Atacama Desert, Chile",
+        "strength": "direct",
+        "source": "Frontiers in Astronomy and Space Sciences, editorial 2022, doi:10.3389/fspas.2022.1031832 (Atacama and Devon Island vs Gale rocks)",
+        "note": "Hyperarid, salt-rich soils; one of the closest Mars-surface analogs",
+        "rank": 1,
+        "of": 535,
+        "top_percent": 0.2,
+        "rank_among_known": 1,
+        "known_total": 31,
+        "score": 0.916
+      },
+      {
+        "site": "Haughton Crater, Canada",
+        "strength": "direct",
+        "source": "Frontiers in Astronomy and Space Sciences, editorial 2022, doi:10.3389/fspas.2022.1031832 (Atacama and Devon Island vs Gale rocks)",
+        "note": "Impact crater on Devon Island; rock chemistry similar to Gale",
+        "rank": 10,
+        "of": 535,
+        "top_percent": 1.9,
+        "rank_among_known": 2,
+        "known_total": 31,
+        "score": 0.76
+      },
+      {
+        "site": "Qaidam Basin, China",
+        "strength": "general",
+        "source": "Frontiers in Astronomy and Space Sciences, editorial 2023, doi:10.3389/fspas.2023.1208367 (Qaidam, Mojave, Atacama as Mars analog plains)",
+        "note": "Hyperarid basin cited as a Mars analog plain",
+        "rank": 43,
+        "of": 535,
+        "top_percent": 8.0,
+        "rank_among_known": 5,
+        "known_total": 31,
+        "score": 0.718
+      },
+      {
+        "site": "Mojave Desert, USA",
+        "strength": "general",
+        "source": "Frontiers in Astronomy and Space Sciences, editorial 2023, doi:10.3389/fspas.2023.1208367 (Qaidam, Mojave, Atacama as Mars analog plains)",
+        "note": "Desert basin cited as a Mars analog plain",
+        "rank": 121,
+        "of": 535,
+        "top_percent": 22.6,
+        "rank_among_known": 6,
+        "known_total": 31,
+        "score": 0.639
+      },
+      {
+        "site": "Rio Tinto, Spain",
+        "strength": "general",
+        "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)",
+        "note": "Acidic, sulfate-rich environment compared to Mars (e.g. Meridiani)",
+        "rank": 458,
+        "of": 535,
+        "top_percent": 85.6,
+        "rank_among_known": 27,
+        "known_total": 31,
+        "score": 0.31
+      },
+      {
+        "site": "Pilbara Craton, Australia",
+        "strength": "general",
+        "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)",
+        "note": "Ancient rocks, analog for Martian phyllosilicate formation",
+        "rank": 513,
+        "of": 535,
+        "top_percent": 95.9,
+        "rank_among_known": 31,
+        "known_total": 31,
+        "score": 0.178
+      },
+      {
+        "site": "Lonar Crater, India",
+        "strength": "general",
+        "source": "Frontiers in Astronomy and Space Sciences, editorial 2022, doi:10.3389/fspas.2022.1031832 (Atacama and Devon Island vs Gale rocks)",
+        "note": "Basaltic impact crater studied alongside other Mars analogs",
+        "rank": 506,
+        "of": 535,
+        "top_percent": 94.6,
+        "rank_among_known": 30,
+        "known_total": 31,
+        "score": 0.22
+      },
+      {
+        "site": "Kilauea, Hawaii, USA",
+        "strength": "general",
+        "source": "NASA, \"What is BASALT?\" (nasa.gov/missions/analog-field-testing/what-is-basalt/)",
+        "note": "Basaltic volcano used by NASA BASALT as an early-Mars analog",
+        "rank": null,
+        "note_missing": "not scored (incomplete data)"
+      },
+      {
+        "site": "Mauna Loa, Hawaii, USA",
+        "strength": "general",
+        "source": "Aerospace Testing International, Haughton-Mars Project article (list of active analog test sites; secondary source)",
+        "note": "Volcano hosting the HI-SEAS analog site",
+        "rank": null,
+        "note_missing": "not scored (incomplete data)"
+      },
+      {
+        "site": "Iceland",
+        "strength": "general",
+        "source": "Fox Weather, Artemis geology team article quoting USGS scientist (Iceland as a common Moon and Mars analog; secondary source)",
+        "note": "Described by a USGS scientist as a common Moon and Mars analog",
+        "rank": null,
+        "note_missing": "not scored (incomplete data)"
+      }
+    ],
+    "tranquillitatis": [
+      {
+        "site": "Cinder Lake Crater Field, USA",
+        "strength": "direct",
+        "source": "USGS, \"Common analogs of northern Arizona\" (usgs.gov/media/images/common-analogs-northern-arizona)",
+        "note": "Crater field made to replicate part of Mare Tranquillitatis",
+        "rank": 519,
+        "of": 535,
+        "top_percent": 97.0,
+        "rank_among_known": 31,
+        "known_total": 31,
+        "score": 0.063
+      },
+      {
+        "site": "Iceland",
+        "strength": "general",
+        "source": "Fox Weather, Artemis geology team article quoting USGS scientist (Iceland as a common Moon and Mars analog; secondary source)",
+        "note": "Described by a USGS scientist as a common Moon and Mars analog",
+        "rank": null,
+        "note_missing": "not scored (incomplete data)"
+      }
+    ],
+    "meridiani": [
+      {
+        "site": "Rio Tinto, Spain",
+        "strength": "direct",
+        "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)",
+        "note": "Acidic, sulfate-rich environment compared to Mars (e.g. Meridiani)",
+        "rank": 512,
+        "of": 535,
+        "top_percent": 95.7,
+        "rank_among_known": 30,
+        "known_total": 31,
+        "score": 0.081
+      }
+    ]
+  },
+  "hypotheses": {
+    "marius": {
+      "name": "Marius Hills",
+      "body": "Moon",
+      "scored": false,
+      "basis": "Volcanic dome field with lava-tube skylights. Lava tubes are not described by slope, temperature, rainfall or vegetation, so this region is not ranked.",
+      "expected": [
+        {
+          "site": "Lanzarote, Spain",
+          "why": "Well-known lava tubes"
+        },
+        {
+          "site": "Lava Beds National Monument, USA",
+          "why": "Many lava tube caves"
+        },
+        {
+          "site": "Kīlauea Volcano, Hawaii, USA",
+          "why": "Active basaltic volcano with lava tubes"
+        },
+        {
+          "site": "Mauna Loa, Hawaii",
+          "why": "Basaltic lava fields with lava tubes"
+        }
+      ]
+    },
+    "aristarchus": {
+      "name": "Aristarchus Plateau",
+      "body": "Moon",
+      "scored": false,
+      "basis": "Volcanic plateau with sinuous rilles and dark pyroclastic deposits. Pyroclastic chemistry is not measured, so no ranking.",
+      "expected": [
+        {
+          "site": "Sunset Crater, Arizona, USA",
+          "why": "Cinder cone with pyroclastic deposits"
+        },
+        {
+          "site": "Icelandic Volcanic Fields, Iceland",
+          "why": "Basaltic volcanic fields"
+        }
+      ]
+    },
+    "tycho": {
+      "name": "Tycho Crater",
+      "body": "Moon",
+      "scored": false,
+      "basis": "Large young impact crater with steep walls and a central peak. Crater shape is not one of our four measurements, so no ranking.",
+      "expected": [
+        {
+          "site": "Meteor Crater, Arizona, USA",
+          "why": "Well-preserved impact crater"
+        },
+        {
+          "site": "Haughton Crater, Canada",
+          "why": "Impact crater in a polar desert"
+        },
+        {
+          "site": "Ries Crater, Germany",
+          "why": "Large impact structure"
+        },
+        {
+          "site": "Sudbury Impact Structure, Canada",
+          "why": "Large impact structure"
+        }
+      ]
+    },
+    "highlands": {
+      "name": "Lunar highlands",
+      "body": "Moon",
+      "scored": true,
+      "basis": "Rugged, heavily cratered, bare terrain. Scored on steepness, dryness and bareness only.",
+      "expected": [
+        {
+          "site": "Laguna Negra, Chile",
+          "why": "Steep high mountain terrain",
+          "rank": 36,
+          "of": 535,
+          "top_percent": 6.7
+        },
+        {
+          "site": "Atacama Desert, Chile",
+          "why": "Dry, bare, rugged in places",
+          "rank": 1,
+          "of": 535,
+          "top_percent": 0.2
+        }
+      ],
+      "weights": {
+        "topography": 0.45,
+        "dryness": 0.3,
+        "vegetation": 0.25
+      },
+      "directions": {
+        "topography": 1,
+        "dryness": -1,
+        "vegetation": -1
+      },
+      "top5": [
+        {
+          "site": "Atacama Desert, Chile",
+          "rank": 1,
+          "score": 0.904
+        },
+        {
+          "site": "cell 28.5,34.5",
+          "rank": 2,
+          "score": 0.898
+        },
+        {
+          "site": "cell 25.5,37.5",
+          "rank": 3,
+          "score": 0.869
+        },
+        {
+          "site": "cell 22.5,35.5",
+          "rank": 4,
+          "score": 0.867
+        },
+        {
+          "site": "cell 27.5,36.5",
+          "rank": 5,
+          "score": 0.855
+        }
+      ]
+    },
+    "hadley_rille": {
+      "name": "Hadley Rille (Apollo 15)",
+      "body": "Moon",
+      "scored": false,
+      "basis": "Sinuous lava channel. Channel shape is not one of our measurements, so no ranking.",
+      "expected": [
+        {
+          "site": "Kīlauea Volcano, Hawaii, USA",
+          "why": "Lava channels and tubes"
+        },
+        {
+          "site": "Lava Beds National Monument, USA",
+          "why": "Lava channels and tubes"
+        }
+      ]
+    },
+    "cabeus": {
+      "name": "Cabeus Crater",
+      "body": "Moon",
+      "scored": true,
+      "basis": "Cold, permanently shadowed polar crater. \"Cold\" means the coldest places among those we scored; no place on Earth is this cold.",
+      "expected": [
+        {
+          "site": "Svalbard, Norway",
+          "why": "High-latitude polar environment",
+          "rank": 4,
+          "of": 535,
+          "top_percent": 0.7
+        },
+        {
+          "site": "Haughton Crater, Canada",
+          "why": "Arctic polar desert",
+          "rank": 2,
+          "of": 535,
+          "top_percent": 0.4
+        }
+      ],
+      "weights": {
+        "thermal": 0.6,
+        "dryness": 0.2,
+        "vegetation": 0.2
+      },
+      "directions": {
+        "thermal": -1,
+        "dryness": -1,
+        "vegetation": -1
+      },
+      "top5": [
+        {
+          "site": "Atacama Desert, Chile",
+          "rank": 1,
+          "score": 0.921
+        },
+        {
+          "site": "Haughton Crater, Canada",
+          "rank": 2,
+          "score": 0.879
+        },
+        {
+          "site": "Qaidam Basin, China",
+          "rank": 3,
+          "score": 0.852
+        },
+        {
+          "site": "Svalbard, Norway",
+          "rank": 4,
+          "score": 0.816
+        },
+        {
+          "site": "cell 32.5,52.5",
+          "rank": 5,
+          "score": 0.809
+        }
+      ]
+    },
+    "taurus_littrow": {
+      "name": "Taurus-Littrow valley (Apollo 17)",
+      "body": "Moon",
+      "scored": false,
+      "basis": "Valley between tall massifs with dark volcanic glass deposits. Volcanic glass is not measured, so no ranking.",
+      "expected": [
+        {
+          "site": "Hopi Buttes, Arizona, USA",
+          "why": "Volcanic field with pyroclastic deposits"
+        },
+        {
+          "site": "Sunset Crater, Arizona, USA",
+          "why": "Cinder cone with pyroclastic deposits"
+        }
+      ]
+    },
+    "mars_north_pole": {
+      "name": "Mars north polar region",
+      "body": "Mars",
+      "scored": true,
+      "basis": "Among the coldest places on Mars. \"Cold\" means the coldest places among those we scored.",
+      "expected": [
+        {
+          "site": "Svalbard, Norway",
+          "why": "High-latitude polar environment",
+          "rank": 4,
+          "of": 535,
+          "top_percent": 0.7
+        },
+        {
+          "site": "Haughton Crater, Canada",
+          "why": "Arctic polar desert",
+          "rank": 2,
+          "of": 535,
+          "top_percent": 0.4
+        }
+      ],
+      "weights": {
+        "thermal": 0.6,
+        "vegetation": 0.2,
+        "dryness": 0.2
+      },
+      "directions": {
+        "thermal": -1,
+        "vegetation": -1,
+        "dryness": -1
+      },
+      "top5": [
+        {
+          "site": "Atacama Desert, Chile",
+          "rank": 1,
+          "score": 0.921
+        },
+        {
+          "site": "Haughton Crater, Canada",
+          "rank": 2,
+          "score": 0.879
+        },
+        {
+          "site": "Qaidam Basin, China",
+          "rank": 3,
+          "score": 0.852
+        },
+        {
+          "site": "Svalbard, Norway",
+          "rank": 4,
+          "score": 0.816
+        },
+        {
+          "site": "cell 32.5,52.5",
+          "rank": 5,
+          "score": 0.809
+        }
+      ]
+    },
+    "mars_dunes": {
+      "name": "Mars dune fields (e.g. Bagnold Dunes, Gale)",
+      "body": "Mars",
+      "scored": false,
+      "basis": "Sand dunes. Our measurements cannot tell a dune field from other dry, bare ground, so this region is not ranked.",
+      "expected": [
+        {
+          "site": "Namib Desert, Namibia",
+          "why": "Large dune sea"
+        },
+        {
+          "site": "Death Valley, USA",
+          "why": "Contains dune fields"
+        }
+      ]
+    },
+    "valles_marineris": {
+      "name": "Valles Marineris",
+      "body": "Mars",
+      "scored": true,
+      "basis": "Giant canyon system with very steep walls. Scored on steepness, dryness and bareness only.",
+      "expected": [
+        {
+          "site": "Moab, Utah, USA",
+          "why": "Canyon country",
+          "rank": 208,
+          "of": 535,
+          "top_percent": 38.9
+        },
+        {
+          "site": "San Rafael Swell, Utah, USA",
+          "why": "Canyon country",
+          "rank": 292,
+          "of": 535,
+          "top_percent": 54.6
+        },
+        {
+          "site": "Wadi Rum, Jordan",
+          "why": "Sandstone canyons and cliffs",
+          "rank": 8,
+          "of": 535,
+          "top_percent": 1.5
+        }
+      ],
+      "weights": {
+        "topography": 0.5,
+        "dryness": 0.3,
+        "vegetation": 0.2
+      },
+      "directions": {
+        "topography": 1,
+        "dryness": -1,
+        "vegetation": -1
+      },
+      "top5": [
+        {
+          "site": "cell 28.5,34.5",
+          "rank": 1,
+          "score": 0.903
+        },
+        {
+          "site": "Atacama Desert, Chile",
+          "rank": 2,
+          "score": 0.901
+        },
+        {
+          "site": "cell 27.5,36.5",
+          "rank": 3,
+          "score": 0.863
+        },
+        {
+          "site": "cell 25.5,37.5",
+          "rank": 4,
+          "score": 0.863
+        },
+        {
+          "site": "cell 28.5,35.5",
+          "rank": 5,
+          "score": 0.857
+        }
+      ]
+    },
+    "olympus_mons": {
+      "name": "Olympus Mons",
+      "body": "Mars",
+      "scored": false,
+      "basis": "Shield volcano about 600 km across, far larger than our 10 km measurement circles, so no ranking.",
+      "expected": [
+        {
+          "site": "Mauna Loa, Hawaii",
+          "why": "Large shield volcano"
+        },
+        {
+          "site": "Kīlauea Volcano, Hawaii, USA",
+          "why": "Shield volcano"
+        }
+      ]
+    },
+    "mawrth_vallis": {
+      "name": "Mawrth Vallis",
+      "body": "Mars",
+      "scored": false,
+      "basis": "Clay-rich ancient terrain. Clay mineralogy is not measured, so no ranking.",
+      "expected": [
+        {
+          "site": "Pilbara Craton, Australia",
+          "why": "Analog for phyllosilicate formation (cited for Mars in general)"
+        }
+      ]
+    },
+    "elysium_plains": {
+      "name": "Elysium lava plains",
+      "body": "Mars",
+      "scored": true,
+      "basis": "Young, flat, dry, bare lava plains. Scored on flatness, dryness and bareness only.",
+      "expected": [
+        {
+          "site": "Black Point Lava Flow, Arizona, USA",
+          "why": "Basalt lava flow",
+          "rank": 417,
+          "of": 535,
+          "top_percent": 77.9
+        },
+        {
+          "site": "SP Mountain, Arizona, USA",
+          "why": "Basaltic volcanic terrain",
+          "rank": 460,
+          "of": 535,
+          "top_percent": 86.0
+        }
+      ],
+      "weights": {
+        "topography": 0.4,
+        "dryness": 0.3,
+        "vegetation": 0.3
+      },
+      "directions": {
+        "topography": -1,
+        "dryness": -1,
+        "vegetation": -1
+      },
+      "top5": [
+        {
+          "site": "cell 23.5,36.5",
+          "rank": 1,
+          "score": 0.975
+        },
+        {
+          "site": "cell 26.5,35.5",
+          "rank": 2,
+          "score": 0.956
+        },
+        {
+          "site": "cell 22.5,38.5",
+          "rank": 3,
+          "score": 0.936
+        },
+        {
+          "site": "cell 25.5,36.5",
+          "rank": 4,
+          "score": 0.908
+        },
+        {
+          "site": "cell 26.5,34.5",
+          "rank": 5,
+          "score": 0.888
+        }
+      ]
+    },
+    "arsia_skylights": {
+      "name": "Arsia Mons skylights",
+      "body": "Mars",
+      "scored": false,
+      "basis": "Lava-tube skylights on a large volcano. Lava tubes are not measured, so no ranking.",
+      "expected": [
+        {
+          "site": "Lava Beds National Monument, USA",
+          "why": "Many lava tube caves"
+        },
+        {
+          "site": "Lanzarote, Spain",
+          "why": "Well-known lava tubes"
+        },
+        {
+          "site": "Kīlauea Volcano, Hawaii, USA",
+          "why": "Lava tubes"
+        }
+      ]
+    },
+    "gusev": {
+      "name": "Gusev Crater, Home Plate (Spirit)",
+      "body": "Mars",
+      "scored": false,
+      "basis": "Silica-rich deposits that scientists compare to hot-spring deposits. Chemistry is not measured, so no ranking.",
+      "expected": [
+        {
+          "site": "Yellowstone, USA",
+          "why": "Hot-spring (hydrothermal) deposits"
+        },
+        {
+          "site": "Dallol, Ethiopia",
+          "why": "Hydrothermal salt and acid springs"
+        }
+      ]
+    }
+  },
+  "reference": {
+    "Atacama Desert, Chile": {
+      "body": "Mars",
+      "why": "Hyperarid, salt-rich soils; one of the closest Mars-surface analogs",
+      "links": [
+        {
+          "target": "gale",
+          "strength": "direct",
+          "source": "Frontiers in Astronomy and Space Sciences, editorial 2022, doi:10.3389/fspas.2022.1031832 (Atacama and Devon Island vs Gale rocks)"
+        },
+        {
+          "target": "jezero",
+          "strength": "general",
+          "source": "Wikipedia, \"Terrestrial analogue site\": Atacama as a close Mars-surface analog"
+        }
+      ]
+    },
+    "Haughton Crater, Canada": {
+      "body": "Mars",
+      "why": "Impact crater on Devon Island; rock chemistry similar to Gale",
+      "links": [
+        {
+          "target": "gale",
+          "strength": "direct",
+          "source": "Frontiers in Astronomy and Space Sciences, editorial 2022, doi:10.3389/fspas.2022.1031832 (Atacama and Devon Island vs Gale rocks)"
+        },
+        {
+          "target": "shackleton",
+          "strength": "direct",
+          "source": "NASA Ames, Haughton-Mars Project, \"Haughton Crater\" page (archived: ti.arc.nasa.gov/projects/haughton_field/haughton_crater.php)"
+        }
+      ]
+    },
+    "Lake Salda, Turkey": {
+      "body": "Mars",
+      "why": "Carbonate shoreline and delta deposits similar to Jezero",
+      "links": [
+        {
+          "target": "jezero",
+          "strength": "direct",
+          "source": "NASA Earth Observatory, \"Jez-like Mars\" (science.nasa.gov/earth/earth-observatory/jez-like-mars-147041/)"
+        }
+      ]
+    },
+    "Cinder Lake Crater Field, USA": {
+      "body": "Moon",
+      "why": "Crater field made to replicate part of Mare Tranquillitatis",
+      "links": [
+        {
+          "target": "tranquillitatis",
+          "strength": "direct",
+          "source": "USGS, \"Common analogs of northern Arizona\" (usgs.gov/media/images/common-analogs-northern-arizona)"
+        }
+      ]
+    },
+    "Qaidam Basin, China": {
+      "body": "Mars",
+      "why": "Hyperarid basin cited as a Mars analog plain",
+      "links": [
+        {
+          "target": "jezero",
+          "strength": "general",
+          "source": "Frontiers in Astronomy and Space Sciences, editorial 2023, doi:10.3389/fspas.2023.1208367 (Qaidam, Mojave, Atacama as Mars analog plains)"
+        },
+        {
+          "target": "gale",
+          "strength": "general",
+          "source": "Frontiers in Astronomy and Space Sciences, editorial 2023, doi:10.3389/fspas.2023.1208367 (Qaidam, Mojave, Atacama as Mars analog plains)"
+        }
+      ]
+    },
+    "Mojave Desert, USA": {
+      "body": "Mars",
+      "why": "Desert basin cited as a Mars analog plain",
+      "links": [
+        {
+          "target": "jezero",
+          "strength": "general",
+          "source": "Frontiers in Astronomy and Space Sciences, editorial 2023, doi:10.3389/fspas.2023.1208367 (Qaidam, Mojave, Atacama as Mars analog plains)"
+        },
+        {
+          "target": "gale",
+          "strength": "general",
+          "source": "Frontiers in Astronomy and Space Sciences, editorial 2023, doi:10.3389/fspas.2023.1208367 (Qaidam, Mojave, Atacama as Mars analog plains)"
+        }
+      ]
+    },
+    "Rio Tinto, Spain": {
+      "body": "Mars",
+      "why": "Acidic, sulfate-rich environment compared to Mars (e.g. Meridiani)",
+      "links": [
+        {
+          "target": "meridiani",
+          "strength": "direct",
+          "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)"
+        },
+        {
+          "target": "jezero",
+          "strength": "general",
+          "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)"
+        },
+        {
+          "target": "gale",
+          "strength": "general",
+          "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)"
+        }
+      ]
+    },
+    "Pilbara Craton, Australia": {
+      "body": "Mars",
+      "why": "Ancient rocks, analog for Martian phyllosilicate formation",
+      "links": [
+        {
+          "target": "jezero",
+          "strength": "general",
+          "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)"
+        },
+        {
+          "target": "gale",
+          "strength": "general",
+          "source": "Christian Science Monitor, \"Nine places on Earth that mimic Mars terrain\" (2010)"
+        }
+      ]
+    },
+    "Lonar Crater, India": {
+      "body": "Mars",
+      "why": "Basaltic impact crater studied alongside other Mars analogs",
+      "links": [
+        {
+          "target": "jezero",
+          "strength": "general",
+          "source": "Frontiers in Astronomy and Space Sciences, editorial 2022, doi:10.3389/fspas.2022.1031832 (Atacama and Devon Island vs Gale rocks)"
+        },
+        {
+          "target": "gale",
+          "strength": "general",
+          "source": "Frontiers in Astronomy and Space Sciences, editorial 2022, doi:10.3389/fspas.2022.1031832 (Atacama and Devon Island vs Gale rocks)"
+        }
+      ]
+    },
+    "Black Point Lava Flow, Arizona, USA": {
+      "body": "Moon/Mars",
+      "why": "Basalt flow used for science-operations testing (USGS)",
+      "links": []
+    },
+    "Hopi Buttes, Arizona, USA": {
+      "body": "Moon/Mars",
+      "why": "Volcanic field used for navigation and traverse planning (USGS)",
+      "links": []
+    },
+    "Meteor Crater, Arizona, USA": {
+      "body": "Moon/Mars",
+      "why": "Well-preserved impact crater, analog for impact processes (USGS)",
+      "links": []
+    },
+    "SP Mountain, Arizona, USA": {
+      "body": "Mars",
+      "why": "Basaltic volcanism; used to test Mars geologic mapping techniques (USGS)",
+      "links": []
+    },
+    "Sunset Crater, Arizona, USA": {
+      "body": "Moon/Mars",
+      "why": "Analog for basaltic volcanism (USGS)",
+      "links": []
+    },
+    "Verde Valley, Arizona, USA": {
+      "body": "Moon/Mars",
+      "why": "Analog for habitability: fluvial, lacustrine and spring deposits (USGS)",
+      "links": []
+    },
+    "Kilauea, Hawaii, USA": {
+      "body": "Mars",
+      "why": "Basaltic volcano used by NASA BASALT as an early-Mars analog",
+      "links": [
+        {
+          "target": "jezero",
+          "strength": "general",
+          "source": "NASA, \"What is BASALT?\" (nasa.gov/missions/analog-field-testing/what-is-basalt/)"
+        },
+        {
+          "target": "gale",
+          "strength": "general",
+          "source": "NASA, \"What is BASALT?\" (nasa.gov/missions/analog-field-testing/what-is-basalt/)"
+        }
+      ]
+    },
+    "Mauna Loa, Hawaii, USA": {
+      "body": "Moon/Mars",
+      "why": "Volcano hosting the HI-SEAS analog site",
+      "links": [
+        {
+          "target": "jezero",
+          "strength": "general",
+          "source": "Aerospace Testing International, Haughton-Mars Project article (list of active analog test sites; secondary source)"
+        },
+        {
+          "target": "gale",
+          "strength": "general",
+          "source": "Aerospace Testing International, Haughton-Mars Project article (list of active analog test sites; secondary source)"
+        }
+      ]
+    },
+    "Iceland": {
+      "body": "Moon/Mars",
+      "why": "Described by a USGS scientist as a common Moon and Mars analog",
+      "links": [
+        {
+          "target": "jezero",
+          "strength": "general",
+          "source": "Fox Weather, Artemis geology team article quoting USGS scientist (Iceland as a common Moon and Mars analog; secondary source)"
+        },
+        {
+          "target": "gale",
+          "strength": "general",
+          "source": "Fox Weather, Artemis geology team article quoting USGS scientist (Iceland as a common Moon and Mars analog; secondary source)"
+        },
+        {
+          "target": "tranquillitatis",
+          "strength": "general",
+          "source": "Fox Weather, Artemis geology team article quoting USGS scientist (Iceland as a common Moon and Mars analog; secondary source)"
+        }
+      ]
+    },
+    "Moab, Utah, USA": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Ries Crater, Germany": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "San Rafael Swell, Utah, USA": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Namib Desert, Namibia": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Wadi Rum, Jordan": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Lava Beds National Monument, USA": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Icelandic Volcanic Fields, Iceland": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Sudbury Impact Structure, Canada": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Svalbard, Norway": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Laguna Negra, Chile": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Yellowstone, USA": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Mauna Loa, Hawaii": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Lanzarote, Spain": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Death Valley, USA": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Kīlauea Volcano, Hawaii, USA": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    },
+    "Dallol, Ethiopia": {
+      "body": "Expectation only",
+      "why": "Kept on the map as our own expectation (no documented source)",
+      "links": []
+    }
+  },
+  "pool": [
+    {
+      "site": "Atacama Desert, Chile",
+      "kind": "known",
+      "lat": -24.5,
+      "lon": -69.25,
+      "topography": 0.8916,
+      "thermal": 0.0748,
+      "dryness": 0.1028,
+      "vegetation": 0.0673
+    },
+    {
+      "site": "cell 28.5,34.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 34.5,
+      "topography": 0.914,
+      "thermal": 0.3252,
+      "dryness": 0.0486,
+      "vegetation": 0.1963
+    },
+    {
+      "site": "Haughton Crater, Canada",
+      "kind": "known",
+      "lat": 75.38,
+      "lon": -89.88,
+      "topography": 0.8168,
+      "thermal": 0.0019,
+      "dryness": 0.5925,
+      "vegetation": 0.0075
+    },
+    {
+      "site": "Wadi Rum, Jordan",
+      "kind": "known",
+      "lat": 29.5739,
+      "lon": 35.4216,
+      "topography": 0.9794,
+      "thermal": 0.172,
+      "dryness": 0.1458,
+      "vegetation": 0.4822
+    },
+    {
+      "site": "cell 28.5,35.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 35.5,
+      "topography": 0.9084,
+      "thermal": 0.3308,
+      "dryness": 0.1308,
+      "vegetation": 0.2916
+    },
+    {
+      "site": "Svalbard, Norway",
+      "kind": "known",
+      "lat": 78.2232,
+      "lon": 15.6267,
+      "topography": 0.9925,
+      "thermal": 0.0037,
+      "dryness": 0.8916,
+      "vegetation": 0.015
+    },
+    {
+      "site": "cell 27.5,36.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 36.5,
+      "topography": 0.8879,
+      "thermal": 0.443,
+      "dryness": 0.0879,
+      "vegetation": 0.271
+    },
+    {
+      "site": "Laguna Negra, Chile",
+      "kind": "known",
+      "lat": -33.65,
+      "lon": -70.13,
+      "topography": 1.0,
+      "thermal": 0.0112,
+      "dryness": 0.9308,
+      "vegetation": 0.0224
+    },
+    {
+      "site": "cell 29.5,35.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 35.5,
+      "topography": 0.8579,
+      "thermal": 0.1888,
+      "dryness": 0.1682,
+      "vegetation": 0.4729
+    },
+    {
+      "site": "cell 32.5,54.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 54.5,
+      "topography": 0.7626,
+      "thermal": 0.2037,
+      "dryness": 0.4785,
+      "vegetation": 0.0561
+    },
+    {
+      "site": "cell 26.5,37.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 37.5,
+      "topography": 0.9327,
+      "thermal": 0.4804,
+      "dryness": 0.185,
+      "vegetation": 0.2729
+    },
+    {
+      "site": "cell 32.5,55.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 55.5,
+      "topography": 0.729,
+      "thermal": 0.228,
+      "dryness": 0.4897,
+      "vegetation": 0.0336
+    },
+    {
+      "site": "Death Valley, USA",
+      "kind": "known",
+      "lat": 36.5323,
+      "lon": -116.9325,
+      "topography": 0.7252,
+      "thermal": 0.3047,
+      "dryness": 0.3682,
+      "vegetation": 0.0972
+    },
+    {
+      "site": "cell 29.5,34.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 34.5,
+      "topography": 0.7477,
+      "thermal": 0.1589,
+      "dryness": 0.0841,
+      "vegetation": 0.5551
+    },
+    {
+      "site": "cell 32.5,59.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 59.5,
+      "topography": 0.7664,
+      "thermal": 0.0841,
+      "dryness": 0.6,
+      "vegetation": 0.1439
+    },
+    {
+      "site": "cell 32.5,53.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 53.5,
+      "topography": 0.6224,
+      "thermal": 0.1738,
+      "dryness": 0.4505,
+      "vegetation": 0.0729
+    },
+    {
+      "site": "cell 31.5,54.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 54.5,
+      "topography": 0.815,
+      "thermal": 0.1009,
+      "dryness": 0.5252,
+      "vegetation": 0.2654
+    },
+    {
+      "site": "cell 31.5,55.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 55.5,
+      "topography": 0.7402,
+      "thermal": 0.1813,
+      "dryness": 0.4822,
+      "vegetation": 0.1533
+    },
+    {
+      "site": "cell 22.5,35.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 35.5,
+      "topography": 0.7346,
+      "thermal": 0.7832,
+      "dryness": 0.0112,
+      "vegetation": 0.0393
+    },
+    {
+      "site": "Mauna Loa, Hawaii",
+      "kind": "known",
+      "lat": 19.4795,
+      "lon": -155.5922,
+      "topography": 0.9402,
+      "thermal": 0.0393,
+      "dryness": 1.0,
+      "vegetation": 0.0093
+    },
+    {
+      "site": "cell 33.5,54.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 54.5,
+      "topography": 0.7794,
+      "thermal": 0.1794,
+      "dryness": 0.514,
+      "vegetation": 0.2206
+    },
+    {
+      "site": "cell 25.5,34.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 34.5,
+      "topography": 0.6187,
+      "thermal": 0.6991,
+      "dryness": 0.0206,
+      "vegetation": 0.0411
+    },
+    {
+      "site": "cell 25.5,37.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 37.5,
+      "topography": 0.8112,
+      "thermal": 0.815,
+      "dryness": 0.0991,
+      "vegetation": 0.0654
+    },
+    {
+      "site": "cell 24.5,34.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 34.5,
+      "topography": 0.7103,
+      "thermal": 0.8056,
+      "dryness": 0.0037,
+      "vegetation": 0.0692
+    },
+    {
+      "site": "cell 33.5,52.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 52.5,
+      "topography": 0.6879,
+      "thermal": 0.1402,
+      "dryness": 0.5888,
+      "vegetation": 0.1252
+    },
+    {
+      "site": "cell 31.5,59.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 59.5,
+      "topography": 0.6523,
+      "thermal": 0.2841,
+      "dryness": 0.5028,
+      "vegetation": 0.0374
+    },
+    {
+      "site": "cell 30.5,54.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 54.5,
+      "topography": 0.5963,
+      "thermal": 0.1364,
+      "dryness": 0.5234,
+      "vegetation": 0.1084
+    },
+    {
+      "site": "cell 33.5,51.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 51.5,
+      "topography": 0.8411,
+      "thermal": 0.0598,
+      "dryness": 0.6168,
+      "vegetation": 0.3421
+    },
+    {
+      "site": "cell 31.5,53.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 53.5,
+      "topography": 0.6617,
+      "thermal": 0.1084,
+      "dryness": 0.5589,
+      "vegetation": 0.1776
+    },
+    {
+      "site": "cell 32.5,52.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 52.5,
+      "topography": 0.5832,
+      "thermal": 0.0916,
+      "dryness": 0.5065,
+      "vegetation": 0.1757
+    },
+    {
+      "site": "cell 23.5,46.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 46.5,
+      "topography": 0.7215,
+      "thermal": 0.4467,
+      "dryness": 0.0542,
+      "vegetation": 0.4187
+    },
+    {
+      "site": "cell 26.5,38.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 38.5,
+      "topography": 0.7439,
+      "thermal": 0.4897,
+      "dryness": 0.129,
+      "vegetation": 0.3234
+    },
+    {
+      "site": "cell 27.5,39.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 39.5,
+      "topography": 0.6841,
+      "thermal": 0.2075,
+      "dryness": 0.2056,
+      "vegetation": 0.514
+    },
+    {
+      "site": "cell 31.5,56.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 56.5,
+      "topography": 0.843,
+      "thermal": 0.1121,
+      "dryness": 0.5196,
+      "vegetation": 0.4561
+    },
+    {
+      "site": "cell 27.5,37.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 37.5,
+      "topography": 0.6449,
+      "thermal": 0.3028,
+      "dryness": 0.2,
+      "vegetation": 0.4093
+    },
+    {
+      "site": "cell 29.5,36.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 36.5,
+      "topography": 0.5084,
+      "thermal": 0.2505,
+      "dryness": 0.1196,
+      "vegetation": 0.4037
+    },
+    {
+      "site": "cell 22.5,44.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 44.5,
+      "topography": 0.5327,
+      "thermal": 0.5757,
+      "dryness": 0.0766,
+      "vegetation": 0.1607
+    },
+    {
+      "site": "cell 30.5,57.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 57.5,
+      "topography": 0.8991,
+      "thermal": 0.1832,
+      "dryness": 0.6579,
+      "vegetation": 0.3364
+    },
+    {
+      "site": "cell 33.5,53.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 53.5,
+      "topography": 0.5944,
+      "thermal": 0.2206,
+      "dryness": 0.5757,
+      "vegetation": 0.0785
+    },
+    {
+      "site": "Icelandic Volcanic Fields, Iceland",
+      "kind": "known",
+      "lat": 65.0,
+      "lon": -17.0,
+      "topography": 0.6897,
+      "thermal": 0.0056,
+      "dryness": 0.9682,
+      "vegetation": 0.0037
+    },
+    {
+      "site": "cell 28.5,37.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 37.5,
+      "topography": 0.5477,
+      "thermal": 0.357,
+      "dryness": 0.1234,
+      "vegetation": 0.357
+    },
+    {
+      "site": "cell 30.5,56.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 56.5,
+      "topography": 0.8,
+      "thermal": 0.1065,
+      "dryness": 0.5664,
+      "vegetation": 0.4206
+    },
+    {
+      "site": "cell 30.5,55.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 55.5,
+      "topography": 0.6991,
+      "thermal": 0.1234,
+      "dryness": 0.5327,
+      "vegetation": 0.3458
+    },
+    {
+      "site": "cell 23.5,44.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 44.5,
+      "topography": 0.4804,
+      "thermal": 0.6019,
+      "dryness": 0.0579,
+      "vegetation": 0.1308
+    },
+    {
+      "site": "cell 33.5,56.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 56.5,
+      "topography": 0.6804,
+      "thermal": 0.2131,
+      "dryness": 0.615,
+      "vegetation": 0.1626
+    },
+    {
+      "site": "cell 23.5,43.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 43.5,
+      "topography": 0.5121,
+      "thermal": 0.5495,
+      "dryness": 0.0897,
+      "vegetation": 0.1944
+    },
+    {
+      "site": "Mojave Desert, USA",
+      "kind": "known",
+      "lat": 35.0,
+      "lon": -116.5,
+      "topography": 0.6953,
+      "thermal": 0.1196,
+      "dryness": 0.5645,
+      "vegetation": 0.3308
+    },
+    {
+      "site": "cell 21.5,36.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 36.5,
+      "topography": 0.8523,
+      "thermal": 0.8636,
+      "dryness": 0.1645,
+      "vegetation": 0.1514
+    },
+    {
+      "site": "cell 23.5,35.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 35.5,
+      "topography": 0.5981,
+      "thermal": 0.8467,
+      "dryness": 0.0523,
+      "vegetation": 0.0486
+    },
+    {
+      "site": "cell 27.5,35.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 35.5,
+      "topography": 0.6654,
+      "thermal": 0.7047,
+      "dryness": 0.2299,
+      "vegetation": 0.0841
+    },
+    {
+      "site": "cell 29.5,57.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 57.5,
+      "topography": 0.9364,
+      "thermal": 0.0617,
+      "dryness": 0.7159,
+      "vegetation": 0.5121
+    },
+    {
+      "site": "cell 27.5,38.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 38.5,
+      "topography": 0.4206,
+      "thermal": 0.2748,
+      "dryness": 0.1869,
+      "vegetation": 0.3121
+    },
+    {
+      "site": "cell 33.5,57.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 57.5,
+      "topography": 0.7701,
+      "thermal": 0.1346,
+      "dryness": 0.643,
+      "vegetation": 0.3495
+    },
+    {
+      "site": "cell 33.5,59.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 59.5,
+      "topography": 0.8037,
+      "thermal": 0.0654,
+      "dryness": 0.7215,
+      "vegetation": 0.3757
+    },
+    {
+      "site": "cell 24.5,35.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 35.5,
+      "topography": 0.3888,
+      "thermal": 0.6822,
+      "dryness": 0.0411,
+      "vegetation": 0.0262
+    },
+    {
+      "site": "cell 22.5,34.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 34.5,
+      "topography": 0.5813,
+      "thermal": 0.828,
+      "dryness": 0.0056,
+      "vegetation": 0.114
+    },
+    {
+      "site": "cell 33.5,58.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 58.5,
+      "topography": 0.6355,
+      "thermal": 0.1103,
+      "dryness": 0.6598,
+      "vegetation": 0.2336
+    },
+    {
+      "site": "Namib Desert, Namibia",
+      "kind": "known",
+      "lat": -24.5,
+      "lon": 15.0,
+      "topography": 0.757,
+      "thermal": 0.2561,
+      "dryness": 0.2972,
+      "vegetation": 0.5738
+    },
+    {
+      "site": "cell 26.5,39.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 39.5,
+      "topography": 0.5439,
+      "thermal": 0.3421,
+      "dryness": 0.1346,
+      "vegetation": 0.4411
+    },
+    {
+      "site": "cell 25.5,38.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 38.5,
+      "topography": 0.8393,
+      "thermal": 0.9234,
+      "dryness": 0.1607,
+      "vegetation": 0.1271
+    },
+    {
+      "site": "cell 32.5,58.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 58.5,
+      "topography": 0.529,
+      "thermal": 0.2953,
+      "dryness": 0.5551,
+      "vegetation": 0.0523
+    },
+    {
+      "site": "cell 21.5,44.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 44.5,
+      "topography": 0.4037,
+      "thermal": 0.5364,
+      "dryness": 0.1103,
+      "vegetation": 0.1327
+    },
+    {
+      "site": "cell 29.5,55.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 55.5,
+      "topography": 0.6131,
+      "thermal": 0.1327,
+      "dryness": 0.6393,
+      "vegetation": 0.2168
+    },
+    {
+      "site": "cell 23.5,36.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 36.5,
+      "topography": 0.0112,
+      "thermal": 0.3215,
+      "dryness": 0.0617,
+      "vegetation": 0.0056
+    },
+    {
+      "site": "cell 23.5,45.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 45.5,
+      "topography": 0.4411,
+      "thermal": 0.5944,
+      "dryness": 0.028,
+      "vegetation": 0.2056
+    },
+    {
+      "site": "cell 21.5,43.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 43.5,
+      "topography": 0.5234,
+      "thermal": 0.6579,
+      "dryness": 0.1664,
+      "vegetation": 0.1009
+    },
+    {
+      "site": "cell 33.5,55.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 55.5,
+      "topography": 0.4822,
+      "thermal": 0.2766,
+      "dryness": 0.5458,
+      "vegetation": 0.0617
+    },
+    {
+      "site": "cell 32.5,57.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 57.5,
+      "topography": 0.5925,
+      "thermal": 0.3402,
+      "dryness": 0.5421,
+      "vegetation": 0.1159
+    },
+    {
+      "site": "cell 31.5,52.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 52.5,
+      "topography": 0.7533,
+      "thermal": 0.0766,
+      "dryness": 0.6804,
+      "vegetation": 0.4075
+    },
+    {
+      "site": "cell 32.5,56.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 56.5,
+      "topography": 0.6056,
+      "thermal": 0.2187,
+      "dryness": 0.5477,
+      "vegetation": 0.2486
+    },
+    {
+      "site": "cell 22.5,43.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 43.5,
+      "topography": 0.3514,
+      "thermal": 0.4822,
+      "dryness": 0.1421,
+      "vegetation": 0.1364
+    },
+    {
+      "site": "cell 24.5,46.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 46.5,
+      "topography": 0.6411,
+      "thermal": 0.4692,
+      "dryness": 0.114,
+      "vegetation": 0.4785
+    },
+    {
+      "site": "cell 28.5,36.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 36.5,
+      "topography": 0.5533,
+      "thermal": 0.3364,
+      "dryness": 0.0953,
+      "vegetation": 0.5757
+    },
+    {
+      "site": "cell 26.5,48.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 48.5,
+      "topography": 0.3589,
+      "thermal": 0.4262,
+      "dryness": 0.1159,
+      "vegetation": 0.2692
+    },
+    {
+      "site": "cell 21.5,35.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 35.5,
+      "topography": 0.7196,
+      "thermal": 0.8841,
+      "dryness": 0.1757,
+      "vegetation": 0.1178
+    },
+    {
+      "site": "cell 22.5,36.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 36.5,
+      "topography": 0.428,
+      "thermal": 0.7551,
+      "dryness": 0.1009,
+      "vegetation": 0.0299
+    },
+    {
+      "site": "cell 26.5,36.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 36.5,
+      "topography": 0.5888,
+      "thermal": 0.886,
+      "dryness": 0.1215,
+      "vegetation": 0.0467
+    },
+    {
+      "site": "cell 23.5,34.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 34.5,
+      "topography": 0.643,
+      "thermal": 0.8486,
+      "dryness": 0.0019,
+      "vegetation": 0.2579
+    },
+    {
+      "site": "cell 27.5,40.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 40.5,
+      "topography": 0.5907,
+      "thermal": 0.271,
+      "dryness": 0.1047,
+      "vegetation": 0.6822
+    },
+    {
+      "site": "cell 24.5,42.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 42.5,
+      "topography": 0.443,
+      "thermal": 0.5009,
+      "dryness": 0.172,
+      "vegetation": 0.243
+    },
+    {
+      "site": "cell 28.5,58.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 58.5,
+      "topography": 0.8598,
+      "thermal": 0.3103,
+      "dryness": 0.6505,
+      "vegetation": 0.3738
+    },
+    {
+      "site": "cell 29.5,59.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 59.5,
+      "topography": 0.6636,
+      "thermal": 0.7963,
+      "dryness": 0.3159,
+      "vegetation": 0.028
+    },
+    {
+      "site": "cell 28.5,40.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 40.5,
+      "topography": 0.6075,
+      "thermal": 0.1981,
+      "dryness": 0.1776,
+      "vegetation": 0.7252
+    },
+    {
+      "site": "cell 23.5,42.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 42.5,
+      "topography": 0.185,
+      "thermal": 0.4523,
+      "dryness": 0.1439,
+      "vegetation": 0.0766
+    },
+    {
+      "site": "cell 33.5,50.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 50.5,
+      "topography": 0.8299,
+      "thermal": 0.0411,
+      "dryness": 0.7907,
+      "vegetation": 0.4953
+    },
+    {
+      "site": "cell 30.5,34.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 34.5,
+      "topography": 0.6467,
+      "thermal": 0.1514,
+      "dryness": 0.4953,
+      "vegetation": 0.4972
+    },
+    {
+      "site": "cell 29.5,54.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 54.5,
+      "topography": 0.772,
+      "thermal": 0.0972,
+      "dryness": 0.6972,
+      "vegetation": 0.486
+    },
+    {
+      "site": "cell 25.5,49.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 49.5,
+      "topography": 0.3215,
+      "thermal": 0.486,
+      "dryness": 0.0654,
+      "vegetation": 0.2748
+    },
+    {
+      "site": "cell 28.5,39.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 39.5,
+      "topography": 0.585,
+      "thermal": 0.2336,
+      "dryness": 0.2318,
+      "vegetation": 0.6336
+    },
+    {
+      "site": "cell 26.5,41.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 41.5,
+      "topography": 0.486,
+      "thermal": 0.4206,
+      "dryness": 0.2262,
+      "vegetation": 0.3533
+    },
+    {
+      "site": "cell 28.5,38.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 38.5,
+      "topography": 0.3944,
+      "thermal": 0.3196,
+      "dryness": 0.157,
+      "vegetation": 0.4299
+    },
+    {
+      "site": "cell 30.5,59.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 59.5,
+      "topography": 0.7944,
+      "thermal": 0.7178,
+      "dryness": 0.3495,
+      "vegetation": 0.2411
+    },
+    {
+      "site": "cell 24.5,37.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 37.5,
+      "topography": 0.6093,
+      "thermal": 0.8393,
+      "dryness": 0.1065,
+      "vegetation": 0.1832
+    },
+    {
+      "site": "cell 26.5,40.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 40.5,
+      "topography": 0.4393,
+      "thermal": 0.3981,
+      "dryness": 0.1271,
+      "vegetation": 0.4393
+    },
+    {
+      "site": "cell 30.5,53.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 53.5,
+      "topography": 0.8131,
+      "thermal": 0.0692,
+      "dryness": 0.686,
+      "vegetation": 0.5907
+    },
+    {
+      "site": "cell 24.5,44.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 44.5,
+      "topography": 0.329,
+      "thermal": 0.4243,
+      "dryness": 0.1551,
+      "vegetation": 0.2785
+    },
+    {
+      "site": "cell 27.5,34.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 34.5,
+      "topography": 0.1664,
+      "thermal": 0.471,
+      "dryness": 0.0692,
+      "vegetation": 0.1589
+    },
+    {
+      "site": "cell 30.5,35.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 35.5,
+      "topography": 0.7832,
+      "thermal": 0.1458,
+      "dryness": 0.5869,
+      "vegetation": 0.6
+    },
+    {
+      "site": "cell 28.5,59.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 59.5,
+      "topography": 0.615,
+      "thermal": 0.6,
+      "dryness": 0.5084,
+      "vegetation": 0.0579
+    },
+    {
+      "site": "cell 20.5,43.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 43.5,
+      "topography": 0.3178,
+      "thermal": 0.671,
+      "dryness": 0.1252,
+      "vegetation": 0.071
+    },
+    {
+      "site": "cell 29.5,37.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 37.5,
+      "topography": 0.5626,
+      "thermal": 0.2692,
+      "dryness": 0.2393,
+      "vegetation": 0.6112
+    },
+    {
+      "site": "cell 25.5,40.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 40.5,
+      "topography": 0.4748,
+      "thermal": 0.4916,
+      "dryness": 0.2093,
+      "vegetation": 0.3271
+    },
+    {
+      "site": "cell 31.5,37.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 37.5,
+      "topography": 0.4168,
+      "thermal": 0.1645,
+      "dryness": 0.3215,
+      "vegetation": 0.4897
+    },
+    {
+      "site": "cell 26.5,35.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 35.5,
+      "topography": 0.015,
+      "thermal": 0.4579,
+      "dryness": 0.0318,
+      "vegetation": 0.0953
+    },
+    {
+      "site": "cell 24.5,43.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 43.5,
+      "topography": 0.4075,
+      "thermal": 0.4299,
+      "dryness": 0.2673,
+      "vegetation": 0.286
+    },
+    {
+      "site": "cell 29.5,56.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 56.5,
+      "topography": 0.7925,
+      "thermal": 0.0579,
+      "dryness": 0.7121,
+      "vegetation": 0.6056
+    },
+    {
+      "site": "cell 22.5,45.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 45.5,
+      "topography": 0.4056,
+      "thermal": 0.6636,
+      "dryness": 0.1121,
+      "vegetation": 0.2131
+    },
+    {
+      "site": "cell 27.5,41.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 41.5,
+      "topography": 0.6393,
+      "thermal": 0.329,
+      "dryness": 0.2542,
+      "vegetation": 0.643
+    },
+    {
+      "site": "cell 23.5,47.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 47.5,
+      "topography": 0.2486,
+      "thermal": 0.4636,
+      "dryness": 0.0299,
+      "vegetation": 0.3346
+    },
+    {
+      "site": "cell 28.5,55.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 55.5,
+      "topography": 0.8841,
+      "thermal": 0.1944,
+      "dryness": 0.7271,
+      "vegetation": 0.5477
+    },
+    {
+      "site": "cell 31.5,57.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 57.5,
+      "topography": 0.6262,
+      "thermal": 0.4785,
+      "dryness": 0.5533,
+      "vegetation": 0.1794
+    },
+    {
+      "site": "cell 23.5,56.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 56.5,
+      "topography": 0.8355,
+      "thermal": 0.7907,
+      "dryness": 0.4374,
+      "vegetation": 0.1981
+    },
+    {
+      "site": "cell 23.5,57.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 57.5,
+      "topography": 0.9271,
+      "thermal": 0.5383,
+      "dryness": 0.5383,
+      "vegetation": 0.4486
+    },
+    {
+      "site": "cell 26.5,34.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 34.5,
+      "topography": 0.1907,
+      "thermal": 0.6673,
+      "dryness": 0.0636,
+      "vegetation": 0.0542
+    },
+    {
+      "site": "cell 19.5,55.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 55.5,
+      "topography": 0.2355,
+      "thermal": 0.6393,
+      "dryness": 0.0935,
+      "vegetation": 0.1065
+    },
+    {
+      "site": "cell 28.5,56.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 56.5,
+      "topography": 0.8654,
+      "thermal": 0.1439,
+      "dryness": 0.772,
+      "vegetation": 0.557
+    },
+    {
+      "site": "cell 28.5,41.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 41.5,
+      "topography": 0.6579,
+      "thermal": 0.2486,
+      "dryness": 0.2187,
+      "vegetation": 0.8037
+    },
+    {
+      "site": "cell 32.5,51.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 51.5,
+      "topography": 0.7757,
+      "thermal": 0.0636,
+      "dryness": 0.7009,
+      "vegetation": 0.6262
+    },
+    {
+      "site": "cell 29.5,39.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 39.5,
+      "topography": 0.5028,
+      "thermal": 0.2467,
+      "dryness": 0.1533,
+      "vegetation": 0.7196
+    },
+    {
+      "site": "cell 24.5,41.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 41.5,
+      "topography": 0.2766,
+      "thermal": 0.5514,
+      "dryness": 0.0916,
+      "vegetation": 0.2467
+    },
+    {
+      "site": "cell 24.5,38.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 38.5,
+      "topography": 0.9626,
+      "thermal": 0.8561,
+      "dryness": 0.1514,
+      "vegetation": 0.5794
+    },
+    {
+      "site": "cell 20.5,42.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 42.5,
+      "topography": 0.5346,
+      "thermal": 0.6056,
+      "dryness": 0.3327,
+      "vegetation": 0.2318
+    },
+    {
+      "site": "cell 24.5,49.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 49.5,
+      "topography": 0.2056,
+      "thermal": 0.4972,
+      "dryness": 0.0243,
+      "vegetation": 0.314
+    },
+    {
+      "site": "cell 22.5,46.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 46.5,
+      "topography": 0.5159,
+      "thermal": 0.4187,
+      "dryness": 0.3346,
+      "vegetation": 0.4
+    },
+    {
+      "site": "cell 24.5,50.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 50.5,
+      "topography": 0.2748,
+      "thermal": 0.6449,
+      "dryness": 0.0561,
+      "vegetation": 0.2093
+    },
+    {
+      "site": "cell 29.5,58.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 58.5,
+      "topography": 0.5364,
+      "thermal": 0.6505,
+      "dryness": 0.4449,
+      "vegetation": 0.0822
+    },
+    {
+      "site": "Qaidam Basin, China",
+      "kind": "known",
+      "lat": 37.0,
+      "lon": 95.0,
+      "topography": 0.0636,
+      "thermal": 0.015,
+      "dryness": 0.6916,
+      "vegetation": 0.0019
+    },
+    {
+      "site": "cell 20.5,36.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 36.5,
+      "topography": 0.8262,
+      "thermal": 0.8411,
+      "dryness": 0.3458,
+      "vegetation": 0.2841
+    },
+    {
+      "site": "cell 23.5,58.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 58.5,
+      "topography": 0.8467,
+      "thermal": 0.7009,
+      "dryness": 0.5701,
+      "vegetation": 0.2224
+    },
+    {
+      "site": "cell 25.5,39.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 39.5,
+      "topography": 0.6168,
+      "thermal": 0.5701,
+      "dryness": 0.2598,
+      "vegetation": 0.4374
+    },
+    {
+      "site": "cell 23.5,41.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 41.5,
+      "topography": 0.3121,
+      "thermal": 0.6037,
+      "dryness": 0.2206,
+      "vegetation": 0.1402
+    },
+    {
+      "site": "cell 25.5,48.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 48.5,
+      "topography": 0.2336,
+      "thermal": 0.3944,
+      "dryness": 0.0673,
+      "vegetation": 0.4243
+    },
+    {
+      "site": "cell 29.5,40.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 40.5,
+      "topography": 0.5047,
+      "thermal": 0.2374,
+      "dryness": 0.2224,
+      "vegetation": 0.7084
+    },
+    {
+      "site": "cell 24.5,45.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 45.5,
+      "topography": 0.3495,
+      "thermal": 0.4991,
+      "dryness": 0.0785,
+      "vegetation": 0.443
+    },
+    {
+      "site": "cell 19.5,42.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 42.5,
+      "topography": 0.8075,
+      "thermal": 0.3645,
+      "dryness": 0.5794,
+      "vegetation": 0.5533
+    },
+    {
+      "site": "cell 19.5,43.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 43.5,
+      "topography": 0.6374,
+      "thermal": 0.6785,
+      "dryness": 0.428,
+      "vegetation": 0.2243
+    },
+    {
+      "site": "cell 26.5,42.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 42.5,
+      "topography": 0.3832,
+      "thermal": 0.4,
+      "dryness": 0.3121,
+      "vegetation": 0.3664
+    },
+    {
+      "site": "cell 32.5,37.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 37.5,
+      "topography": 0.357,
+      "thermal": 0.1477,
+      "dryness": 0.4093,
+      "vegetation": 0.5047
+    },
+    {
+      "site": "cell 18.5,43.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 43.5,
+      "topography": 0.7421,
+      "thermal": 0.3383,
+      "dryness": 0.6318,
+      "vegetation": 0.4879
+    },
+    {
+      "site": "cell 27.5,55.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 55.5,
+      "topography": 0.9477,
+      "thermal": 0.5907,
+      "dryness": 0.729,
+      "vegetation": 0.3514
+    },
+    {
+      "site": "cell 27.5,54.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 54.5,
+      "topography": 0.9383,
+      "thermal": 0.4355,
+      "dryness": 0.6879,
+      "vegetation": 0.5402
+    },
+    {
+      "site": "cell 30.5,40.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 40.5,
+      "topography": 0.3421,
+      "thermal": 0.1869,
+      "dryness": 0.215,
+      "vegetation": 0.6636
+    },
+    {
+      "site": "cell 32.5,50.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 50.5,
+      "topography": 0.9813,
+      "thermal": 0.0243,
+      "dryness": 0.8972,
+      "vegetation": 0.7925
+    },
+    {
+      "site": "cell 33.5,37.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 37.5,
+      "topography": 0.3738,
+      "thermal": 0.1159,
+      "dryness": 0.4598,
+      "vegetation": 0.5196
+    },
+    {
+      "site": "cell 32.5,40.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 40.5,
+      "topography": 0.415,
+      "thermal": 0.1551,
+      "dryness": 0.2935,
+      "vegetation": 0.6953
+    },
+    {
+      "site": "cell 25.5,41.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 41.5,
+      "topography": 0.3664,
+      "thermal": 0.5047,
+      "dryness": 0.2075,
+      "vegetation": 0.3888
+    },
+    {
+      "site": "San Rafael Swell, Utah, USA",
+      "kind": "known",
+      "lat": 38.8,
+      "lon": -110.7,
+      "topography": 0.7308,
+      "thermal": 0.0168,
+      "dryness": 0.6822,
+      "vegetation": 0.7738
+    },
+    {
+      "site": "cell 20.5,55.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 55.5,
+      "topography": 0.4935,
+      "thermal": 0.8542,
+      "dryness": 0.0168,
+      "vegetation": 0.3626
+    },
+    {
+      "site": "cell 26.5,58.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 58.5,
+      "topography": 0.8804,
+      "thermal": 0.7065,
+      "dryness": 0.7308,
+      "vegetation": 0.1907
+    },
+    {
+      "site": "cell 25.5,42.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 42.5,
+      "topography": 0.4486,
+      "thermal": 0.5626,
+      "dryness": 0.2636,
+      "vegetation": 0.3701
+    },
+    {
+      "site": "cell 21.5,45.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 45.5,
+      "topography": 0.3776,
+      "thermal": 0.5589,
+      "dryness": 0.2748,
+      "vegetation": 0.2897
+    },
+    {
+      "site": "cell 26.5,47.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 47.5,
+      "topography": 0.2654,
+      "thermal": 0.3514,
+      "dryness": 0.2374,
+      "vegetation": 0.4224
+    },
+    {
+      "site": "cell 24.5,47.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 47.5,
+      "topography": 0.2953,
+      "thermal": 0.4729,
+      "dryness": 0.0336,
+      "vegetation": 0.5383
+    },
+    {
+      "site": "cell 26.5,59.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 59.5,
+      "topography": 0.7963,
+      "thermal": 0.7664,
+      "dryness": 0.6673,
+      "vegetation": 0.1121
+    },
+    {
+      "site": "cell 31.5,51.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 51.5,
+      "topography": 0.9645,
+      "thermal": 0.0299,
+      "dryness": 0.8729,
+      "vegetation": 0.8224
+    },
+    {
+      "site": "cell 22.5,42.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 42.5,
+      "topography": 0.2131,
+      "thermal": 0.5533,
+      "dryness": 0.372,
+      "vegetation": 0.043
+    },
+    {
+      "site": "cell 29.5,53.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 53.5,
+      "topography": 0.8897,
+      "thermal": 0.0804,
+      "dryness": 0.7439,
+      "vegetation": 0.828
+    },
+    {
+      "site": "cell 30.5,58.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 58.5,
+      "topography": 0.557,
+      "thermal": 0.7925,
+      "dryness": 0.4336,
+      "vegetation": 0.0935
+    },
+    {
+      "site": "Moab, Utah, USA",
+      "kind": "known",
+      "lat": 38.57,
+      "lon": -109.55,
+      "topography": 0.9495,
+      "thermal": 0.0336,
+      "dryness": 0.8056,
+      "vegetation": 0.886
+    },
+    {
+      "site": "cell 33.5,40.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 40.5,
+      "topography": 0.4112,
+      "thermal": 0.1495,
+      "dryness": 0.3832,
+      "vegetation": 0.6505
+    },
+    {
+      "site": "cell 20.5,57.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 57.5,
+      "topography": 0.2598,
+      "thermal": 0.7589,
+      "dryness": 0.0075,
+      "vegetation": 0.2636
+    },
+    {
+      "site": "cell 24.5,40.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 40.5,
+      "topography": 0.4019,
+      "thermal": 0.757,
+      "dryness": 0.0748,
+      "vegetation": 0.3477
+    },
+    {
+      "site": "cell 32.5,41.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 41.5,
+      "topography": 0.3458,
+      "thermal": 0.1963,
+      "dryness": 0.3084,
+      "vegetation": 0.6187
+    },
+    {
+      "site": "cell 26.5,44.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 44.5,
+      "topography": 0.5271,
+      "thermal": 0.4112,
+      "dryness": 0.1944,
+      "vegetation": 0.7065
+    },
+    {
+      "site": "cell 30.5,52.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 52.5,
+      "topography": 0.9421,
+      "thermal": 0.0355,
+      "dryness": 0.8299,
+      "vegetation": 0.8654
+    },
+    {
+      "site": "cell 25.5,46.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 46.5,
+      "topography": 0.3757,
+      "thermal": 0.4093,
+      "dryness": 0.1738,
+      "vegetation": 0.5832
+    },
+    {
+      "site": "cell 22.5,47.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 47.5,
+      "topography": 0.1776,
+      "thermal": 0.5308,
+      "dryness": 0.1383,
+      "vegetation": 0.2972
+    },
+    {
+      "site": "cell 23.5,50.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 50.5,
+      "topography": 0.2449,
+      "thermal": 0.6972,
+      "dryness": 0.0393,
+      "vegetation": 0.2991
+    },
+    {
+      "site": "cell 20.5,56.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 56.5,
+      "topography": 0.1888,
+      "thermal": 0.7159,
+      "dryness": 0.0093,
+      "vegetation": 0.2542
+    },
+    {
+      "site": "cell 26.5,49.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 49.5,
+      "topography": 0.228,
+      "thermal": 0.5346,
+      "dryness": 0.2579,
+      "vegetation": 0.2262
+    },
+    {
+      "site": "cell 25.5,45.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 45.5,
+      "topography": 0.4561,
+      "thermal": 0.4168,
+      "dryness": 0.2449,
+      "vegetation": 0.5963
+    },
+    {
+      "site": "cell 31.5,58.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 58.5,
+      "topography": 0.385,
+      "thermal": 0.6206,
+      "dryness": 0.5346,
+      "vegetation": 0.0318
+    },
+    {
+      "site": "cell 22.5,58.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 58.5,
+      "topography": 0.7065,
+      "thermal": 0.8729,
+      "dryness": 0.3178,
+      "vegetation": 0.3196
+    },
+    {
+      "site": "cell 29.5,38.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 38.5,
+      "topography": 0.4187,
+      "thermal": 0.2411,
+      "dryness": 0.1832,
+      "vegetation": 0.8
+    },
+    {
+      "site": "cell 27.5,59.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 59.5,
+      "topography": 0.6561,
+      "thermal": 0.7364,
+      "dryness": 0.5776,
+      "vegetation": 0.1495
+    },
+    {
+      "site": "cell 22.5,56.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 56.5,
+      "topography": 0.3869,
+      "thermal": 0.8935,
+      "dryness": 0.1364,
+      "vegetation": 0.1645
+    },
+    {
+      "site": "cell 28.5,54.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 54.5,
+      "topography": 0.8935,
+      "thermal": 0.1776,
+      "dryness": 0.7421,
+      "vegetation": 0.7813
+    },
+    {
+      "site": "cell 31.5,36.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 36.5,
+      "topography": 0.4318,
+      "thermal": 0.0953,
+      "dryness": 0.5626,
+      "vegetation": 0.5869
+    },
+    {
+      "site": "cell 30.5,39.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 39.5,
+      "topography": 0.2804,
+      "thermal": 0.1907,
+      "dryness": 0.2411,
+      "vegetation": 0.6598
+    },
+    {
+      "site": "cell 28.5,57.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 57.5,
+      "topography": 0.8636,
+      "thermal": 0.2897,
+      "dryness": 0.7551,
+      "vegetation": 0.6355
+    },
+    {
+      "site": "cell 24.5,56.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 56.5,
+      "topography": 0.7607,
+      "thermal": 0.7327,
+      "dryness": 0.6299,
+      "vegetation": 0.2187
+    },
+    {
+      "site": "cell 33.5,49.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 49.5,
+      "topography": 0.972,
+      "thermal": 0.0262,
+      "dryness": 0.9047,
+      "vegetation": 0.8617
+    },
+    {
+      "site": "cell 18.5,44.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 44.5,
+      "topography": 0.5794,
+      "thermal": 0.5869,
+      "dryness": 0.3551,
+      "vegetation": 0.4598
+    },
+    {
+      "site": "cell 19.5,48.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 48.5,
+      "topography": 0.5701,
+      "thermal": 0.7607,
+      "dryness": 0.3776,
+      "vegetation": 0.2523
+    },
+    {
+      "site": "cell 21.5,46.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 46.5,
+      "topography": 0.2542,
+      "thermal": 0.4953,
+      "dryness": 0.2355,
+      "vegetation": 0.3402
+    },
+    {
+      "site": "cell 12.5,52.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 52.5,
+      "topography": 0.0449,
+      "thermal": 0.2785,
+      "dryness": 0.4318,
+      "vegetation": 0.1477
+    },
+    {
+      "site": "cell 31.5,38.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 38.5,
+      "topography": 0.3159,
+      "thermal": 0.1757,
+      "dryness": 0.357,
+      "vegetation": 0.6019
+    },
+    {
+      "site": "cell 24.5,39.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 39.5,
+      "topography": 0.8187,
+      "thermal": 0.7869,
+      "dryness": 0.2617,
+      "vegetation": 0.5981
+    },
+    {
+      "site": "cell 23.5,39.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 39.5,
+      "topography": 0.8748,
+      "thermal": 0.7738,
+      "dryness": 0.1907,
+      "vegetation": 0.7402
+    },
+    {
+      "site": "cell 23.5,51.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 51.5,
+      "topography": 0.2243,
+      "thermal": 0.8075,
+      "dryness": 0.1402,
+      "vegetation": 0.1103
+    },
+    {
+      "site": "cell 24.5,48.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 48.5,
+      "topography": 0.2093,
+      "thermal": 0.4486,
+      "dryness": 0.015,
+      "vegetation": 0.585
+    },
+    {
+      "site": "cell 21.5,38.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 38.5,
+      "topography": 0.0075,
+      "thermal": 0.4748,
+      "dryness": 0.3589,
+      "vegetation": 0.0112
+    },
+    {
+      "site": "cell 19.5,45.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 45.5,
+      "topography": 0.628,
+      "thermal": 0.6336,
+      "dryness": 0.228,
+      "vegetation": 0.6243
+    },
+    {
+      "site": "cell 20.5,46.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 46.5,
+      "topography": 0.2729,
+      "thermal": 0.6131,
+      "dryness": 0.1813,
+      "vegetation": 0.329
+    },
+    {
+      "site": "cell 28.5,42.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 42.5,
+      "topography": 0.3981,
+      "thermal": 0.2579,
+      "dryness": 0.2243,
+      "vegetation": 0.7757
+    },
+    {
+      "site": "cell 23.5,49.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 49.5,
+      "topography": 0.1607,
+      "thermal": 0.6729,
+      "dryness": 0.043,
+      "vegetation": 0.3065
+    },
+    {
+      "site": "cell 19.5,57.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 57.5,
+      "topography": 0.2075,
+      "thermal": 0.514,
+      "dryness": 0.0729,
+      "vegetation": 0.4841
+    },
+    {
+      "site": "Lanzarote, Spain",
+      "kind": "known",
+      "lat": 29.0469,
+      "lon": -13.631,
+      "topography": 0.7271,
+      "thermal": 0.1215,
+      "dryness": 0.8112,
+      "vegetation": 0.6617
+    },
+    {
+      "site": "cell 17.5,44.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 44.5,
+      "topography": 0.714,
+      "thermal": 0.6355,
+      "dryness": 0.4879,
+      "vegetation": 0.4617
+    },
+    {
+      "site": "cell 14.5,48.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 48.5,
+      "topography": 0.929,
+      "thermal": 0.4654,
+      "dryness": 0.6187,
+      "vegetation": 0.7178
+    },
+    {
+      "site": "cell 17.5,43.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 43.5,
+      "topography": 0.9738,
+      "thermal": 0.215,
+      "dryness": 0.7533,
+      "vegetation": 0.8766
+    },
+    {
+      "site": "cell 18.5,47.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 47.5,
+      "topography": 0.6542,
+      "thermal": 0.7421,
+      "dryness": 0.4056,
+      "vegetation": 0.3869
+    },
+    {
+      "site": "cell 16.5,44.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 44.5,
+      "topography": 0.8505,
+      "thermal": 0.3888,
+      "dryness": 0.6093,
+      "vegetation": 0.7346
+    },
+    {
+      "site": "cell 31.5,50.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 50.5,
+      "topography": 0.9963,
+      "thermal": 0.043,
+      "dryness": 0.9439,
+      "vegetation": 0.8972
+    },
+    {
+      "site": "cell 21.5,58.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 58.5,
+      "topography": 0.3271,
+      "thermal": 0.8112,
+      "dryness": 0.0355,
+      "vegetation": 0.3589
+    },
+    {
+      "site": "cell 22.5,57.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 57.5,
+      "topography": 0.5682,
+      "thermal": 0.8972,
+      "dryness": 0.2879,
+      "vegetation": 0.2673
+    },
+    {
+      "site": "cell 19.5,46.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 46.5,
+      "topography": 0.5196,
+      "thermal": 0.615,
+      "dryness": 0.2916,
+      "vegetation": 0.4991
+    },
+    {
+      "site": "cell 31.5,41.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 41.5,
+      "topography": 0.2841,
+      "thermal": 0.2168,
+      "dryness": 0.2897,
+      "vegetation": 0.6579
+    },
+    {
+      "site": "cell 29.5,41.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 41.5,
+      "topography": 0.3439,
+      "thermal": 0.243,
+      "dryness": 0.2486,
+      "vegetation": 0.7327
+    },
+    {
+      "site": "cell 21.5,42.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 42.5,
+      "topography": 0.4299,
+      "thermal": 0.6318,
+      "dryness": 0.4,
+      "vegetation": 0.2822
+    },
+    {
+      "site": "Hopi Buttes, Arizona, USA",
+      "kind": "known",
+      "lat": 35.8,
+      "lon": -110.5,
+      "topography": 0.6112,
+      "thermal": 0.0318,
+      "dryness": 0.6523,
+      "vegetation": 0.8168
+    },
+    {
+      "site": "cell 30.5,36.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 36.5,
+      "topography": 0.2991,
+      "thermal": 0.1178,
+      "dryness": 0.3664,
+      "vegetation": 0.6935
+    },
+    {
+      "site": "cell 20.5,35.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 35.5,
+      "topography": 0.4972,
+      "thermal": 0.8766,
+      "dryness": 0.3271,
+      "vegetation": 0.1813
+    },
+    {
+      "site": "cell 26.5,57.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 57.5,
+      "topography": 0.8206,
+      "thermal": 0.6916,
+      "dryness": 0.7178,
+      "vegetation": 0.3028
+    },
+    {
+      "site": "cell 19.5,44.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 44.5,
+      "topography": 0.5252,
+      "thermal": 0.5738,
+      "dryness": 0.243,
+      "vegetation": 0.6037
+    },
+    {
+      "site": "cell 33.5,46.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 46.5,
+      "topography": 0.9607,
+      "thermal": 0.086,
+      "dryness": 0.8692,
+      "vegetation": 0.8991
+    },
+    {
+      "site": "cell 25.5,50.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 50.5,
+      "topography": 0.1234,
+      "thermal": 0.529,
+      "dryness": 0.3645,
+      "vegetation": 0.1215
+    },
+    {
+      "site": "Cinder Lake Crater Field, USA",
+      "kind": "known",
+      "lat": 35.3,
+      "lon": -111.7,
+      "topography": 0.957,
+      "thermal": 0.0131,
+      "dryness": 0.8598,
+      "vegetation": 0.9869
+    },
+    {
+      "site": "cell 29.5,52.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 52.5,
+      "topography": 0.9178,
+      "thermal": 0.0729,
+      "dryness": 0.8486,
+      "vegetation": 0.8953
+    },
+    {
+      "site": "cell 25.5,36.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 36.5,
+      "topography": 0.0411,
+      "thermal": 0.6897,
+      "dryness": 0.2336,
+      "vegetation": 0.0187
+    },
+    {
+      "site": "cell 22.5,50.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 50.5,
+      "topography": 0.2916,
+      "thermal": 0.7533,
+      "dryness": 0.0598,
+      "vegetation": 0.3813
+    },
+    {
+      "site": "cell 27.5,44.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 44.5,
+      "topography": 0.3364,
+      "thermal": 0.3682,
+      "dryness": 0.1794,
+      "vegetation": 0.6916
+    },
+    {
+      "site": "cell 19.5,36.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 36.5,
+      "topography": 0.8243,
+      "thermal": 0.7346,
+      "dryness": 0.5308,
+      "vegetation": 0.471
+    },
+    {
+      "site": "cell 31.5,40.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 40.5,
+      "topography": 0.3028,
+      "thermal": 0.1701,
+      "dryness": 0.2692,
+      "vegetation": 0.7701
+    },
+    {
+      "site": "cell 33.5,48.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 48.5,
+      "topography": 0.9888,
+      "thermal": 0.0449,
+      "dryness": 0.9346,
+      "vegetation": 0.9252
+    },
+    {
+      "site": "cell 27.5,53.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 53.5,
+      "topography": 0.8822,
+      "thermal": 0.4505,
+      "dryness": 0.7084,
+      "vegetation": 0.6411
+    },
+    {
+      "site": "cell 23.5,40.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 40.5,
+      "topography": 0.4991,
+      "thermal": 0.5925,
+      "dryness": 0.3477,
+      "vegetation": 0.4748
+    },
+    {
+      "site": "cell 32.5,49.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 49.5,
+      "topography": 0.9981,
+      "thermal": 0.0542,
+      "dryness": 0.9533,
+      "vegetation": 0.9047
+    },
+    {
+      "site": "cell 21.5,55.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 55.5,
+      "topography": 0.6318,
+      "thermal": 0.9607,
+      "dryness": 0.0131,
+      "vegetation": 0.5776
+    },
+    {
+      "site": "cell 21.5,56.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 56.5,
+      "topography": 0.1551,
+      "thermal": 0.8785,
+      "dryness": 0.0187,
+      "vegetation": 0.1701
+    },
+    {
+      "site": "cell 32.5,38.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 38.5,
+      "topography": 0.215,
+      "thermal": 0.1271,
+      "dryness": 0.3009,
+      "vegetation": 0.6991
+    },
+    {
+      "site": "cell 23.5,53.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 53.5,
+      "topography": 0.4654,
+      "thermal": 0.8,
+      "dryness": 0.1589,
+      "vegetation": 0.4262
+    },
+    {
+      "site": "cell 22.5,52.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 52.5,
+      "topography": 0.3701,
+      "thermal": 0.8953,
+      "dryness": 0.071,
+      "vegetation": 0.3215
+    },
+    {
+      "site": "cell 30.5,51.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 51.5,
+      "topography": 0.9907,
+      "thermal": 0.0486,
+      "dryness": 0.9458,
+      "vegetation": 0.9178
+    },
+    {
+      "site": "cell 27.5,56.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 56.5,
+      "topography": 0.8673,
+      "thermal": 0.4617,
+      "dryness": 0.7402,
+      "vegetation": 0.5888
+    },
+    {
+      "site": "cell 25.5,44.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 44.5,
+      "topography": 0.4897,
+      "thermal": 0.4075,
+      "dryness": 0.271,
+      "vegetation": 0.7364
+    },
+    {
+      "site": "cell 33.5,47.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 47.5,
+      "topography": 0.9682,
+      "thermal": 0.0785,
+      "dryness": 0.8841,
+      "vegetation": 0.9327
+    },
+    {
+      "site": "cell 30.5,37.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 37.5,
+      "topography": 0.314,
+      "thermal": 0.157,
+      "dryness": 0.3308,
+      "vegetation": 0.7514
+    },
+    {
+      "site": "cell 20.5,41.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 41.5,
+      "topography": 0.8224,
+      "thermal": 0.314,
+      "dryness": 0.6262,
+      "vegetation": 0.8131
+    },
+    {
+      "site": "cell 15.5,44.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 44.5,
+      "topography": 0.9196,
+      "thermal": 0.1664,
+      "dryness": 0.8318,
+      "vegetation": 0.8542
+    },
+    {
+      "site": "cell 22.5,38.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 38.5,
+      "topography": 0.0224,
+      "thermal": 0.7701,
+      "dryness": 0.1626,
+      "vegetation": 0.0206
+    },
+    {
+      "site": "cell 22.5,49.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 49.5,
+      "topography": 0.1832,
+      "thermal": 0.7028,
+      "dryness": 0.0822,
+      "vegetation": 0.3327
+    },
+    {
+      "site": "cell 25.5,47.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 47.5,
+      "topography": 0.2393,
+      "thermal": 0.4224,
+      "dryness": 0.086,
+      "vegetation": 0.6673
+    },
+    {
+      "site": "cell 19.5,56.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 56.5,
+      "topography": 0.0972,
+      "thermal": 0.5832,
+      "dryness": 0.0224,
+      "vegetation": 0.428
+    },
+    {
+      "site": "cell 28.5,53.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 53.5,
+      "topography": 0.9121,
+      "thermal": 0.2093,
+      "dryness": 0.7944,
+      "vegetation": 0.8467
+    },
+    {
+      "site": "cell 22.5,41.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 41.5,
+      "topography": 0.2523,
+      "thermal": 0.6093,
+      "dryness": 0.4729,
+      "vegetation": 0.1047
+    },
+    {
+      "site": "cell 20.5,58.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 58.5,
+      "topography": 0.1121,
+      "thermal": 0.6542,
+      "dryness": 0.2953,
+      "vegetation": 0.1028
+    },
+    {
+      "site": "cell 22.5,59.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 59.5,
+      "topography": 0.7159,
+      "thermal": 0.6486,
+      "dryness": 0.4935,
+      "vegetation": 0.5252
+    },
+    {
+      "site": "cell 22.5,55.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 55.5,
+      "topography": 0.4336,
+      "thermal": 0.9477,
+      "dryness": 0.0505,
+      "vegetation": 0.385
+    },
+    {
+      "site": "cell 19.5,47.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 47.5,
+      "topography": 0.4953,
+      "thermal": 0.6935,
+      "dryness": 0.3514,
+      "vegetation": 0.4019
+    },
+    {
+      "site": "Sunset Crater, Arizona, USA",
+      "kind": "known",
+      "lat": 35.37,
+      "lon": -111.5,
+      "topography": 0.8617,
+      "thermal": 0.028,
+      "dryness": 0.8505,
+      "vegetation": 0.9402
+    },
+    {
+      "site": "cell 30.5,41.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 41.5,
+      "topography": 0.2168,
+      "thermal": 0.2262,
+      "dryness": 0.2729,
+      "vegetation": 0.6654
+    },
+    {
+      "site": "cell 21.5,57.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 57.5,
+      "topography": 0.1514,
+      "thermal": 0.9159,
+      "dryness": 0.0449,
+      "vegetation": 0.1383
+    },
+    {
+      "site": "cell 23.5,48.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 48.5,
+      "topography": 0.1533,
+      "thermal": 0.5159,
+      "dryness": 0.0262,
+      "vegetation": 0.5701
+    },
+    {
+      "site": "cell 18.5,42.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 42.5,
+      "topography": 0.9234,
+      "thermal": 0.2542,
+      "dryness": 0.7682,
+      "vegetation": 0.8673
+    },
+    {
+      "site": "cell 31.5,35.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 35.5,
+      "topography": 0.8486,
+      "thermal": 0.1421,
+      "dryness": 0.8411,
+      "vegetation": 0.8318
+    },
+    {
+      "site": "cell 21.5,34.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 34.5,
+      "topography": 0.6729,
+      "thermal": 0.929,
+      "dryness": 0.3738,
+      "vegetation": 0.3439
+    },
+    {
+      "site": "cell 23.5,38.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 38.5,
+      "topography": 0.4355,
+      "thermal": 0.957,
+      "dryness": 0.1477,
+      "vegetation": 0.3047
+    },
+    {
+      "site": "cell 21.5,41.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 41.5,
+      "topography": 0.4579,
+      "thermal": 0.5252,
+      "dryness": 0.5514,
+      "vegetation": 0.3551
+    },
+    {
+      "site": "cell 14.5,45.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 45.5,
+      "topography": 0.9047,
+      "thermal": 0.3065,
+      "dryness": 0.7364,
+      "vegetation": 0.8374
+    },
+    {
+      "site": "cell 22.5,51.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 51.5,
+      "topography": 0.2037,
+      "thermal": 0.8224,
+      "dryness": 0.1963,
+      "vegetation": 0.157
+    },
+    {
+      "site": "cell 28.5,52.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 52.5,
+      "topography": 0.9589,
+      "thermal": 0.2636,
+      "dryness": 0.8131,
+      "vegetation": 0.8598
+    },
+    {
+      "site": "cell 16.5,45.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 45.5,
+      "topography": 0.5589,
+      "thermal": 0.7121,
+      "dryness": 0.4692,
+      "vegetation": 0.3607
+    },
+    {
+      "site": "cell 29.5,42.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 42.5,
+      "topography": 0.3103,
+      "thermal": 0.2673,
+      "dryness": 0.3047,
+      "vegetation": 0.714
+    },
+    {
+      "site": "cell 15.5,45.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 45.5,
+      "topography": 0.6486,
+      "thermal": 0.8318,
+      "dryness": 0.5103,
+      "vegetation": 0.2879
+    },
+    {
+      "site": "cell 25.5,43.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 43.5,
+      "topography": 0.2636,
+      "thermal": 0.4019,
+      "dryness": 0.3794,
+      "vegetation": 0.4579
+    },
+    {
+      "site": "cell 20.5,54.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 54.5,
+      "topography": 0.5551,
+      "thermal": 0.9701,
+      "dryness": 0.0374,
+      "vegetation": 0.5346
+    },
+    {
+      "site": "cell 18.5,46.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 46.5,
+      "topography": 0.514,
+      "thermal": 0.6112,
+      "dryness": 0.4187,
+      "vegetation": 0.4692
+    },
+    {
+      "site": "cell 14.5,47.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 47.5,
+      "topography": 0.9215,
+      "thermal": 0.4841,
+      "dryness": 0.671,
+      "vegetation": 0.7533
+    },
+    {
+      "site": "cell 18.5,45.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 45.5,
+      "topography": 0.5009,
+      "thermal": 0.5813,
+      "dryness": 0.3626,
+      "vegetation": 0.5458
+    },
+    {
+      "site": "cell 26.5,45.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 45.5,
+      "topography": 0.271,
+      "thermal": 0.3776,
+      "dryness": 0.1888,
+      "vegetation": 0.6879
+    },
+    {
+      "site": "cell 14.5,44.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 44.5,
+      "topography": 0.9533,
+      "thermal": 0.1028,
+      "dryness": 0.9084,
+      "vegetation": 0.929
+    },
+    {
+      "site": "cell 33.5,41.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 41.5,
+      "topography": 0.1981,
+      "thermal": 0.1682,
+      "dryness": 0.3944,
+      "vegetation": 0.6206
+    },
+    {
+      "site": "cell 23.5,52.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 52.5,
+      "topography": 0.2374,
+      "thermal": 0.8131,
+      "dryness": 0.2131,
+      "vegetation": 0.2
+    },
+    {
+      "site": "Black Point Lava Flow, Arizona, USA",
+      "kind": "known",
+      "lat": 35.67,
+      "lon": -111.4,
+      "topography": 0.5607,
+      "thermal": 0.0523,
+      "dryness": 0.7495,
+      "vegetation": 0.7551
+    },
+    {
+      "site": "cell 32.5,39.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 39.5,
+      "topography": 0.2112,
+      "thermal": 0.1252,
+      "dryness": 0.3196,
+      "vegetation": 0.7607
+    },
+    {
+      "site": "cell 20.5,44.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 44.5,
+      "topography": 0.2972,
+      "thermal": 0.643,
+      "dryness": 0.1327,
+      "vegetation": 0.5234
+    },
+    {
+      "site": "cell 21.5,40.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 40.5,
+      "topography": 0.8336,
+      "thermal": 0.3495,
+      "dryness": 0.7065,
+      "vegetation": 0.7869
+    },
+    {
+      "site": "Lake Salda, Turkey",
+      "kind": "known",
+      "lat": 37.5,
+      "lon": 29.7,
+      "topography": 0.8785,
+      "thermal": 0.0224,
+      "dryness": 0.8953,
+      "vegetation": 0.972
+    },
+    {
+      "site": "SP Mountain, Arizona, USA",
+      "kind": "known",
+      "lat": 35.6,
+      "lon": -111.6,
+      "topography": 0.6785,
+      "thermal": 0.0374,
+      "dryness": 0.7963,
+      "vegetation": 0.8579
+    },
+    {
+      "site": "cell 22.5,54.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 54.5,
+      "topography": 0.8056,
+      "thermal": 0.9738,
+      "dryness": 0.0804,
+      "vegetation": 0.7645
+    },
+    {
+      "site": "cell 22.5,39.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 39.5,
+      "topography": 0.7869,
+      "thermal": 0.9084,
+      "dryness": 0.2766,
+      "vegetation": 0.6168
+    },
+    {
+      "site": "cell 20.5,49.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 49.5,
+      "topography": 0.4542,
+      "thermal": 0.7776,
+      "dryness": 0.3925,
+      "vegetation": 0.2935
+    },
+    {
+      "site": "cell 15.5,49.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 49.5,
+      "topography": 0.871,
+      "thermal": 0.4411,
+      "dryness": 0.5963,
+      "vegetation": 0.8523
+    },
+    {
+      "site": "cell 19.5,54.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 54.5,
+      "topography": 0.3383,
+      "thermal": 0.8206,
+      "dryness": 0.1701,
+      "vegetation": 0.3645
+    },
+    {
+      "site": "Yellowstone, USA",
+      "kind": "known",
+      "lat": 44.6,
+      "lon": -110.5,
+      "topography": 0.7458,
+      "thermal": 0.0075,
+      "dryness": 0.8037,
+      "vegetation": 0.9626
+    },
+    {
+      "site": "cell 31.5,39.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 39.5,
+      "topography": 0.1944,
+      "thermal": 0.1626,
+      "dryness": 0.3065,
+      "vegetation": 0.7421
+    },
+    {
+      "site": "Lava Beds National Monument, USA",
+      "kind": "known",
+      "lat": 41.7,
+      "lon": -121.5,
+      "topography": 0.7364,
+      "thermal": 0.0206,
+      "dryness": 0.8187,
+      "vegetation": 0.9271
+    },
+    {
+      "site": "cell 25.5,56.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 56.5,
+      "topography": 0.7738,
+      "thermal": 0.5402,
+      "dryness": 0.7514,
+      "vegetation": 0.5103
+    },
+    {
+      "site": "cell 27.5,46.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 46.5,
+      "topography": 0.2579,
+      "thermal": 0.4037,
+      "dryness": 0.3439,
+      "vegetation": 0.5327
+    },
+    {
+      "site": "cell 26.5,56.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 56.5,
+      "topography": 0.5178,
+      "thermal": 0.3925,
+      "dryness": 0.8262,
+      "vegetation": 0.3252
+    },
+    {
+      "site": "cell 27.5,42.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 42.5,
+      "topography": 0.3682,
+      "thermal": 0.3178,
+      "dryness": 0.2991,
+      "vegetation": 0.7776
+    },
+    {
+      "site": "cell 21.5,51.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 51.5,
+      "topography": 0.2673,
+      "thermal": 0.8299,
+      "dryness": 0.2523,
+      "vegetation": 0.2075
+    },
+    {
+      "site": "cell 19.5,49.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 49.5,
+      "topography": 0.4841,
+      "thermal": 0.8336,
+      "dryness": 0.4355,
+      "vegetation": 0.2449
+    },
+    {
+      "site": "cell 33.5,36.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 36.5,
+      "topography": 0.6916,
+      "thermal": 0.0822,
+      "dryness": 0.7925,
+      "vegetation": 0.8505
+    },
+    {
+      "site": "cell 20.5,45.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 45.5,
+      "topography": 0.3645,
+      "thermal": 0.6374,
+      "dryness": 0.3234,
+      "vegetation": 0.4449
+    },
+    {
+      "site": "cell 30.5,42.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 42.5,
+      "topography": 0.2262,
+      "thermal": 0.2879,
+      "dryness": 0.329,
+      "vegetation": 0.6467
+    },
+    {
+      "site": "cell 26.5,46.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 46.5,
+      "topography": 0.286,
+      "thermal": 0.4056,
+      "dryness": 0.2467,
+      "vegetation": 0.6766
+    },
+    {
+      "site": "cell 33.5,42.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 42.5,
+      "topography": 0.2561,
+      "thermal": 0.2224,
+      "dryness": 0.4486,
+      "vegetation": 0.628
+    },
+    {
+      "site": "cell 24.5,51.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 51.5,
+      "topography": 0.1589,
+      "thermal": 0.6467,
+      "dryness": 0.4748,
+      "vegetation": 0.0804
+    },
+    {
+      "site": "cell 21.5,54.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 54.5,
+      "topography": 0.7234,
+      "thermal": 0.9888,
+      "dryness": 0.0467,
+      "vegetation": 0.7439
+    },
+    {
+      "site": "cell 17.5,46.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 46.5,
+      "topography": 0.6243,
+      "thermal": 0.7383,
+      "dryness": 0.4411,
+      "vegetation": 0.5065
+    },
+    {
+      "site": "cell 27.5,45.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 45.5,
+      "topography": 0.1645,
+      "thermal": 0.3757,
+      "dryness": 0.1925,
+      "vegetation": 0.6542
+    },
+    {
+      "site": "cell 15.5,50.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 50.5,
+      "topography": 0.9252,
+      "thermal": 0.5271,
+      "dryness": 0.6206,
+      "vegetation": 0.8393
+    },
+    {
+      "site": "cell 20.5,34.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 34.5,
+      "topography": 0.5458,
+      "thermal": 0.9065,
+      "dryness": 0.4262,
+      "vegetation": 0.2766
+    },
+    {
+      "site": "cell 21.5,49.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 49.5,
+      "topography": 0.2822,
+      "thermal": 0.7682,
+      "dryness": 0.2037,
+      "vegetation": 0.3682
+    },
+    {
+      "site": "cell 14.5,39.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 39.5,
+      "topography": 0.985,
+      "thermal": 0.1607,
+      "dryness": 0.9402,
+      "vegetation": 0.9458
+    },
+    {
+      "site": "Verde Valley, Arizona, USA",
+      "kind": "known",
+      "lat": 34.6,
+      "lon": -111.9,
+      "topography": 0.8093,
+      "thermal": 0.0561,
+      "dryness": 0.8654,
+      "vegetation": 0.9514
+    },
+    {
+      "site": "cell 31.5,42.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 42.5,
+      "topography": 0.2206,
+      "thermal": 0.2654,
+      "dryness": 0.3364,
+      "vegetation": 0.6804
+    },
+    {
+      "site": "cell 33.5,38.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 38.5,
+      "topography": 0.2318,
+      "thermal": 0.114,
+      "dryness": 0.4112,
+      "vegetation": 0.772
+    },
+    {
+      "site": "cell 14.5,46.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 46.5,
+      "topography": 0.886,
+      "thermal": 0.6299,
+      "dryness": 0.6467,
+      "vegetation": 0.686
+    },
+    {
+      "site": "cell 22.5,48.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 48.5,
+      "topography": 0.1738,
+      "thermal": 0.5645,
+      "dryness": 0.1495,
+      "vegetation": 0.5364
+    },
+    {
+      "site": "cell 21.5,50.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 50.5,
+      "topography": 0.3009,
+      "thermal": 0.7888,
+      "dryness": 0.2168,
+      "vegetation": 0.372
+    },
+    {
+      "site": "cell 12.5,39.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 39.5,
+      "topography": 0.9832,
+      "thermal": 0.1047,
+      "dryness": 0.972,
+      "vegetation": 0.9813
+    },
+    {
+      "site": "cell 20.5,51.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 51.5,
+      "topography": 0.3308,
+      "thermal": 0.8579,
+      "dryness": 0.3103,
+      "vegetation": 0.2393
+    },
+    {
+      "site": "cell 18.5,57.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 57.5,
+      "topography": 0.0374,
+      "thermal": 0.3607,
+      "dryness": 0.286,
+      "vegetation": 0.4766
+    },
+    {
+      "site": "cell 27.5,48.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 48.5,
+      "topography": 0.2935,
+      "thermal": 0.5121,
+      "dryness": 0.4561,
+      "vegetation": 0.4131
+    },
+    {
+      "site": "cell 22.5,53.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 53.5,
+      "topography": 0.6673,
+      "thermal": 0.9533,
+      "dryness": 0.1084,
+      "vegetation": 0.7009
+    },
+    {
+      "site": "cell 17.5,45.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 45.5,
+      "topography": 0.4692,
+      "thermal": 0.6953,
+      "dryness": 0.3907,
+      "vegetation": 0.4804
+    },
+    {
+      "site": "cell 32.5,36.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 36.5,
+      "topography": 0.5308,
+      "thermal": 0.0935,
+      "dryness": 0.6897,
+      "vegetation": 0.8486
+    },
+    {
+      "site": "cell 32.5,43.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 43.5,
+      "topography": 0.157,
+      "thermal": 0.2598,
+      "dryness": 0.4766,
+      "vegetation": 0.5159
+    },
+    {
+      "site": "cell 30.5,43.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 43.5,
+      "topography": 0.2411,
+      "thermal": 0.2804,
+      "dryness": 0.385,
+      "vegetation": 0.6748
+    },
+    {
+      "site": "cell 13.5,39.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 39.5,
+      "topography": 0.9458,
+      "thermal": 0.1308,
+      "dryness": 0.957,
+      "vegetation": 0.957
+    },
+    {
+      "site": "cell 26.5,54.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 54.5,
+      "topography": 0.6,
+      "thermal": 0.7234,
+      "dryness": 0.6785,
+      "vegetation": 0.3103
+    },
+    {
+      "site": "cell 16.5,51.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 51.5,
+      "topography": 0.7551,
+      "thermal": 0.5607,
+      "dryness": 0.572,
+      "vegetation": 0.7383
+    },
+    {
+      "site": "cell 30.5,38.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 38.5,
+      "topography": 0.243,
+      "thermal": 0.1925,
+      "dryness": 0.3421,
+      "vegetation": 0.815
+    },
+    {
+      "site": "cell 13.5,38.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 38.5,
+      "topography": 0.9944,
+      "thermal": 0.1533,
+      "dryness": 0.985,
+      "vegetation": 0.9682
+    },
+    {
+      "site": "cell 20.5,50.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 50.5,
+      "topography": 0.3477,
+      "thermal": 0.8262,
+      "dryness": 0.3963,
+      "vegetation": 0.2355
+    },
+    {
+      "site": "cell 20.5,53.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 53.5,
+      "topography": 0.6822,
+      "thermal": 0.985,
+      "dryness": 0.0972,
+      "vegetation": 0.7215
+    },
+    {
+      "site": "cell 32.5,35.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 35.5,
+      "topography": 0.8561,
+      "thermal": 0.0897,
+      "dryness": 0.9178,
+      "vegetation": 0.9645
+    },
+    {
+      "site": "cell 33.5,39.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 39.5,
+      "topography": 0.2299,
+      "thermal": 0.129,
+      "dryness": 0.4019,
+      "vegetation": 0.8112
+    },
+    {
+      "site": "cell 18.5,48.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 48.5,
+      "topography": 0.7178,
+      "thermal": 0.8523,
+      "dryness": 0.4654,
+      "vegetation": 0.5215
+    },
+    {
+      "site": "cell 28.5,43.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 43.5,
+      "topography": 0.3346,
+      "thermal": 0.3626,
+      "dryness": 0.2654,
+      "vegetation": 0.8243
+    },
+    {
+      "site": "cell 20.5,47.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 47.5,
+      "topography": 0.1963,
+      "thermal": 0.7402,
+      "dryness": 0.2822,
+      "vegetation": 0.2953
+    },
+    {
+      "site": "cell 29.5,43.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 43.5,
+      "topography": 0.2,
+      "thermal": 0.3121,
+      "dryness": 0.3402,
+      "vegetation": 0.671
+    },
+    {
+      "site": "cell 13.5,45.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 45.5,
+      "topography": 0.9159,
+      "thermal": 0.4449,
+      "dryness": 0.7664,
+      "vegetation": 0.8336
+    },
+    {
+      "site": "cell 29.5,45.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 45.5,
+      "topography": 0.1626,
+      "thermal": 0.3701,
+      "dryness": 0.3888,
+      "vegetation": 0.529
+    },
+    {
+      "site": "cell 29.5,51.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 51.5,
+      "topography": 0.9028,
+      "thermal": 0.2112,
+      "dryness": 0.914,
+      "vegetation": 0.9065
+    },
+    {
+      "site": "cell 18.5,37.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 37.5,
+      "topography": 0.6692,
+      "thermal": 0.7626,
+      "dryness": 0.5907,
+      "vegetation": 0.4542
+    },
+    {
+      "site": "cell 32.5,42.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 42.5,
+      "topography": 0.1682,
+      "thermal": 0.2243,
+      "dryness": 0.3757,
+      "vegetation": 0.6972
+    },
+    {
+      "site": "cell 16.5,50.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 50.5,
+      "topography": 0.6037,
+      "thermal": 0.5981,
+      "dryness": 0.585,
+      "vegetation": 0.5645
+    },
+    {
+      "site": "cell 21.5,47.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 47.5,
+      "topography": 0.1495,
+      "thermal": 0.6523,
+      "dryness": 0.2019,
+      "vegetation": 0.4355
+    },
+    {
+      "site": "Rio Tinto, Spain",
+      "kind": "known",
+      "lat": 37.68,
+      "lon": -6.57,
+      "topography": 0.8542,
+      "thermal": 0.0673,
+      "dryness": 0.9327,
+      "vegetation": 0.9907
+    },
+    {
+      "site": "cell 13.5,44.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 44.5,
+      "topography": 0.9664,
+      "thermal": 0.3009,
+      "dryness": 0.8879,
+      "vegetation": 0.9215
+    },
+    {
+      "site": "cell 20.5,48.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 48.5,
+      "topography": 0.372,
+      "thermal": 0.7645,
+      "dryness": 0.3533,
+      "vegetation": 0.3963
+    },
+    {
+      "site": "cell 12.5,53.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 53.5,
+      "topography": 0.4879,
+      "thermal": 0.2449,
+      "dryness": 0.4804,
+      "vegetation": 0.9084
+    },
+    {
+      "site": "cell 25.5,59.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 59.5,
+      "topography": 0.4766,
+      "thermal": 0.8355,
+      "dryness": 0.6953,
+      "vegetation": 0.0897
+    },
+    {
+      "site": "cell 30.5,50.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 50.5,
+      "topography": 0.9346,
+      "thermal": 0.2299,
+      "dryness": 0.9383,
+      "vegetation": 0.9121
+    },
+    {
+      "site": "cell 21.5,52.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 52.5,
+      "topography": 0.3963,
+      "thermal": 0.9178,
+      "dryness": 0.2505,
+      "vegetation": 0.3776
+    },
+    {
+      "site": "cell 15.5,51.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 51.5,
+      "topography": 0.8374,
+      "thermal": 0.5421,
+      "dryness": 0.6692,
+      "vegetation": 0.7832
+    },
+    {
+      "site": "cell 27.5,47.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 47.5,
+      "topography": 0.2897,
+      "thermal": 0.4598,
+      "dryness": 0.3869,
+      "vegetation": 0.5944
+    },
+    {
+      "site": "cell 19.5,50.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 50.5,
+      "topography": 0.4916,
+      "thermal": 0.9047,
+      "dryness": 0.4243,
+      "vegetation": 0.3178
+    },
+    {
+      "site": "cell 33.5,35.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 35.5,
+      "topography": 0.8449,
+      "thermal": 0.0505,
+      "dryness": 0.9607,
+      "vegetation": 0.9832
+    },
+    {
+      "site": "cell 28.5,45.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 45.5,
+      "topography": 0.1364,
+      "thermal": 0.385,
+      "dryness": 0.3383,
+      "vegetation": 0.5664
+    },
+    {
+      "site": "cell 30.5,45.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 45.5,
+      "topography": 0.1701,
+      "thermal": 0.3533,
+      "dryness": 0.5215,
+      "vegetation": 0.4467
+    },
+    {
+      "site": "cell 19.5,35.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 35.5,
+      "topography": 0.5421,
+      "thermal": 0.9402,
+      "dryness": 0.4523,
+      "vegetation": 0.3084
+    },
+    {
+      "site": "cell 16.5,52.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 52.5,
+      "topography": 0.7084,
+      "thermal": 0.415,
+      "dryness": 0.6449,
+      "vegetation": 0.8093
+    },
+    {
+      "site": "cell 30.5,44.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 44.5,
+      "topography": 0.1813,
+      "thermal": 0.2935,
+      "dryness": 0.415,
+      "vegetation": 0.6299
+    },
+    {
+      "site": "cell 16.5,43.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 43.5,
+      "topography": 0.9308,
+      "thermal": 0.3084,
+      "dryness": 0.8785,
+      "vegetation": 0.9103
+    },
+    {
+      "site": "cell 32.5,48.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 48.5,
+      "topography": 0.8953,
+      "thermal": 0.2,
+      "dryness": 0.9196,
+      "vegetation": 0.9421
+    },
+    {
+      "site": "cell 16.5,46.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 46.5,
+      "topography": 0.2879,
+      "thermal": 0.7514,
+      "dryness": 0.486,
+      "vegetation": 0.215
+    },
+    {
+      "site": "cell 29.5,47.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 47.5,
+      "topography": 0.1869,
+      "thermal": 0.5327,
+      "dryness": 0.5047,
+      "vegetation": 0.3159
+    },
+    {
+      "site": "cell 31.5,43.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 43.5,
+      "topography": 0.1925,
+      "thermal": 0.2617,
+      "dryness": 0.4467,
+      "vegetation": 0.6561
+    },
+    {
+      "site": "cell 12.5,37.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 37.5,
+      "topography": 0.9009,
+      "thermal": 0.0991,
+      "dryness": 0.9944,
+      "vegetation": 0.9794
+    },
+    {
+      "site": "cell 19.5,53.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 53.5,
+      "topography": 0.7383,
+      "thermal": 0.9794,
+      "dryness": 0.2112,
+      "vegetation": 0.7308
+    },
+    {
+      "site": "cell 15.5,48.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 48.5,
+      "topography": 0.828,
+      "thermal": 0.5776,
+      "dryness": 0.6112,
+      "vegetation": 0.8206
+    },
+    {
+      "site": "cell 29.5,44.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 44.5,
+      "topography": 0.1477,
+      "thermal": 0.3439,
+      "dryness": 0.314,
+      "vegetation": 0.6692
+    },
+    {
+      "site": "cell 21.5,59.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 59.5,
+      "topography": 0.1327,
+      "thermal": 0.6598,
+      "dryness": 0.2785,
+      "vegetation": 0.3794
+    },
+    {
+      "site": "cell 17.5,51.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 51.5,
+      "topography": 0.5514,
+      "thermal": 0.5963,
+      "dryness": 0.5364,
+      "vegetation": 0.6131
+    },
+    {
+      "site": "cell 23.5,54.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 54.5,
+      "topography": 0.3607,
+      "thermal": 0.8449,
+      "dryness": 0.1981,
+      "vegetation": 0.5084
+    },
+    {
+      "site": "cell 15.5,43.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 43.5,
+      "topography": 0.9701,
+      "thermal": 0.286,
+      "dryness": 0.9271,
+      "vegetation": 0.9477
+    },
+    {
+      "site": "cell 16.5,47.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 47.5,
+      "topography": 0.5383,
+      "thermal": 0.7271,
+      "dryness": 0.5271,
+      "vegetation": 0.4916
+    },
+    {
+      "site": "cell 25.5,58.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 58.5,
+      "topography": 0.4505,
+      "thermal": 0.8879,
+      "dryness": 0.6766,
+      "vegetation": 0.0879
+    },
+    {
+      "site": "cell 15.5,38.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 38.5,
+      "topography": 0.9514,
+      "thermal": 0.2822,
+      "dryness": 0.9159,
+      "vegetation": 0.9551
+    },
+    {
+      "site": "cell 21.5,53.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 53.5,
+      "topography": 0.671,
+      "thermal": 0.9757,
+      "dryness": 0.1178,
+      "vegetation": 0.7888
+    },
+    {
+      "site": "cell 27.5,52.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 52.5,
+      "topography": 0.7682,
+      "thermal": 0.3589,
+      "dryness": 0.7813,
+      "vegetation": 0.8355
+    },
+    {
+      "site": "cell 17.5,37.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 37.5,
+      "topography": 0.8692,
+      "thermal": 0.8804,
+      "dryness": 0.6991,
+      "vegetation": 0.5009
+    },
+    {
+      "site": "cell 25.5,52.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 52.5,
+      "topography": 0.0037,
+      "thermal": 0.3963,
+      "dryness": 0.557,
+      "vegetation": 0.2561
+    },
+    {
+      "site": "cell 12.5,38.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 38.5,
+      "topography": 0.9869,
+      "thermal": 0.2523,
+      "dryness": 0.9832,
+      "vegetation": 0.9589
+    },
+    {
+      "site": "cell 12.5,54.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 54.5,
+      "topography": 0.4131,
+      "thermal": 0.2393,
+      "dryness": 0.4636,
+      "vegetation": 0.9234
+    },
+    {
+      "site": "cell 27.5,43.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 43.5,
+      "topography": 0.2617,
+      "thermal": 0.3477,
+      "dryness": 0.3607,
+      "vegetation": 0.7626
+    },
+    {
+      "site": "cell 19.5,34.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 34.5,
+      "topography": 0.3234,
+      "thermal": 0.9215,
+      "dryness": 0.4299,
+      "vegetation": 0.185
+    },
+    {
+      "site": "cell 29.5,49.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 49.5,
+      "topography": 0.0019,
+      "thermal": 0.2991,
+      "dryness": 0.9028,
+      "vegetation": 0.0131
+    },
+    {
+      "site": "cell 27.5,57.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 57.5,
+      "topography": 0.7813,
+      "thermal": 0.5888,
+      "dryness": 0.7776,
+      "vegetation": 0.6393
+    },
+    {
+      "site": "cell 18.5,36.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 36.5,
+      "topography": 0.6505,
+      "thermal": 0.7458,
+      "dryness": 0.6636,
+      "vegetation": 0.4654
+    },
+    {
+      "site": "cell 21.5,37.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 37.5,
+      "topography": 0.0336,
+      "thermal": 0.7439,
+      "dryness": 0.4617,
+      "vegetation": 0.0449
+    },
+    {
+      "site": "cell 28.5,44.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 44.5,
+      "topography": 0.1794,
+      "thermal": 0.3869,
+      "dryness": 0.2841,
+      "vegetation": 0.729
+    },
+    {
+      "site": "cell 22.5,40.5",
+      "kind": "grid",
+      "lat": 22.5,
+      "lon": 40.5,
+      "topography": 0.4523,
+      "thermal": 0.4131,
+      "dryness": 0.5607,
+      "vegetation": 0.7047
+    },
+    {
+      "site": "cell 20.5,52.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 52.5,
+      "topography": 0.4598,
+      "thermal": 0.9439,
+      "dryness": 0.2804,
+      "vegetation": 0.4636
+    },
+    {
+      "site": "cell 16.5,38.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 38.5,
+      "topography": 0.9776,
+      "thermal": 0.4561,
+      "dryness": 0.8822,
+      "vegetation": 0.871
+    },
+    {
+      "site": "cell 29.5,46.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 46.5,
+      "topography": 0.129,
+      "thermal": 0.4318,
+      "dryness": 0.4916,
+      "vegetation": 0.4318
+    },
+    {
+      "site": "cell 18.5,56.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 56.5,
+      "topography": 0.2467,
+      "thermal": 0.557,
+      "dryness": 0.4075,
+      "vegetation": 0.5178
+    },
+    {
+      "site": "cell 15.5,47.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 47.5,
+      "topography": 0.7514,
+      "thermal": 0.6841,
+      "dryness": 0.6019,
+      "vegetation": 0.7103
+    },
+    {
+      "site": "cell 15.5,46.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 46.5,
+      "topography": 0.3065,
+      "thermal": 0.9346,
+      "dryness": 0.4393,
+      "vegetation": 0.1682
+    },
+    {
+      "site": "cell 26.5,51.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 51.5,
+      "topography": 0.0206,
+      "thermal": 0.5477,
+      "dryness": 0.5402,
+      "vegetation": 0.172
+    },
+    {
+      "site": "cell 14.5,38.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 38.5,
+      "topography": 0.8972,
+      "thermal": 0.2019,
+      "dryness": 0.9664,
+      "vegetation": 0.9664
+    },
+    {
+      "site": "cell 29.5,48.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 48.5,
+      "topography": 0.0542,
+      "thermal": 0.428,
+      "dryness": 0.8449,
+      "vegetation": 0.0243
+    },
+    {
+      "site": "cell 17.5,52.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 52.5,
+      "topography": 0.5215,
+      "thermal": 0.6561,
+      "dryness": 0.471,
+      "vegetation": 0.6486
+    },
+    {
+      "site": "cell 21.5,48.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 48.5,
+      "topography": 0.1215,
+      "thermal": 0.7757,
+      "dryness": 0.2561,
+      "vegetation": 0.3383
+    },
+    {
+      "site": "cell 26.5,55.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 55.5,
+      "topography": 0.3402,
+      "thermal": 0.686,
+      "dryness": 0.7738,
+      "vegetation": 0.1346
+    },
+    {
+      "site": "cell 13.5,37.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 37.5,
+      "topography": 0.9757,
+      "thermal": 0.2355,
+      "dryness": 0.9963,
+      "vegetation": 0.9944
+    },
+    {
+      "site": "cell 26.5,43.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 43.5,
+      "topography": 0.2785,
+      "thermal": 0.3794,
+      "dryness": 0.3701,
+      "vegetation": 0.8075
+    },
+    {
+      "site": "cell 25.5,51.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 51.5,
+      "topography": 0.0748,
+      "thermal": 0.6262,
+      "dryness": 0.4673,
+      "vegetation": 0.2617
+    },
+    {
+      "site": "cell 28.5,46.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 46.5,
+      "topography": 0.1103,
+      "thermal": 0.4673,
+      "dryness": 0.4037,
+      "vegetation": 0.5308
+    },
+    {
+      "site": "cell 20.5,37.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 37.5,
+      "topography": 0.1084,
+      "thermal": 0.8822,
+      "dryness": 0.4991,
+      "vegetation": 0.0168
+    },
+    {
+      "site": "cell 23.5,55.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 55.5,
+      "topography": 0.3533,
+      "thermal": 0.9364,
+      "dryness": 0.3028,
+      "vegetation": 0.415
+    },
+    {
+      "site": "cell 19.5,41.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 41.5,
+      "topography": 0.9103,
+      "thermal": 0.729,
+      "dryness": 0.6336,
+      "vegetation": 0.8561
+    },
+    {
+      "site": "cell 17.5,54.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 54.5,
+      "topography": 0.7121,
+      "thermal": 0.4393,
+      "dryness": 0.7626,
+      "vegetation": 0.8187
+    },
+    {
+      "site": "cell 19.5,51.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 51.5,
+      "topography": 0.5402,
+      "thermal": 0.9458,
+      "dryness": 0.4131,
+      "vegetation": 0.4935
+    },
+    {
+      "site": "cell 17.5,53.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 53.5,
+      "topography": 0.6019,
+      "thermal": 0.6075,
+      "dryness": 0.5813,
+      "vegetation": 0.7271
+    },
+    {
+      "site": "cell 19.5,52.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 52.5,
+      "topography": 0.7327,
+      "thermal": 0.9776,
+      "dryness": 0.3252,
+      "vegetation": 0.7458
+    },
+    {
+      "site": "cell 16.5,49.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 49.5,
+      "topography": 0.7776,
+      "thermal": 0.6804,
+      "dryness": 0.6374,
+      "vegetation": 0.7794
+    },
+    {
+      "site": "cell 17.5,38.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 38.5,
+      "topography": 0.8766,
+      "thermal": 0.7084,
+      "dryness": 0.7869,
+      "vegetation": 0.7028
+    },
+    {
+      "site": "cell 28.5,51.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 51.5,
+      "topography": 0.8318,
+      "thermal": 0.4879,
+      "dryness": 0.8374,
+      "vegetation": 0.8262
+    },
+    {
+      "site": "cell 17.5,50.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 50.5,
+      "topography": 0.5103,
+      "thermal": 0.7103,
+      "dryness": 0.5738,
+      "vegetation": 0.5495
+    },
+    {
+      "site": "cell 27.5,49.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 49.5,
+      "topography": 0.0617,
+      "thermal": 0.5028,
+      "dryness": 0.785,
+      "vegetation": 0.0916
+    },
+    {
+      "site": "cell 31.5,49.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 49.5,
+      "topography": 0.7981,
+      "thermal": 0.3551,
+      "dryness": 0.8897,
+      "vegetation": 0.8897
+    },
+    {
+      "site": "Meteor Crater, Arizona, USA",
+      "kind": "known",
+      "lat": 35.027,
+      "lon": -111.022,
+      "topography": 0.3907,
+      "thermal": 0.0467,
+      "dryness": 0.8393,
+      "vegetation": 0.8449
+    },
+    {
+      "site": "cell 21.5,39.5",
+      "kind": "grid",
+      "lat": 21.5,
+      "lon": 39.5,
+      "topography": 0.6299,
+      "thermal": 0.9664,
+      "dryness": 0.3981,
+      "vegetation": 0.6093
+    },
+    {
+      "site": "cell 26.5,50.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 50.5,
+      "topography": 0.0467,
+      "thermal": 0.5439,
+      "dryness": 0.6486,
+      "vegetation": 0.1925
+    },
+    {
+      "site": "cell 13.5,48.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 48.5,
+      "topography": 0.0262,
+      "thermal": 0.5664,
+      "dryness": 0.6131,
+      "vegetation": 0.1888
+    },
+    {
+      "site": "cell 20.5,40.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 40.5,
+      "topography": 0.9551,
+      "thermal": 0.7813,
+      "dryness": 0.6561,
+      "vegetation": 0.8636
+    },
+    {
+      "site": "cell 24.5,55.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 55.5,
+      "topography": 0.471,
+      "thermal": 0.8243,
+      "dryness": 0.443,
+      "vegetation": 0.5514
+    },
+    {
+      "site": "cell 14.5,40.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 40.5,
+      "topography": 0.6766,
+      "thermal": 0.9963,
+      "dryness": 0.8336,
+      "vegetation": 0.2037
+    },
+    {
+      "site": "cell 25.5,57.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 57.5,
+      "topography": 0.2692,
+      "thermal": 0.8187,
+      "dryness": 0.714,
+      "vegetation": 0.086
+    },
+    {
+      "site": "cell 32.5,47.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 47.5,
+      "topography": 0.7495,
+      "thermal": 0.3664,
+      "dryness": 0.8636,
+      "vegetation": 0.8804
+    },
+    {
+      "site": "cell 17.5,47.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 47.5,
+      "topography": 0.4093,
+      "thermal": 0.772,
+      "dryness": 0.4542,
+      "vegetation": 0.5439
+    },
+    {
+      "site": "cell 18.5,53.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 53.5,
+      "topography": 0.5065,
+      "thermal": 0.8748,
+      "dryness": 0.4206,
+      "vegetation": 0.5813
+    },
+    {
+      "site": "Kīlauea Volcano, Hawaii, USA",
+      "kind": "known",
+      "lat": 19.43,
+      "lon": -155.29,
+      "topography": 0.7009,
+      "thermal": 0.071,
+      "dryness": 0.9925,
+      "vegetation": 0.9981
+    },
+    {
+      "site": "cell 18.5,55.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 55.5,
+      "topography": 0.1458,
+      "thermal": 0.6187,
+      "dryness": 0.5009,
+      "vegetation": 0.3925
+    },
+    {
+      "site": "cell 16.5,48.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 48.5,
+      "topography": 0.785,
+      "thermal": 0.7252,
+      "dryness": 0.6056,
+      "vegetation": 0.8299
+    },
+    {
+      "site": "cell 18.5,50.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 50.5,
+      "topography": 0.572,
+      "thermal": 0.914,
+      "dryness": 0.4841,
+      "vegetation": 0.5589
+    },
+    {
+      "site": "cell 13.5,47.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 47.5,
+      "topography": 0.3196,
+      "thermal": 0.8505,
+      "dryness": 0.6841,
+      "vegetation": 0.1664
+    },
+    {
+      "site": "cell 30.5,46.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 46.5,
+      "topography": 0.1252,
+      "thermal": 0.4542,
+      "dryness": 0.6037,
+      "vegetation": 0.4505
+    },
+    {
+      "site": "cell 18.5,51.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 51.5,
+      "topography": 0.5776,
+      "thermal": 0.9009,
+      "dryness": 0.4579,
+      "vegetation": 0.615
+    },
+    {
+      "site": "cell 17.5,55.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 55.5,
+      "topography": 0.5738,
+      "thermal": 0.5215,
+      "dryness": 0.7589,
+      "vegetation": 0.6897
+    },
+    {
+      "site": "cell 16.5,40.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 40.5,
+      "topography": 0.0187,
+      "thermal": 0.6411,
+      "dryness": 0.7196,
+      "vegetation": 0.0505
+    },
+    {
+      "site": "cell 15.5,41.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 41.5,
+      "topography": 0.0168,
+      "thermal": 0.5234,
+      "dryness": 0.8243,
+      "vegetation": 0.0598
+    },
+    {
+      "site": "cell 24.5,53.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 53.5,
+      "topography": 0.0393,
+      "thermal": 0.6879,
+      "dryness": 0.6935,
+      "vegetation": 0.0636
+    },
+    {
+      "site": "cell 14.5,49.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 49.5,
+      "topography": 0.5645,
+      "thermal": 0.6766,
+      "dryness": 0.6243,
+      "vegetation": 0.6785
+    },
+    {
+      "site": "cell 18.5,52.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 52.5,
+      "topography": 0.4673,
+      "thermal": 0.8897,
+      "dryness": 0.3813,
+      "vegetation": 0.6075
+    },
+    {
+      "site": "Sudbury Impact Structure, Canada",
+      "kind": "known",
+      "lat": 46.5,
+      "lon": -81.0,
+      "topography": 0.5495,
+      "thermal": 0.0093,
+      "dryness": 0.9794,
+      "vegetation": 0.9738
+    },
+    {
+      "site": "cell 33.5,45.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 45.5,
+      "topography": 0.4729,
+      "thermal": 0.3346,
+      "dryness": 0.7832,
+      "vegetation": 0.7682
+    },
+    {
+      "site": "cell 23.5,59.5",
+      "kind": "grid",
+      "lat": 23.5,
+      "lon": 59.5,
+      "topography": 0.0598,
+      "thermal": 0.4336,
+      "dryness": 0.628,
+      "vegetation": 0.4112
+    },
+    {
+      "site": "cell 13.5,40.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 40.5,
+      "topography": 0.6972,
+      "thermal": 0.9981,
+      "dryness": 0.8467,
+      "vegetation": 0.2804
+    },
+    {
+      "site": "cell 28.5,47.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 47.5,
+      "topography": 0.1402,
+      "thermal": 0.5794,
+      "dryness": 0.4168,
+      "vegetation": 0.5682
+    },
+    {
+      "site": "cell 19.5,37.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 37.5,
+      "topography": 0.2505,
+      "thermal": 0.9121,
+      "dryness": 0.6355,
+      "vegetation": 0.1234
+    },
+    {
+      "site": "cell 33.5,43.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 43.5,
+      "topography": 0.1346,
+      "thermal": 0.2318,
+      "dryness": 0.529,
+      "vegetation": 0.7963
+    },
+    {
+      "site": "cell 13.5,41.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 41.5,
+      "topography": 0.7589,
+      "thermal": 0.9944,
+      "dryness": 0.8,
+      "vegetation": 0.3944
+    },
+    {
+      "site": "cell 12.5,36.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 36.5,
+      "topography": 0.9065,
+      "thermal": 0.3327,
+      "dryness": 0.9981,
+      "vegetation": 0.9963
+    },
+    {
+      "site": "cell 13.5,46.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 46.5,
+      "topography": 0.6206,
+      "thermal": 0.8037,
+      "dryness": 0.6654,
+      "vegetation": 0.5925
+    },
+    {
+      "site": "cell 27.5,58.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 58.5,
+      "topography": 0.3252,
+      "thermal": 0.8654,
+      "dryness": 0.7234,
+      "vegetation": 0.1869
+    },
+    {
+      "site": "cell 14.5,43.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 43.5,
+      "topography": 0.9439,
+      "thermal": 0.5065,
+      "dryness": 0.9495,
+      "vegetation": 0.9439
+    },
+    {
+      "site": "cell 17.5,48.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 48.5,
+      "topography": 0.6336,
+      "thermal": 0.871,
+      "dryness": 0.5121,
+      "vegetation": 0.7121
+    },
+    {
+      "site": "cell 24.5,52.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 52.5,
+      "topography": 0.043,
+      "thermal": 0.7215,
+      "dryness": 0.6729,
+      "vegetation": 0.1196
+    },
+    {
+      "site": "cell 30.5,47.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 47.5,
+      "topography": 0.0935,
+      "thermal": 0.5178,
+      "dryness": 0.5981,
+      "vegetation": 0.4523
+    },
+    {
+      "site": "cell 18.5,49.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 49.5,
+      "topography": 0.5869,
+      "thermal": 0.9308,
+      "dryness": 0.5159,
+      "vegetation": 0.6224
+    },
+    {
+      "site": "cell 28.5,50.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 50.5,
+      "topography": 0.0243,
+      "thermal": 0.3832,
+      "dryness": 0.886,
+      "vegetation": 0.2299
+    },
+    {
+      "site": "cell 18.5,54.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 54.5,
+      "topography": 0.1159,
+      "thermal": 0.6654,
+      "dryness": 0.4972,
+      "vegetation": 0.4336
+    },
+    {
+      "site": "cell 24.5,54.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 54.5,
+      "topography": 0.1178,
+      "thermal": 0.7477,
+      "dryness": 0.6075,
+      "vegetation": 0.2505
+    },
+    {
+      "site": "cell 31.5,44.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 44.5,
+      "topography": 0.1196,
+      "thermal": 0.2972,
+      "dryness": 0.5178,
+      "vegetation": 0.8019
+    },
+    {
+      "site": "cell 17.5,39.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 39.5,
+      "topography": 0.0093,
+      "thermal": 0.7196,
+      "dryness": 0.7252,
+      "vegetation": 0.0748
+    },
+    {
+      "site": "cell 16.5,53.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 53.5,
+      "topography": 0.5664,
+      "thermal": 0.3159,
+      "dryness": 0.8935,
+      "vegetation": 0.9009
+    },
+    {
+      "site": "cell 26.5,53.5",
+      "kind": "grid",
+      "lat": 26.5,
+      "lon": 53.5,
+      "topography": 0.3551,
+      "thermal": 0.6224,
+      "dryness": 0.6542,
+      "vegetation": 0.6318
+    },
+    {
+      "site": "cell 17.5,56.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 56.5,
+      "topography": 0.0561,
+      "thermal": 0.4374,
+      "dryness": 0.4224,
+      "vegetation": 0.7495
+    },
+    {
+      "site": "cell 14.5,41.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 41.5,
+      "topography": 0.4467,
+      "thermal": 0.9907,
+      "dryness": 0.8748,
+      "vegetation": 0.1458
+    },
+    {
+      "site": "cell 17.5,49.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 49.5,
+      "topography": 0.4374,
+      "thermal": 0.7944,
+      "dryness": 0.5682,
+      "vegetation": 0.6449
+    },
+    {
+      "site": "cell 31.5,34.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 34.5,
+      "topography": 0.3813,
+      "thermal": 0.1383,
+      "dryness": 0.8766,
+      "vegetation": 0.9346
+    },
+    {
+      "site": "cell 12.5,43.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 43.5,
+      "topography": 0.4243,
+      "thermal": 0.8916,
+      "dryness": 0.843,
+      "vegetation": 0.2598
+    },
+    {
+      "site": "cell 15.5,39.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 39.5,
+      "topography": 0.7907,
+      "thermal": 0.6168,
+      "dryness": 0.8673,
+      "vegetation": 0.8822
+    },
+    {
+      "site": "cell 18.5,34.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 34.5,
+      "topography": 0.1383,
+      "thermal": 0.9252,
+      "dryness": 0.5439,
+      "vegetation": 0.2374
+    },
+    {
+      "site": "cell 16.5,37.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 37.5,
+      "topography": 0.8729,
+      "thermal": 0.9103,
+      "dryness": 0.8224,
+      "vegetation": 0.7159
+    },
+    {
+      "site": "Ries Crater, Germany",
+      "kind": "known",
+      "lat": 48.8833,
+      "lon": 10.55,
+      "topography": 0.4262,
+      "thermal": 0.0187,
+      "dryness": 0.9776,
+      "vegetation": 1.0
+    },
+    {
+      "site": "cell 18.5,35.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 35.5,
+      "topography": 0.4785,
+      "thermal": 0.9626,
+      "dryness": 0.5944,
+      "vegetation": 0.5028
+    },
+    {
+      "site": "cell 32.5,44.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 44.5,
+      "topography": 0.0991,
+      "thermal": 0.2056,
+      "dryness": 0.5495,
+      "vegetation": 0.9308
+    },
+    {
+      "site": "cell 30.5,48.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 48.5,
+      "topography": 0.086,
+      "thermal": 0.372,
+      "dryness": 0.7346,
+      "vegetation": 0.572
+    },
+    {
+      "site": "cell 17.5,36.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 36.5,
+      "topography": 0.6935,
+      "thermal": 0.9514,
+      "dryness": 0.8075,
+      "vegetation": 0.5626
+    },
+    {
+      "site": "cell 12.5,44.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 44.5,
+      "topography": 0.2019,
+      "thermal": 0.9196,
+      "dryness": 0.8019,
+      "vegetation": 0.0991
+    },
+    {
+      "site": "cell 25.5,54.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 54.5,
+      "topography": 0.0131,
+      "thermal": 0.3813,
+      "dryness": 0.7383,
+      "vegetation": 0.5421
+    },
+    {
+      "site": "cell 16.5,54.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 54.5,
+      "topography": 0.028,
+      "thermal": 0.5103,
+      "dryness": 0.9514,
+      "vegetation": 0.2112
+    },
+    {
+      "site": "cell 32.5,46.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 46.5,
+      "topography": 0.3626,
+      "thermal": 0.3738,
+      "dryness": 0.7981,
+      "vegetation": 0.843
+    },
+    {
+      "site": "cell 33.5,44.5",
+      "kind": "grid",
+      "lat": 33.5,
+      "lon": 44.5,
+      "topography": 0.0916,
+      "thermal": 0.185,
+      "dryness": 0.6224,
+      "vegetation": 0.9383
+    },
+    {
+      "site": "cell 14.5,37.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 37.5,
+      "topography": 0.7645,
+      "thermal": 0.4766,
+      "dryness": 0.9738,
+      "vegetation": 0.9701
+    },
+    {
+      "site": "cell 28.5,48.5",
+      "kind": "grid",
+      "lat": 28.5,
+      "lon": 48.5,
+      "topography": 0.0785,
+      "thermal": 0.585,
+      "dryness": 0.7701,
+      "vegetation": 0.3832
+    },
+    {
+      "site": "cell 16.5,41.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 41.5,
+      "topography": 0.0318,
+      "thermal": 0.628,
+      "dryness": 0.8542,
+      "vegetation": 0.228
+    },
+    {
+      "site": "cell 12.5,42.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 42.5,
+      "topography": 0.6598,
+      "thermal": 0.9421,
+      "dryness": 0.7757,
+      "vegetation": 0.6374
+    },
+    {
+      "site": "cell 31.5,45.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 45.5,
+      "topography": 0.0766,
+      "thermal": 0.3907,
+      "dryness": 0.5832,
+      "vegetation": 0.7981
+    },
+    {
+      "site": "cell 14.5,42.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 42.5,
+      "topography": 0.0355,
+      "thermal": 0.6617,
+      "dryness": 0.9121,
+      "vegetation": 0.1738
+    },
+    {
+      "site": "Dallol, Ethiopia",
+      "kind": "known",
+      "lat": 14.2417,
+      "lon": 40.2989,
+      "topography": 0.1421,
+      "thermal": 1.0,
+      "dryness": 0.8206,
+      "vegetation": 0.0355
+    },
+    {
+      "site": "cell 17.5,42.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 42.5,
+      "topography": 0.8019,
+      "thermal": 0.7794,
+      "dryness": 0.8804,
+      "vegetation": 0.8729
+    },
+    {
+      "site": "cell 13.5,43.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 43.5,
+      "topography": 0.7888,
+      "thermal": 0.6692,
+      "dryness": 0.9477,
+      "vegetation": 0.9028
+    },
+    {
+      "site": "cell 12.5,45.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 45.5,
+      "topography": 0.0299,
+      "thermal": 0.8692,
+      "dryness": 0.7458,
+      "vegetation": 0.1551
+    },
+    {
+      "site": "cell 15.5,40.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 40.5,
+      "topography": 0.0523,
+      "thermal": 0.8019,
+      "dryness": 0.8617,
+      "vegetation": 0.1421
+    },
+    {
+      "site": "cell 27.5,51.5",
+      "kind": "grid",
+      "lat": 27.5,
+      "lon": 51.5,
+      "topography": 0.0822,
+      "thermal": 0.6748,
+      "dryness": 0.7607,
+      "vegetation": 0.4056
+    },
+    {
+      "site": "cell 13.5,42.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 42.5,
+      "topography": 0.3084,
+      "thermal": 0.9645,
+      "dryness": 0.8991,
+      "vegetation": 0.2019
+    },
+    {
+      "site": "cell 20.5,39.5",
+      "kind": "grid",
+      "lat": 20.5,
+      "lon": 39.5,
+      "topography": 0.172,
+      "thermal": 0.9682,
+      "dryness": 0.6748,
+      "vegetation": 0.3009
+    },
+    {
+      "site": "cell 16.5,39.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 39.5,
+      "topography": 0.0673,
+      "thermal": 0.9495,
+      "dryness": 0.7645,
+      "vegetation": 0.129
+    },
+    {
+      "site": "cell 32.5,45.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 45.5,
+      "topography": 0.071,
+      "thermal": 0.2729,
+      "dryness": 0.7047,
+      "vegetation": 0.8841
+    },
+    {
+      "site": "Lonar Crater, India",
+      "kind": "known",
+      "lat": 19.98,
+      "lon": 76.51,
+      "topography": 0.4617,
+      "thermal": 0.2916,
+      "dryness": 0.9888,
+      "vegetation": 0.9888
+    },
+    {
+      "site": "cell 30.5,49.5",
+      "kind": "grid",
+      "lat": 30.5,
+      "lon": 49.5,
+      "topography": 0.3327,
+      "thermal": 0.5196,
+      "dryness": 0.871,
+      "vegetation": 0.7664
+    },
+    {
+      "site": "cell 29.5,50.5",
+      "kind": "grid",
+      "lat": 29.5,
+      "lon": 50.5,
+      "topography": 0.4,
+      "thermal": 0.5084,
+      "dryness": 0.929,
+      "vegetation": 0.7907
+    },
+    {
+      "site": "cell 18.5,41.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 41.5,
+      "topography": 0.6748,
+      "thermal": 0.9028,
+      "dryness": 0.8168,
+      "vegetation": 0.8056
+    },
+    {
+      "site": "cell 31.5,46.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 46.5,
+      "topography": 0.0654,
+      "thermal": 0.3458,
+      "dryness": 0.7028,
+      "vegetation": 0.8785
+    },
+    {
+      "site": "cell 15.5,52.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 52.5,
+      "topography": 0.2187,
+      "thermal": 0.5551,
+      "dryness": 0.757,
+      "vegetation": 0.7944
+    },
+    {
+      "site": "cell 12.5,41.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 41.5,
+      "topography": 0.7028,
+      "thermal": 0.9925,
+      "dryness": 0.8561,
+      "vegetation": 0.7589
+    },
+    {
+      "site": "cell 17.5,35.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 35.5,
+      "topography": 0.3925,
+      "thermal": 0.972,
+      "dryness": 0.7794,
+      "vegetation": 0.5607
+    },
+    {
+      "site": "cell 32.5,34.5",
+      "kind": "grid",
+      "lat": 32.5,
+      "lon": 34.5,
+      "topography": 0.0841,
+      "thermal": 0.0879,
+      "dryness": 0.9364,
+      "vegetation": 0.9776
+    },
+    {
+      "site": "cell 31.5,48.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 48.5,
+      "topography": 0.1439,
+      "thermal": 0.3234,
+      "dryness": 0.8093,
+      "vegetation": 0.9364
+    },
+    {
+      "site": "cell 15.5,37.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 37.5,
+      "topography": 0.7047,
+      "thermal": 0.843,
+      "dryness": 0.9065,
+      "vegetation": 0.8916
+    },
+    {
+      "site": "cell 18.5,38.5",
+      "kind": "grid",
+      "lat": 18.5,
+      "lon": 38.5,
+      "topography": 0.114,
+      "thermal": 0.8673,
+      "dryness": 0.7888,
+      "vegetation": 0.3981
+    },
+    {
+      "site": "cell 31.5,47.5",
+      "kind": "grid",
+      "lat": 31.5,
+      "lon": 47.5,
+      "topography": 0.0729,
+      "thermal": 0.3271,
+      "dryness": 0.828,
+      "vegetation": 0.8748
+    },
+    {
+      "site": "cell 13.5,36.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 36.5,
+      "topography": 0.5757,
+      "thermal": 0.572,
+      "dryness": 0.9907,
+      "vegetation": 0.985
+    },
+    {
+      "site": "cell 14.5,50.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 50.5,
+      "topography": 0.0505,
+      "thermal": 0.714,
+      "dryness": 0.6411,
+      "vegetation": 0.6729
+    },
+    {
+      "site": "Pilbara Craton, Australia",
+      "kind": "known",
+      "lat": -22.0,
+      "lon": 118.0,
+      "topography": 0.4224,
+      "thermal": 0.5682,
+      "dryness": 0.9421,
+      "vegetation": 0.9159
+    },
+    {
+      "site": "cell 24.5,57.5",
+      "kind": "grid",
+      "lat": 24.5,
+      "lon": 57.5,
+      "topography": 0.0056,
+      "thermal": 0.5458,
+      "dryness": 0.7327,
+      "vegetation": 0.7477
+    },
+    {
+      "site": "cell 17.5,34.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 34.5,
+      "topography": 0.1065,
+      "thermal": 0.9551,
+      "dryness": 0.7103,
+      "vegetation": 0.4673
+    },
+    {
+      "site": "cell 12.5,40.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 40.5,
+      "topography": 0.686,
+      "thermal": 0.9383,
+      "dryness": 0.9252,
+      "vegetation": 0.8692
+    },
+    {
+      "site": "cell 19.5,40.5",
+      "kind": "grid",
+      "lat": 19.5,
+      "lon": 40.5,
+      "topography": 0.0804,
+      "thermal": 0.9869,
+      "dryness": 0.7477,
+      "vegetation": 0.3907
+    },
+    {
+      "site": "cell 25.5,55.5",
+      "kind": "grid",
+      "lat": 25.5,
+      "lon": 55.5,
+      "topography": 0.1757,
+      "thermal": 0.8374,
+      "dryness": 0.6617,
+      "vegetation": 0.7234
+    },
+    {
+      "site": "cell 16.5,34.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 34.5,
+      "topography": 0.1009,
+      "thermal": 0.9832,
+      "dryness": 0.8355,
+      "vegetation": 0.4168
+    },
+    {
+      "site": "cell 16.5,36.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 36.5,
+      "topography": 0.3794,
+      "thermal": 0.9589,
+      "dryness": 0.815,
+      "vegetation": 0.757
+    },
+    {
+      "site": "cell 12.5,35.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 35.5,
+      "topography": 0.3047,
+      "thermal": 0.4935,
+      "dryness": 0.9869,
+      "vegetation": 0.9925
+    },
+    {
+      "site": "cell 15.5,36.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 36.5,
+      "topography": 0.4636,
+      "thermal": 0.8991,
+      "dryness": 0.9009,
+      "vegetation": 0.8879
+    },
+    {
+      "site": "cell 16.5,35.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 35.5,
+      "topography": 0.1308,
+      "thermal": 0.9813,
+      "dryness": 0.8579,
+      "vegetation": 0.5271
+    },
+    {
+      "site": "cell 14.5,36.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 36.5,
+      "topography": 0.4449,
+      "thermal": 0.785,
+      "dryness": 0.9626,
+      "vegetation": 0.9495
+    },
+    {
+      "site": "cell 15.5,42.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 42.5,
+      "topography": 0.0579,
+      "thermal": 0.8598,
+      "dryness": 0.9234,
+      "vegetation": 0.6523
+    },
+    {
+      "site": "cell 17.5,41.5",
+      "kind": "grid",
+      "lat": 17.5,
+      "lon": 41.5,
+      "topography": 0.0486,
+      "thermal": 0.9327,
+      "dryness": 0.8523,
+      "vegetation": 0.6841
+    },
+    {
+      "site": "cell 13.5,35.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 35.5,
+      "topography": 0.2224,
+      "thermal": 0.7308,
+      "dryness": 0.9813,
+      "vegetation": 0.9607
+    },
+    {
+      "site": "cell 15.5,34.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 34.5,
+      "topography": 0.1047,
+      "thermal": 0.8168,
+      "dryness": 0.9215,
+      "vegetation": 0.8411
+    },
+    {
+      "site": "cell 12.5,34.5",
+      "kind": "grid",
+      "lat": 12.5,
+      "lon": 34.5,
+      "topography": 0.0897,
+      "thermal": 0.6243,
+      "dryness": 0.9757,
+      "vegetation": 0.9757
+    },
+    {
+      "site": "cell 14.5,35.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 35.5,
+      "topography": 0.1271,
+      "thermal": 0.7981,
+      "dryness": 0.9645,
+      "vegetation": 0.9196
+    },
+    {
+      "site": "cell 15.5,35.5",
+      "kind": "grid",
+      "lat": 15.5,
+      "lon": 35.5,
+      "topography": 0.0953,
+      "thermal": 0.8617,
+      "dryness": 0.9103,
+      "vegetation": 0.8935
+    },
+    {
+      "site": "cell 14.5,34.5",
+      "kind": "grid",
+      "lat": 14.5,
+      "lon": 34.5,
+      "topography": 0.1028,
+      "thermal": 0.8093,
+      "dryness": 0.9589,
+      "vegetation": 0.914
+    },
+    {
+      "site": "cell 13.5,34.5",
+      "kind": "grid",
+      "lat": 13.5,
+      "lon": 34.5,
+      "topography": 0.0879,
+      "thermal": 0.7495,
+      "dryness": 0.9701,
+      "vegetation": 0.9533
+    },
+    {
+      "site": "cell 16.5,42.5",
+      "kind": "grid",
+      "lat": 16.5,
+      "lon": 42.5,
+      "topography": 0.0692,
+      "thermal": 0.9271,
+      "dryness": 0.9551,
+      "vegetation": 0.785
+    }
+  ]
+}

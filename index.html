@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<!-- نوت: كلمة dark على html مهمة عشان Tailwind يشتغل بالوضع الغامق -->
+<html class="scroll-smooth dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TwinWorld | Terrestrial Analogs for Moon and Mars Exploration</title>
+
+<!-- ========== نوت: الخطوط ========== -->
+<!-- غيّرت Manrope لـ Space Grotesk (خط العناوين بالكود الأول) وضفت JetBrains Mono بوزن 700 -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<!-- نوت: هاي الأيقونات (material-symbols) لا تحذفها -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<style>
+  /* ========== نوت: متغيرات الألوان (باليت Stitch الغامقة) ========== */
+  :root {
+    --bg-dark: #0f131f;
+    --surface-lowest: #0a0e1a;
+    --surface-low: #171b28;
+    --surface: #1b1f2c;
+    --surface-high: #262a37;
+    --surface-highest: #313442;
+    --on-surface: #dfe2f3;
+    --on-surface-variant: #bcc9cd;
+    --outline: #869397;
+    --cyan-primary: #4cd7f6;
+    --coral-secondary: #ffb5a0;
+  }
+
+  /* نوت: خلفية الصفحة والخط الأساسي */
+  html, body {
+    margin: 0; padding: 0;
+    background-color: #0f131f; color: #dfe2f3;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  h1, h2, h3, h4, .font-heading { font-family: 'Space Grotesk', sans-serif; }
+  .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+  /* نوت: كرت الزجاج اللي فوق الصورة بالهيرو */
+  .frosted-hero-card {
+    background: rgba(10, 14, 26, 0.82);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(76, 215, 246, 0.28);
+    box-shadow: 0 24px 50px -12px rgba(0,0,0,0.75), 0 0 25px rgba(76,215,246,0.08);
+  }
+
+  /* نوت: الكرت العادي (الإحصائيات + الخطوات + النتايج) مع الهوفر السيان */
+  .lux-card {
+    background: #1b1f2c;
+    border: 1px solid rgba(134, 147, 151, 0.24);
+    box-shadow: 0 8px 30px -6px rgba(0,0,0,0.5), 0 2px 6px -1px rgba(0,0,0,0.3);
+    transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s cubic-bezier(.16,1,.3,1), border-color .3s ease;
+  }
+  .lux-card:hover {
+    border-color: rgba(76, 215, 246, 0.45);
+    box-shadow: 0 18px 40px -8px rgba(76, 215, 246, 0.15);
+    transform: translateY(-3px);
+  }
+
+  /* نوت: حركة سهم النزول */
+  @keyframes bounceIndicator { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  .animate-bounce-indicator { animation: bounceIndicator 2.4s infinite ease-in-out; }
+
+  /* نوت: السكرول بار الغامق */
+  ::-webkit-scrollbar { width: 7px; }
+  ::-webkit-scrollbar-track { background: #0a0e1a; }
+  ::-webkit-scrollbar-thumb { background: #262a37; border-radius: 4px; border: 1px solid rgba(76,215,246,0.2); }
+  ::-webkit-scrollbar-thumb:hover { background: #4cd7f6; }
+</style>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+/* ========== نوت: إعدادات Tailwind (ألوان وخطوط الكود الأول) ========== */
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: {
+      cyber: { bg:'#0f131f', lowest:'#0a0e1a', low:'#171b28', DEFAULT:'#1b1f2c', high:'#262a37', highest:'#313442', text:'#dfe2f3', muted:'#bcc9cd', outline:'#869397' },
+      cyan:  { DEFAULT:'#4cd7f6', bright:'#4cd7f6', container:'#06b6d4', dark:'#003640' },
+      coral: { DEFAULT:'#ffb5a0', peach:'#ffb5a0', container:'#a72d00', dark:'#5f1500' }
+    },
+    fontFamily: { heading:['Space Grotesk','sans-serif'], sans:['Inter','sans-serif'], mono:['JetBrains Mono','monospace'], serif:['Cinzel','serif'] }
+  } }
+};
+</script>
+</head>
+
+<body class="bg-[#0f131f] text-[#dfe2f3] min-h-screen selection:bg-[#4cd7f6] selection:text-[#003640] relative">
+
+<!-- نوت: الهيدر جاي من nav.js (موحّد مع كل الصفحات)، ما بنكتبه هون. data-active="home" يعني زر HOME هو المفعّل -->
+<script src="nav.js" data-active="home"></script>
+
+<!-- ================= HERO (أول شاشة) ================= -->
+<section class="relative w-full min-h-[95vh] lg:min-h-screen flex flex-col justify-between overflow-hidden bg-[#0a0e1a] select-none">
+  <!-- نوت: صورة الخلفية. إذا image/hero.jpg مش موجودة بيجيب رابط Stitch لحاله (onerror) -->
+  <img alt="Astronaut gazing at Earth from the lunar surface" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+       src="image/hero.jpg"
+       onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuD297zVps7LE1obA5UenTnlz3KvyFZdOje8US75WaD2tfoiAGAWaJpPaYfiCo0nLqXBU8_4_x7eNAeNqEA0vePK-hyNfabjXAZw_9xFvoYOrad0IvSr3AEySXD1i88b0rZo8geAMQao2gOpMngVaD7ovCaHv0EUPOw3lutw_xz5V3ApK2oOuUr682hiZIEbu_kDCBB6PBnr5Ur-DcqqdhYw2QMHmXFRTSNgYmekvGVo4BXavPQ4KHfo'"/>
+
+  <!-- نوت: طبقات التغميق عشان النص يبين فوق الصورة، وآخر طبقة بتخلي الهيرو يدوب بلون الصفحة الغامق -->
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0f131f] via-[#0a0e1a]/65 to-[#0a0e1a]/85 pointer-events-none"></div>
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at center, transparent 30%, rgba(10,14,26,.85) 100%)"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#0f131f] via-[#0f131f]/75 to-transparent pointer-events-none"></div>
+
+  <!-- نوت: فراغ فوق عشان الهيدر الطايف ما يغطي المحتوى -->
+  <div class="w-full pt-28 sm:pt-32"></div>
+
+  <div class="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-8 py-8 sm:py-12 my-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+      <!-- نوت: العمود الشمال: العنوان والنص والزرين -->
+      <div class="lg:col-span-7 flex flex-col gap-5 text-white">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0a0e1a]/85 backdrop-blur-md border border-[#4cd7f6]/40 w-fit shadow-[0_0_15px_rgba(76,215,246,0.15)]">
+          <span class="w-2 h-2 rounded-full bg-[#4cd7f6] shadow-[0_0_8px_#4cd7f6] animate-pulse"></span>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#4cd7f6] font-semibold">Planetary Analog Finder</span>
+        </div>
+        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.12] drop-shadow-md">
+          Before we go to the Moon, <br class="hidden sm:inline"/><span class="font-heading font-extrabold italic bg-gradient-to-r from-[#4cd7f6] via-[#acedff] to-[#ffb5a0] bg-clip-text text-transparent drop-shadow-sm">where do we train?</span>
+        </h1>
+        <p class="text-base sm:text-lg text-[#bcc9cd] leading-relaxed max-w-2xl font-normal drop-shadow">
+          TwinWorld ranks places on Earth by how closely they match a lunar or Martian target, using four NASA Earth observation datasets: terrain slope, surface temperature, rainfall and vegetation.
+        </p>
+        <div class="flex flex-wrap items-center gap-3.5 pt-3">
+          <!-- نوت: الزر الرئيسي (سيان) يودي على mission-builder -->
+          <a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider text-[#003640] bg-[#4cd7f6] hover:bg-[#6be0fb] active:bg-[#34c4e4] border border-[#4cd7f6] shadow-[0_0_20px_rgba(76,215,246,0.35)] transition-all" href="mission-builder.html">
+            <span>Start a Mission</span><span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+          </a>
+          <!-- نوت: الزر التاني بينزّل لقسم How it works (#pipeline) -->
+          <a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-mono font-medium text-xs uppercase tracking-wider text-[#dfe2f3] bg-[#171b28]/80 hover:bg-[#262a37] backdrop-blur-md border border-[#869397]/40 hover:border-[#4cd7f6]/50 transition-all shadow-md shadow-black/40" href="#pipeline">
+            <span class="material-symbols-outlined text-[#ffb5a0] text-[18px]">science</span><span>How It Works</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- نوت: العمود اليمين: كرت أفضل نتيجة. الـ IDs (tk-name, tk-coords, tk-score) بيعبّيهم الـ JS تحت، لا تغيرهم -->
+      <div class="lg:col-span-5">
+        <div class="frosted-hero-card rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+          <div class="flex items-center justify-between pb-3.5 border-b border-[#262a37]">
+            <div class="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-[#4cd7f6]">
+              <span class="material-symbols-outlined text-[17px] text-[#4cd7f6]">sensors</span>
+              <span>TOP RESULT FROM OUR MODEL</span>
+            </div>
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#171b28] text-[#ffb5a0] border border-[#ffb5a0]/30 font-semibold tracking-wide">INDEX 0 TO 1</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4">
+            <!-- الهدف خارج الأرض (ثابت) -->
+            <div class="flex flex-col bg-[#171b28]/90 p-4 rounded-xl border border-[#262a37]">
+              <span class="font-mono text-[10px] text-[#869397] uppercase tracking-wider font-semibold">Off-World Target</span>
+              <span class="font-heading font-bold text-base text-[#dfe2f3] flex items-center gap-1.5 mt-1">
+                <span class="w-2 h-2 rounded-full bg-[#ffb5a0] shadow-[0_0_6px_#ffb5a0]"></span>Shackleton Crater
+              </span>
+              <span class="font-mono text-xs text-[#bcc9cd] mt-0.5">Lunar South Pole</span>
+            </div>
+            <!-- التوأم الأرضي (ديناميكي من الـ JS) -->
+            <div class="flex flex-col bg-[#171b28]/90 p-4 rounded-xl border border-[#262a37]">
+              <span class="font-mono text-[10px] text-[#869397] uppercase tracking-wider font-semibold">Top Terrestrial Analog</span>
+              <span class="font-heading font-bold text-base text-[#dfe2f3] flex items-center gap-1.5 mt-1 truncate">
+                <span class="w-2 h-2 rounded-full bg-[#4cd7f6] shadow-[0_0_6px_#4cd7f6]"></span>
+                <span class="truncate" id="tk-name">Loading...</span>
+              </span>
+              <div class="flex items-center justify-between mt-2 pt-1 border-t border-[#262a37]">
+                <span class="font-mono text-xs text-[#bcc9cd]" id="tk-coords">--</span>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-[#003640] text-[#4cd7f6] border border-[#4cd7f6]/40 font-bold" id="tk-score">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- نوت: سهم النزول تحت بالنص -->
+  <div class="w-full flex justify-center pb-6 sm:pb-8 relative z-20">
+    <a aria-label="Scroll down" class="flex items-center justify-center w-10 h-10 rounded-full border border-[#4cd7f6]/30 bg-[#0a0e1a]/80 hover:bg-[#171b28] backdrop-blur-md text-[#4cd7f6] hover:text-white shadow-[0_0_15px_rgba(76,215,246,0.2)] hover:border-[#4cd7f6] transition-all animate-bounce-indicator" href="#overview">
+      <span class="material-symbols-outlined text-[19px]">arrow_downward</span>
+    </a>
+  </div>
+</section>
+
+<main class="w-full relative z-10 pt-4" id="overview">
+
+  <!-- ================= الإحصائيات (4 كروت، الأرقام بتتعبى من الداتا) ================= -->
+  <section class="w-full max-w-7xl mx-auto px-6 sm:px-8 py-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <!-- نوت: كرت 1 ثابت (عدد مصادر ناسا) -->
+      <div class="lux-card rounded-2xl p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between pb-3 border-b border-[#262a37]">
+          <span class="font-mono text-xs uppercase tracking-wider font-semibold text-[#869397]">Data Streams</span>
+          <span class="material-symbols-outlined text-[20px] text-[#4cd7f6]">satellite_alt</span>
+        </div>
+        <div class="py-3"><span class="font-heading text-3xl sm:text-4xl font-bold text-[#dfe2f3] tracking-tight">4 NASA</span></div>
+        <span class="font-mono text-[11px] text-[#bcc9cd] leading-tight uppercase">NASADEM, MODIS LST, MODIS NDVI, GPM IMERG</span>
+      </div>
+      <!-- نوت: كرت 2: عدد الأماكن (id=stat-places) -->
+      <div class="lux-card rounded-2xl p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between pb-3 border-b border-[#262a37]">
+          <span class="font-mono text-xs uppercase tracking-wider font-semibold text-[#869397]">Places Scored</span>
+          <span class="material-symbols-outlined text-[20px] text-[#4cd7f6]">terrain</span>
+        </div>
+        <div class="py-3"><span class="font-heading text-3xl sm:text-4xl font-bold text-[#4cd7f6] tracking-tight" id="stat-places">--</span></div>
+        <span class="font-mono text-[11px] text-[#bcc9cd] leading-tight uppercase">Grid cells + named sites (pilot region)</span>
+      </div>
+      <!-- نوت: كرت 3: عدد الأهداف وأسماءها (stat-targets + stat-target-names) -->
+      <div class="lux-card rounded-2xl p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between pb-3 border-b border-[#262a37]">
+          <span class="font-mono text-xs uppercase tracking-wider font-semibold text-[#869397]">Off-World Targets</span>
+          <span class="material-symbols-outlined text-[20px] text-[#ffb5a0]">public</span>
+        </div>
+        <div class="py-3"><span class="font-heading text-3xl sm:text-4xl font-bold text-[#ffb5a0] tracking-tight" id="stat-targets">--</span></div>
+        <span class="font-mono text-[11px] text-[#bcc9cd] leading-tight uppercase" id="stat-target-names">--</span>
+      </div>
+      <!-- نوت: كرت 4 (مميز بحدود سيان): عدد المواقع المعروفة للمقارنة (stat-known) -->
+      <div class="lux-card rounded-2xl p-6 flex flex-col justify-between bg-[#171b28] border-[#4cd7f6]/30">
+        <div class="flex items-center justify-between pb-3 border-b border-[#262a37]">
+          <span class="font-mono text-xs uppercase tracking-wider font-semibold text-[#4cd7f6]">Benchmark</span>
+          <span class="material-symbols-outlined text-[20px] text-[#4cd7f6]">verified</span>
+        </div>
+        <div class="py-3"><span class="font-heading text-3xl sm:text-4xl font-bold text-[#dfe2f3] tracking-tight" id="stat-known">--</span></div>
+        <span class="font-mono text-[11px] text-[#bcc9cd] font-medium leading-tight uppercase">Documented reference sites</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= كيف بيشتغل (3 خطوات) ================= -->
+  <section class="w-full max-w-7xl mx-auto px-6 sm:px-8 py-16" id="pipeline">
+    <div class="flex flex-col gap-2 mb-10">
+      <div class="flex items-center gap-2 font-mono text-xs text-[#4cd7f6] uppercase tracking-widest font-bold">
+        <span class="w-2 h-2 rounded-full bg-[#4cd7f6] shadow-[0_0_6px_#4cd7f6]"></span><span>How it works</span>
+      </div>
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-[#dfe2f3] tracking-tight">From satellite data to a ranked list</h2>
+      <p class="text-base text-[#bcc9cd] max-w-2xl">Three steps, all computed from NASA Earth observation data.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- خطوة 1: اختيار الهدف (pipe-targets بيتعبى من الـ JS) -->
+      <div class="lux-card rounded-2xl p-7 flex flex-col justify-between bg-[#171b28]">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-heading text-4xl font-extrabold text-[#313442]">01</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#0a0e1a] text-[#ffb5a0] border border-[#ffb5a0]/30 font-semibold uppercase">Target</span>
+          </div>
+          <div class="w-full h-24 rounded-xl bg-[#0a0e1a] border border-[#262a37] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[#ffb5a0] text-[38px]">dark_mode</span>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-[#dfe2f3]">Pick an off-world target</h3>
+          <p class="text-sm text-[#bcc9cd] leading-relaxed">Choose a lunar or Martian site. Each target has its own weighted profile of terrain slope, temperature, rainfall and vegetation. The weights are our assumptions, documented in Methodology.</p>
+        </div>
+        <div class="pt-6 border-t border-[#262a37] flex items-center gap-2 font-mono text-xs text-[#869397]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ffb5a0]"></span><span id="pipe-targets">TARGET PROFILES</span>
+        </div>
+      </div>
+      <!-- خطوة 2: القياس -->
+      <div class="lux-card rounded-2xl p-7 flex flex-col justify-between bg-[#171b28]">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-heading text-4xl font-extrabold text-[#313442]">02</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#0a0e1a] text-[#4cd7f6] border border-[#4cd7f6]/30 font-semibold uppercase">Measure</span>
+          </div>
+          <div class="w-full h-24 rounded-xl bg-[#0a0e1a] border border-[#262a37] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[#4cd7f6] text-[38px]">satellite_alt</span>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-[#dfe2f3]">Measure every place on Earth</h3>
+          <p class="text-sm text-[#bcc9cd] leading-relaxed">Each location gets an environmental signature: slope from NASADEM, temperature and vegetation from MODIS, and rainfall from GPM IMERG.</p>
+        </div>
+        <div class="pt-6 border-t border-[#262a37] flex items-center gap-2 font-mono text-xs text-[#869397]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4cd7f6]"></span><span></span>
+        </div>
+      </div>
+      <!-- خطوة 3: الترتيب -->
+      <div class="lux-card rounded-2xl p-7 flex flex-col justify-between bg-[#171b28]">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="font-heading text-4xl font-extrabold text-[#313442]">03</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#0a0e1a] text-[#dfe2f3] border border-[#869397]/40 font-semibold uppercase">Rank</span>
+          </div>
+          <div class="w-full h-24 rounded-xl bg-[#0a0e1a] border border-[#262a37] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[#4cd7f6] text-[38px]">leaderboard</span>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-[#dfe2f3]">Get your Earth twin</h3>
+          <p class="text-sm text-[#bcc9cd] leading-relaxed">Every location is converted to a percentile rank on each criterion, combined using the target's weights, and sorted from best to worst fit.</p>
+        </div>
+        <div class="pt-6 border-t border-[#262a37] flex items-center gap-2 font-mono text-xs text-[#869397]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4cd7f6]"></span><span>PERCENTILE-WEIGHTED INDEX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= أفضل 3 نتايج (analogs-grid بيتعبى من الـ JS) ================= -->
+  <section class="w-full max-w-7xl mx-auto px-6 sm:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="flex flex-col gap-1.5">
+        <div class="font-mono text-xs text-[#ffb5a0] uppercase tracking-wider font-bold flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-[#ffb5a0] shadow-[0_0_6px_#ffb5a0]"></span><span>Live from our model</span>
+        </div>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-[#dfe2f3] tracking-tight">Top Earth matches for Shackleton Crater</h2>
+        <p class="text-sm text-[#bcc9cd] max-w-2xl">Scores are a 0 to 1 index, not a percentage match. Higher means closer to the target's profile (steep, cold, dry, bare).</p>
+      </div>
+      <!-- نوت: الرابط لسا على mission-builder.html#live-results متل ما هو -->
+      <a class="inline-flex items-center gap-2 font-mono font-semibold text-xs uppercase tracking-wider text-[#4cd7f6] hover:text-[#6be0fb] bg-[#171b28] hover:bg-[#262a37] border border-[#4cd7f6]/30 hover:border-[#4cd7f6]/60 px-4 py-2.5 rounded-xl transition-all" href="results.html">
+        <span>Explore all results</span><span class="material-symbols-outlined text-[18px]">open_in_new</span>
+      </a>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="analogs-grid"></div>
+  </section>
+
+  <!-- ================= CTA (دعوة للبدء) ================= -->
+  <section class="w-full max-w-7xl mx-auto px-6 sm:px-8 py-12 mb-16">
+    <div class="w-full rounded-2xl bg-gradient-to-r from-[#171b28] via-[#1b1f2c] to-[#262a37] border border-[#4cd7f6]/30 p-8 sm:p-12 text-[#dfe2f3] relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+      <!-- نوت: توهج سيان بالزاوية للزينة بس -->
+      <div class="absolute -top-12 -right-12 w-48 h-48 bg-[#4cd7f6]/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="flex flex-col gap-2.5 max-w-xl z-10">
+        <span class="font-mono text-xs text-[#4cd7f6] uppercase tracking-wider font-semibold">NASA Space Apps 2026</span>
+        <h3 class="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight leading-snug">Ready to find your Earth twin?</h3>
+        <p class="text-sm text-[#bcc9cd] leading-relaxed">Pick a lunar or Martian target, or describe your own, and see which places on Earth match it best.</p>
+      </div>
+      <div class="z-10 flex-shrink-0">
+        <a class="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider text-[#003640] bg-[#4cd7f6] hover:bg-[#6be0fb] active:bg-[#34c4e4] border border-[#4cd7f6] shadow-[0_0_25px_rgba(76,215,246,0.4)] transition-all" href="mission-builder.html">
+          <span>Launch Mission Builder</span><span class="material-symbols-outlined text-[19px]">rocket_launch</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= الفوتر ================= -->
+<footer class="w-full bg-[#0a0e1a] border-t border-[#1b1f2c] py-8 relative z-10 text-[#869397]">
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-xs">
+    <div class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#4cd7f6] shadow-[0_0_6px_#4cd7f6]"></span>
+      <span>DATASETS: NASADEM // MODIS // GPM IMERG // GMTED2010 (USGS, POLAR GAPS)</span>
+    </div>
+    <span>NASA Space Apps Challenge 2026 // TwinWorld</span>
+  </div>
+</footer>
+
+<!-- نوت: ملفات الداتا والدوال المشتركة. الترتيب مهم: scores_data.js أول وبعدين twinworld.js -->
+<script src="scores_data.js"></script>
+<script src="twinworld.js"></script>
+<script src="site_images.js"></script>
+
+<script>
+/* ========== نوت: السكريبت الأساسي. الوظائف نفسها بالظبط، غيّرت بس ألوان الكلاسات جوّا HTML اللي بيولّده ========== */
+(function () {
+  var DIMS = ['topography', 'thermal', 'dryness', 'vegetation'];   // الأبعاد الأربعة لشرائط الكرت
+  var $ = function (id) { return document.getElementById(id); };
+  function set(id, v) { var el = $(id); if (el) el.textContent = v; }
+
+  // نوت: بيحوّل lat/lon لنص مفهوم مثل 77.50°S, 162.50°E
+  function fmtCoord(lat, lon) {
+    return Math.abs(lat).toFixed(2) + '°' + (lat >= 0 ? 'N' : 'S') + ', ' +
+           Math.abs(lon).toFixed(2) + '°' + (lon >= 0 ? 'E' : 'W');
+  }
+  // نوت: اسم المكان: إذا خلية شبكة بيعرض إحداثياتها، وإذا موقع معروف بيعرض اسمه
+  function pretty(r) { return r.kind === 'grid' ? 'Grid cell ' + fmtCoord(r.lat, r.lon) : r.site; }
+
+  // نوت: صندوق الخطأ (صار غامق وبنص مرجاني)
+  function showError(msg) {
+    set('tk-name', 'Data not loaded');
+    $('analogs-grid').innerHTML =
+      '<div class="lg:col-span-3 p-6 rounded-2xl bg-[#1b1f2c] border border-[#ffb5a0]/30 text-[#ffb5a0] font-mono text-sm">' + msg + '</div>';
+  }
+
+  // نوت: بيرسم كروت أفضل 3 نتايج مع شرائط الأبعاد (الشرائط سيان بتوهج)
+    function renderCards(items) {
+    $('analogs-grid').innerHTML = items.slice(0, 3).map(function (r) {
+      var bars = DIMS.map(function (k) {
+        var v = r[k];
+        if (typeof v !== 'number') return '';
+        return '<div class="flex items-center gap-2 font-mono text-xs">' +
+          '<span class="w-24 text-[#869397] uppercase text-[10px] font-semibold tracking-wider">' + k + '</span>' +
+          '<div class="flex-1 h-2 rounded-full bg-[#0a0e1a] overflow-hidden border border-[#262a37]"><div class="h-full rounded-full bg-[#4cd7f6] shadow-[0_0_6px_rgba(76,215,246,0.6)]" style="width:' + Math.round(v * 100) + '%"></div></div>' +
+          '<span class="w-8 text-right text-[#dfe2f3] font-semibold">' + v.toFixed(2) + '</span></div>';
+      }).join('');
+      var src = (window.TWIMG && TWIMG.forSite(r)) || null;
+      var bg = src ? ' style="background-image:url(\'' + encodeURI(src) + '\');background-size:cover;background-position:center"' : '';
+      var filler = src
+        ? '<div class="absolute inset-0 bg-gradient-to-t from-[#0a0e1a]/80 via-transparent to-transparent"></div>'
+        : '<span class="material-symbols-outlined text-[#313442] text-[52px]">landscape</span>' +
+          '<div class="absolute bottom-3 left-3 font-mono text-[9px] uppercase text-[#869397]">Pilot grid cell, no photo</div>';
+      return '<div class="lux-card rounded-2xl p-5 flex flex-col gap-4 bg-[#1b1f2c]">' +
+        '<div class="w-full h-40 rounded-xl bg-[#0a0e1a] border border-[#262a37] relative flex items-center justify-center overflow-hidden"' + bg + '>' + filler +
+          '<div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#171b28]/90 border border-[#4cd7f6]/30 font-mono text-xs text-[#4cd7f6] font-bold">RANK #' + r.rank + '</div>' +
+          '<div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-[#003640]/95 border border-[#4cd7f6]/40 text-[#4cd7f6] px-2.5 py-1 rounded-md">' +
+            '<span class="font-heading font-extrabold text-sm">' + r.score.toFixed(2) + '</span>' +
+            '<span class="font-mono text-[9px] uppercase tracking-wider text-[#4cd7f6]/80">INDEX</span></div>' +
+        '</div>' +
+        '<div><div class="font-mono text-xs text-[#bcc9cd] flex items-center gap-1">' +
+          '<span class="material-symbols-outlined text-[14px] text-[#ffb5a0]">location_on</span>' + fmtCoord(r.lat, r.lon) + '</div>' +
+          '<h3 class="font-heading text-lg font-bold text-[#dfe2f3] mt-1 truncate" title="' + pretty(r) + '">' + pretty(r) + '</h3></div>' +
+        '<div class="flex flex-col gap-2 pt-3 border-t border-[#262a37]">' + bars + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  // نوت: إذا twinworld.js مش محمّل بيطلع خطأ
+  if (typeof TW === 'undefined') { showError('twinworld.js not found in the site folder.'); return; }
+
+  // نوت: بيحمّل الداتا الحقيقية وبيعبّي الكرت والإحصائيات والنتايج
+  TW.load().then(function (d) {
+    var top = d.results.shackleton;      // نتايج Shackleton مرتبة
+    var best = top[0];                   // أفضل نتيجة
+    var ids = Object.keys(d.targets);    // أسماء الأهداف
+
+    set('tk-name', pretty(best));
+    set('tk-coords', fmtCoord(best.lat, best.lon));
+    set('tk-score', 'INDEX ' + best.score.toFixed(2));
+    set('stat-places', d.pool ? d.pool.length : '--');
+    set('stat-targets', ids.length);
+    set('stat-target-names', ids.map(function (i) { return d.targets[i].name; }).join(', '));
+        var ref = d.reference || {};
+    set('stat-known', Object.keys(ref).filter(function (s) { return ref[s].body !== 'Expectation only'; }).length);
+    set('pipe-targets', ids.length + ' TARGET PROFILES');
+    renderCards(top);
+  }).catch(function () {
+    showError('Could not read scores_data.js. Run "python 10_profiles.py" and reload.');
+  });
+})();
+</script>
+</body>
+</html>

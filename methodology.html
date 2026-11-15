@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TwinWorld | Methodology</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; background-color: #0f131f; }
+  ::-webkit-scrollbar { display: none; }
+  .grid-bg-dark {
+    background-image: radial-gradient(circle at 50% 0%, rgba(76,215,246,0.08) 0%, transparent 60%),
+      linear-gradient(to right, rgba(223,226,243,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(223,226,243,0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+  }
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "primary": "#4cd7f6", "primary-container": "#06b6d4", "primary-fixed": "#acedff", "on-primary": "#003640",
+      "secondary": "#ffb5a0", "secondary-container": "#a72d00", "tertiary": "#c2c7cf", "error": "#ffb4ab",
+      "surface": "#0f131f", "surface-container-lowest": "#0a0e1a", "surface-container-low": "#171b28", "surface-container": "#1b1f2c",
+      "surface-container-high": "#262a37", "surface-container-highest": "#313442",
+      "on-surface": "#dfe2f3", "on-surface-variant": "#bcc9cd", "outline": "#869397", "outline-variant": "#3d494c"
+    },
+    spacing: { "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "gutter": "1.5rem" },
+    fontFamily: { display: ["Space Grotesk","sans-serif"], body: ["Inter","sans-serif"], mono: ["JetBrains Mono","monospace"] }
+  } }
+};
+</script>
+</head>
+
+<body class="bg-surface font-body text-on-surface antialiased selection:bg-primary-container selection:text-on-primary min-h-screen flex flex-col">
+<script src="nav.js" data-active="methodology"></script>
+
+<main class="w-full flex-1">
+
+  <!-- HERO -->
+  <section class="relative w-full px-gutter pt-32 pb-space-xl overflow-hidden grid-bg-dark border-b border-outline-variant/30">
+    <div class="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-space-md">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-surface-container-highest/80 text-primary border border-primary/40 font-mono text-[11px] tracking-widest uppercase w-fit">
+        <span class="material-symbols-outlined text-[15px]">menu_book</span><span>Methodology</span>
+      </div>
+      <h1 class="font-display text-4xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-on-surface via-primary-fixed to-secondary uppercase tracking-tight font-bold leading-[1.1]">How TwinWorld works</h1>
+      <p class="text-base text-on-surface-variant max-w-3xl leading-relaxed">
+        Everything on this site comes from one data file produced by a small Python pipeline. This page says what we measured, how we score it,
+        which parts are our own assumptions, and what the tool cannot do.
+      </p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md pt-space-md">
+        <div class="bg-surface-container/85 p-space-md rounded-xl border border-outline-variant/30"><div class="font-mono text-[10px] uppercase text-outline">Places scored</div><div class="font-display text-3xl font-bold text-on-surface" id="m-places">--</div><div class="font-mono text-[11px] text-on-surface-variant" id="m-places-sub">--</div></div>
+        <div class="bg-surface-container/85 p-space-md rounded-xl border border-outline-variant/30"><div class="font-mono text-[10px] uppercase text-outline">Documented targets</div><div class="font-display text-3xl font-bold text-primary" id="m-targets">--</div><div class="font-mono text-[11px] text-on-surface-variant">Moon and Mars</div></div>
+        <div class="bg-surface-container/85 p-space-md rounded-xl border border-outline-variant/30"><div class="font-mono text-[10px] uppercase text-outline">Documented pairs</div><div class="font-display text-3xl font-bold text-secondary" id="m-pairs">--</div><div class="font-mono text-[11px] text-on-surface-variant">Each with a source</div></div>
+        <div class="bg-surface-container/85 p-space-md rounded-xl border border-outline-variant/30"><div class="font-mono text-[10px] uppercase text-outline">Undocumented guesses</div><div class="font-display text-3xl font-bold text-on-surface" id="m-guesses">--</div><div class="font-mono text-[11px] text-on-surface-variant" id="m-guesses-sub">--</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-gutter py-space-xl flex flex-col gap-16">
+
+    <!-- 1. PIPELINE -->
+    <section class="flex flex-col gap-space-md">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-tight">1. The pipeline</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
+        <div class="rounded-xl bg-surface-container border border-outline-variant/40 p-space-md"><div class="font-mono text-xs text-primary font-bold">01 MEASURE</div><p class="text-sm text-on-surface-variant mt-2 leading-relaxed">Google Earth Engine reads four datasets for a 1° grid over the Arabian Peninsula and Levant and for named sites (10 km circles).</p><p class="font-mono text-[10px] text-outline mt-2">03_earth_samples_v2.py, 04_grid.py, 08_precip.py</p></div>
+        <div class="rounded-xl bg-surface-container border border-outline-variant/40 p-space-md"><div class="font-mono text-xs text-primary font-bold">02 CLEAN</div><p class="text-sm text-on-surface-variant mt-2 leading-relaxed">Water cells (no MODIS land data) and places with incomplete data are dropped. Named sites are kept only if a source or a written expectation names them.</p><p class="font-mono text-[10px] text-outline mt-2">06_clean_grid.py, 09_score.py, reference_sites.py</p></div>
+        <div class="rounded-xl bg-surface-container border border-outline-variant/40 p-space-md"><div class="font-mono text-xs text-primary font-bold">03 SCORE</div><p class="text-sm text-on-surface-variant mt-2 leading-relaxed">Each value becomes a percentile rank. A target profile (direction and weight per criterion) turns four ranks into one index per place.</p><p class="font-mono text-[10px] text-outline mt-2">10_profiles.py</p></div>
+        <div class="rounded-xl bg-surface-container border border-outline-variant/40 p-space-md"><div class="font-mono text-xs text-primary font-bold">04 PUBLISH</div><p class="text-sm text-on-surface-variant mt-2 leading-relaxed">Results are written to one file (scores_data.js). The pages read it in your browser, so the site needs no server and every number can be traced.</p><p class="font-mono text-[10px] text-outline mt-2">site/scores_data.js</p></div>
+      </div>
+    </section>
+
+    <!-- 2. DATASETS -->
+    <section class="flex flex-col gap-space-md">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-tight">2. Datasets</h2>
+      <p class="text-sm text-on-surface-variant max-w-3xl leading-relaxed">Slope is computed at 250 m. The climate layers keep their own native resolution, so they are coarser than the terrain layer. Thermal range and relief were also computed but are not used in the score.</p>
+      <div class="overflow-x-auto rounded-xl bg-surface-container/90 border border-outline-variant/30">
+        <table class="w-full text-sm" id="datasets"></table>
+      </div>
+    </section>
+
+    <!-- 3. SCORING -->
+    <section class="flex flex-col gap-space-md">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-tight">3. How a place gets its score</h2>
+      <div class="rounded-xl bg-surface-container-lowest border border-primary/30 p-space-lg font-mono text-sm leading-loose text-on-surface">
+        <div>fit = percentile rank (0 to 1) if "higher is better", otherwise 1 − percentile rank</div>
+        <div>index = Σ (weight × fit) ÷ Σ weights</div>
+      </div>
+      <p class="text-sm text-on-surface-variant max-w-3xl leading-relaxed">
+        The percentile is computed among all places we scored, so "cold" means "among the coldest places in our data", not an absolute temperature. No place on Earth matches the Moon's polar cold.
+        The index is a 0 to 1 ranking score, not a percentage match.
+      </p>
+      <div class="rounded-xl bg-surface-container border border-outline-variant/40 p-space-lg">
+        <div class="font-mono text-xs text-primary font-bold uppercase mb-2">Worked example from the data</div>
+        <p class="text-sm text-on-surface-variant mb-3" id="ex-title">--</p>
+        <div class="overflow-x-auto"><table class="w-full text-sm font-mono" id="ex-table"></table></div>
+      </div>
+    </section>
+
+    <!-- 4. PROFILES -->
+    <section class="flex flex-col gap-space-md">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-tight">4. Target profiles are our assumptions</h2>
+      <p class="text-sm text-on-surface-variant max-w-3xl leading-relaxed">
+        We did not measure the Moon or Mars for this project. Each target is described by a direction and a weight per criterion that <strong class="text-on-surface">we chose</strong>.
+        They are not published values and were not tuned to make documented sites rank well. Targets with a similar description rank Earth almost the same way (see the correlation table on the Validation page).
+      </p>
+      <div class="overflow-x-auto rounded-xl bg-surface-container/90 border border-outline-variant/30"><table class="w-full text-sm" id="profiles"></table></div>
+    </section>
+
+    <!-- 5. PAIRS -->
+    <section class="flex flex-col gap-space-md">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-tight">5. Documented pairs and guesses</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+        <div class="rounded-xl bg-surface-container border border-primary/30 p-space-md"><div class="font-mono text-xs text-primary font-bold uppercase">Documented pair</div><p class="text-sm text-on-surface-variant mt-2 leading-relaxed">An Earth site that a published source ties to a target (direct) or to the same body (general). These are the only sites used in Validation. Each pair keeps its source.</p></div>
+        <div class="rounded-xl bg-surface-container border border-dashed border-secondary/50 p-space-md"><div class="font-mono text-xs text-secondary font-bold uppercase">Undocumented guess</div><p class="text-sm text-on-surface-variant mt-2 leading-relaxed">A region we suspect resembles some Earth sites, with the sites written down before the model was run, from general knowledge, not a source. Not validation. Regions our four measurements cannot describe (lava tubes, dunes, chemistry) are listed without a ranking.</p></div>
+      </div>
+      <p class="font-mono text-xs text-outline">Sources used for the pairs:</p>
+      <ul class="list-disc pl-5 text-xs font-mono text-on-surface-variant leading-relaxed space-y-1.5" id="sources"></ul>
+    </section>
+
+    <!-- 6. LIMITS + NEXT -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+      <div class="rounded-xl bg-surface-container border border-outline-variant/40 p-space-lg">
+        <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-secondary">warning</span><h2 class="font-display text-xl font-bold uppercase">Limits</h2></div>
+        <ul class="list-disc pl-5 text-sm text-on-surface-variant leading-relaxed space-y-1.5">
+          <li>No lunar or Martian measurements were processed. Targets are described by our assumptions.</li>
+          <li>Most scored places are grid cells from one pilot region. A top rank means best among the places we scored, not best on Earth.</li>
+          <li>Cells are 1° (about 111 km). Named sites are 10 km circles, which can mix a site with its surroundings.</li>
+          <li>Few documented pairs. Some misses are sites cited for chemistry or deposits that our four measurements do not see. This is our interpretation, not a proven cause.</li>
+          <li>The polar elevation gap: NASADEM has no data at high latitudes, so GMTED2010 (USGS, not NASA) is used there. One site (Dry Valleys) still had no slope and was left out.</li>
+          <li>Rainfall is about 10 km resolution and can be too coarse for mountain sites.</li>
+          <li>Weights were not sensitivity-tested.</li>
+          <li>Minerals, chemistry, lava tubes, radiation, gravity and resources are not scored.</li>
+        </ul>
+      </div>
+      <div class="rounded-xl bg-surface-container border border-outline-variant/40 p-space-lg">
+        <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-primary">rocket_launch</span><h2 class="font-display text-xl font-bold uppercase">Next steps</h2></div>
+        <ul class="list-disc pl-5 text-sm text-on-surface-variant leading-relaxed space-y-1.5">
+          <li>Measure targets directly: LOLA (Moon) and MOLA (Mars) slope at the same 250 m scale, so numbers can be compared instead of percentiles.</li>
+          <li>Add a mineral layer (for example NASA EMIT) so chemistry-based analogs such as Lake Salda and Rio Tinto can be described.</li>
+          <li>Extend the grid to the whole land surface: coarse first, then finer cells around the best candidates.</li>
+          <li>Test how much the ranking changes when weights change.</li>
+          <li>Find more documented pairs in NASA and ESA analog catalogues.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. CREDITS -->
+    <section class="flex flex-col gap-space-md">
+      <h2 class="font-display text-2xl font-bold uppercase tracking-tight">7. Data and image credits</h2>
+      <ul class="list-disc pl-5 text-sm text-on-surface-variant leading-relaxed space-y-1.5">
+        <li>MODIS and NASADEM: NASA LP DAAC. GPM IMERG: NASA GES DISC. GMTED2010: USGS. Data accessed through Google Earth Engine.</li>
+      </ul>
+      <div class="rounded-xl bg-surface-container border border-outline-variant/40 p-space-md">
+        <div class="font-mono text-xs text-primary font-bold uppercase mb-2">Images</div>
+        <ul class="text-sm text-on-surface-variant leading-relaxed space-y-1.5" id="credits"></ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant/30">
+  <div class="w-full px-gutter py-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm font-mono text-[11px] text-on-surface-variant">
+    <span>DATASETS: NASADEM // MODIS // GPM IMERG // GMTED2010 (USGS, POLAR GAPS)</span>
+    <span>Built for NASA Space Apps Challenge 2026</span>
+  </div>
+</footer>
+
+<script src="scores_data.js"></script>
+<script src="twinworld.js"></script>
+<script>
+(function () {
+  // نوت: عبّي هالقيم من 08_precip.py. طول ما فيها FILL IN بتظهر مرجانية بالصفحة
+  var PRECIP_ASSET = 'FILL IN: asset id used in 08_precip.py';
+  var PRECIP_YEAR  = 'FILL IN: year used in 08_precip.py';
+  // نوت: مصادر الصور (المصور والرخصة). عبّيها قبل التسليم
+  var CREDITS = [
+    ['Target photos (Shackleton, Jezero, Gale, Tranquillitatis, Meridiani)', 'FILL IN: e.g. NASA/LRO, NASA/JPL-Caltech/MSSS'],
+    ['Hero image on the home page', 'FILL IN'],
+    ['Earth site photos', 'FILL IN: photographer and license for each image (e.g. Wikimedia Commons, CC BY)']
+  ];
+
+  var DIMS = ['topography', 'thermal', 'dryness', 'vegetation'];
+  var DIMLAB = { topography: ['Flatter', 'Steeper', 'Terrain slope'], thermal: ['Colder', 'Hotter', 'Temperature'], dryness: ['Drier', 'Wetter', 'Rainfall'], vegetation: ['Barer', 'Greener', 'Vegetation'] };
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fill(s) { return /FILL IN/.test(s) ? '<span class="text-secondary font-semibold">' + esc(s) + '</span>' : esc(s); }
+
+  var DATASETS = [
+    ['NASADEM', 'NASA (SRTM-derived)', 'about 30 m', 'Elevation, from which slope is computed at 250 m', 'Terrain slope', 'NASA'],
+    ['GMTED2010 (band be75)', 'USGS / NGA', 'about 250 m', 'Elevation where NASADEM has no data (high latitudes)', 'Terrain slope at the poles', 'Not NASA'],
+    ['MODIS MOD11A2 v061', 'NASA, Terra', '1 km, 8-day', 'Day and night land surface temperature, 2023 mean', 'Temperature', 'NASA'],
+    ['MODIS MOD13A2 v061', 'NASA, Terra', '1 km, 16-day', 'NDVI vegetation index, 2023 mean', 'Vegetation cover', 'NASA'],
+    ['GPM IMERG', 'NASA', 'about 0.1° (about 10 km)', 'Precipitation converted to an annual total. Asset: ' + PRECIP_ASSET + '. Year: ' + PRECIP_YEAR, 'Rainfall', 'NASA']
+  ];
+  $('datasets').innerHTML =
+    '<tr class="bg-surface-container-highest text-on-surface text-[11px] uppercase font-mono"><th class="text-left p-3">Dataset</th><th class="text-left p-3">Source</th><th class="text-left p-3">Native resolution</th><th class="text-left p-3">What we use</th><th class="text-left p-3">Criterion</th><th class="text-left p-3">Origin</th></tr>' +
+    DATASETS.map(function (r) {
+      return '<tr class="border-t border-outline-variant/30 align-top"><td class="p-3 font-bold text-on-surface">' + esc(r[0]) + '</td><td class="p-3 text-on-surface-variant">' + esc(r[1]) + '</td>' +
+        '<td class="p-3 font-mono text-xs text-on-surface-variant">' + esc(r[2]) + '</td><td class="p-3 text-on-surface-variant">' + fill(r[3]) + '</td>' +
+        '<td class="p-3 text-primary">' + esc(r[4]) + '</td><td class="p-3 font-mono text-xs ' + (r[5] === 'NASA' ? 'text-primary' : 'text-secondary') + '">' + r[5] + '</td></tr>';
+    }).join('');
+
+  $('credits').innerHTML = CREDITS.map(function (c) { return '<li><strong class="text-on-surface">' + esc(c[0]) + ':</strong> ' + fill(c[1]) + '</li>'; }).join('');
+
+  function chips(w, dir) {
+    return DIMS.filter(function (k) { return (w[k] || 0) > 0; }).map(function (k) {
+      var m = DIMLAB[k], dd = (dir && dir[k]) || -1;
+      return '<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-mono text-[11px] text-on-surface-variant">' + (dd > 0 ? m[1] : m[0]) + ' ' + Math.round(w[k] * 100) + '%</span>';
+    }).join('');
+  }
+
+  if (typeof TW === 'undefined') { return; }
+  TW.load().then(function (d) {
+    var pool = d.pool || [], grid = pool.filter(function (r) { return r.kind === 'grid'; }).length;
+    var tids = Object.keys(d.targets || {}), hyp = d.hypotheses || {}, hids = Object.keys(hyp);
+    var ranked = hids.filter(function (i) { return hyp[i].scored; }).length;
+    var pairs = 0;
+    tids.forEach(function (id) { ((d.validation || {})[id] || []).forEach(function (v) { if (v.rank != null) pairs++; }); });
+
+    $('m-places').textContent = pool.length;
+    $('m-places-sub').textContent = grid + ' grid cells + ' + (pool.length - grid) + ' named sites';
+    $('m-targets').textContent = tids.length;
+    $('m-pairs').textContent = pairs;
+    $('m-guesses').textContent = hids.length;
+    $('m-guesses-sub').textContent = ranked + ' ranked, ' + (hids.length - ranked) + ' not ranked';
+
+    // worked example: top result for the first target
+    var t0 = tids[0], top = d.results[t0][0], t = d.targets[t0];
+    $('ex-title').textContent = 'Target: ' + t.name + '. Place: ' + (top.kind === 'grid' ? 'grid cell ' + top.lat + ', ' + top.lon : top.site) + '. Each fit is already direction-adjusted.';
+    var sum = 0, wsum = 0;
+    var rows = DIMS.filter(function (k) { return (t.weights[k] || 0) > 0 && typeof top[k] === 'number'; }).map(function (k) {
+      var m = DIMLAB[k], dd = (t.directions && t.directions[k]) || -1, w = t.weights[k], f = top[k];
+      sum += w * f; wsum += w;
+      return '<tr class="border-t border-outline-variant/30"><td class="p-2 text-on-surface">' + m[2] + '</td><td class="p-2 text-on-surface-variant">' + (dd > 0 ? m[1] : m[0]) + ' is better</td><td class="p-2 text-right">' + w.toFixed(2) + '</td><td class="p-2 text-right">' + f.toFixed(2) + '</td><td class="p-2 text-right text-primary">' + (w * f).toFixed(3) + '</td></tr>';
+    }).join('');
+    $('ex-table').innerHTML = '<tr class="text-outline text-[11px] uppercase"><th class="text-left p-2">Criterion</th><th class="text-left p-2">Direction</th><th class="text-right p-2">Weight</th><th class="text-right p-2">Fit</th><th class="text-right p-2">Weight × fit</th></tr>' + rows +
+      '<tr class="border-t border-primary/40"><td class="p-2 font-bold text-on-surface" colspan="4">Index = ' + sum.toFixed(3) + ' ÷ ' + wsum.toFixed(2) + '</td><td class="p-2 text-right font-bold text-primary">' + (sum / wsum).toFixed(2) + '</td></tr>';
+
+    // profiles table
+    var prow = tids.map(function (id) {
+      return '<tr class="border-t border-outline-variant/30 align-top"><td class="p-3 font-bold text-on-surface">' + esc(d.targets[id].name) + '</td><td class="p-3 font-mono text-xs text-on-surface-variant">' + esc(d.targets[id].body) + '</td><td class="p-3"><span class="px-2 py-0.5 rounded font-mono text-[10px] bg-primary/15 text-primary border border-primary/40">Documented target</span></td><td class="p-3">' + chips(d.targets[id].weights, d.targets[id].directions) + '</td></tr>';
+    }).concat(hids.filter(function (i) { return hyp[i].scored; }).map(function (id) {
+      var h = hyp[id];
+      return '<tr class="border-t border-outline-variant/30 align-top"><td class="p-3 font-bold text-on-surface">' + esc(h.name) + '</td><td class="p-3 font-mono text-xs text-on-surface-variant">' + esc(h.body) + '</td><td class="p-3"><span class="px-2 py-0.5 rounded font-mono text-[10px] bg-secondary-container/30 text-secondary border border-secondary/40">Undocumented guess</span></td><td class="p-3">' + chips(h.weights || {}, h.directions) + '</td></tr>';
+    })).join('');
+    $('profiles').innerHTML = '<tr class="bg-surface-container-highest text-on-surface text-[11px] uppercase font-mono"><th class="text-left p-3">Region</th><th class="text-left p-3">Body</th><th class="text-left p-3">Status</th><th class="text-left p-3">Profile (our assumption)</th></tr>' + prow;
+
+    // sources
+    var seen = {}, list = [];
+    tids.forEach(function (id) { ((d.validation || {})[id] || []).forEach(function (v) { if (!seen[v.source]) { seen[v.source] = 1; list.push(v.source); } }); });
+    $('sources').innerHTML = list.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TwinWorld | Validation</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body { overscroll-behavior: none; }
+  ::-webkit-scrollbar { display: none; }
+  .grid-bg-dark {
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(76,215,246,0.08) 0%, transparent 60%),
+      linear-gradient(to right, rgba(223,226,243,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(223,226,243,0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+  }
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "primary": "#4cd7f6", "primary-container": "#06b6d4", "primary-fixed": "#acedff", "on-primary": "#003640",
+      "secondary": "#ffb5a0", "secondary-container": "#a72d00", "on-secondary": "#5f1500",
+      "tertiary": "#c2c7cf", "tertiary-fixed": "#dee3eb",
+      "error": "#ffb4ab", "error-container": "#93000a",
+      "background": "#0f131f", "surface": "#0f131f",
+      "surface-container-lowest": "#0a0e1a", "surface-container-low": "#171b28", "surface-container": "#1b1f2c",
+      "surface-container-high": "#262a37", "surface-container-highest": "#313442",
+      "on-surface": "#dfe2f3", "on-surface-variant": "#bcc9cd", "outline": "#869397", "outline-variant": "#3d494c"
+    },
+    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem" },
+    spacing: { "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "gutter": "1.5rem", "margin": "3rem" },
+    fontFamily: {
+      "display-hero": ["Space Grotesk","sans-serif"], "headline-lg": ["Space Grotesk","sans-serif"],
+      "headline-md": ["Space Grotesk","sans-serif"], "headline-sm": ["Space Grotesk","sans-serif"],
+      "label-caps": ["Space Grotesk","sans-serif"],
+      "body-lg": ["Inter","sans-serif"], "body-md": ["Inter","sans-serif"], "body-sm": ["Inter","sans-serif"],
+      "telemetry-lg": ["JetBrains Mono","monospace"], "telemetry-md": ["JetBrains Mono","monospace"], "telemetry-sm": ["JetBrains Mono","monospace"]
+    },
+    fontSize: {
+      "display-hero": ["56px", { lineHeight: "64px", letterSpacing: "-0.03em", fontWeight: "700" }],
+      "headline-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "600" }],
+      "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+      "headline-sm": ["18px", { lineHeight: "26px", fontWeight: "600" }],
+      "label-caps": ["11px", { lineHeight: "16px", letterSpacing: "0.12em", fontWeight: "700" }],
+      "body-lg": ["16px", { lineHeight: "26px" }], "body-md": ["14px", { lineHeight: "22px" }], "body-sm": ["12px", { lineHeight: "18px", letterSpacing: "0.01em" }],
+      "telemetry-lg": ["18px", { lineHeight: "24px", letterSpacing: "0.04em", fontWeight: "500" }],
+      "telemetry-md": ["13px", { lineHeight: "18px", letterSpacing: "0.06em" }],
+      "telemetry-sm": ["11px", { lineHeight: "16px", letterSpacing: "0.08em" }]
+    }
+  } }
+};
+</script>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary min-h-screen flex flex-col">
+<script src="nav.js" data-active="validation"></script>
+
+<main class="w-full flex-1 flex flex-col">
+
+  <!-- HERO -->
+  <section class="relative w-full px-gutter pt-32 pb-space-xl overflow-hidden grid-bg-dark border-b border-outline-variant/30">
+    <div class="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute top-20 right-10 w-[420px] h-[420px] bg-secondary-container/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto flex flex-col gap-space-lg relative z-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-surface-container-highest/80 text-primary border border-primary/40 font-telemetry-sm text-telemetry-sm tracking-widest uppercase w-fit">
+        <span class="material-symbols-outlined text-[15px]">fact_check</span>
+        <span>Validation // documented pairs and open hypotheses</span>
+      </div>
+      <div class="space-y-space-sm">
+        <h1 class="font-display-hero text-4xl sm:text-5xl lg:text-display-hero text-transparent bg-clip-text bg-gradient-to-r from-on-surface via-primary-fixed to-secondary uppercase tracking-tight max-w-5xl leading-[1.08]">
+          Does it actually work?
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-4xl leading-relaxed">
+          We take Earth sites that published sources link to the Moon or Mars, and check where our model ranks them.
+          This is a <strong class="text-on-surface">sanity check on a small sample</strong>, not a statistical test.
+          Regions we only <em>suspect</em> resemble Earth sites are listed separately as undocumented guesses and never counted here.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md pt-space-md">
+        <div class="bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl border border-outline-variant/30 flex flex-col gap-1">
+          <div class="flex items-center justify-between"><span class="font-label-caps text-label-caps uppercase text-outline">Documented pairs</span><span class="material-symbols-outlined text-primary text-[20px]">link</span></div>
+          <div class="font-display-hero text-headline-lg text-on-surface font-bold" id="sum-pairs">--</div>
+          <span class="font-telemetry-sm text-telemetry-sm text-on-surface-variant uppercase" id="sum-pairs-sub">Earth site + target, each with a source</span>
+        </div>
+        <div class="bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl border border-outline-variant/30 flex flex-col gap-1">
+          <div class="flex items-center justify-between"><span class="font-label-caps text-label-caps uppercase text-outline">Hits (best 10%)</span><span class="material-symbols-outlined text-primary text-[20px]">target</span></div>
+          <div class="font-display-hero text-headline-lg text-primary font-bold" id="sum-hit">--</div>
+          <span class="font-telemetry-sm text-telemetry-sm text-on-surface-variant uppercase" id="sum-hit-sub">of all pairs</span>
+        </div>
+        <div class="bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl border border-outline-variant/30 flex flex-col gap-1">
+          <div class="flex items-center justify-between"><span class="font-label-caps text-label-caps uppercase text-outline">Direct pairs hit</span><span class="material-symbols-outlined text-secondary text-[20px]">verified</span></div>
+          <div class="font-display-hero text-headline-lg text-secondary font-bold" id="sum-direct">--</div>
+          <span class="font-telemetry-sm text-telemetry-sm text-on-surface-variant uppercase">A source names that exact target</span>
+        </div>
+        <div class="bg-surface-container/85 backdrop-blur-md p-space-md rounded-xl border border-outline-variant/30 flex flex-col gap-1">
+          <div class="flex items-center justify-between"><span class="font-label-caps text-label-caps uppercase text-outline">Regions listed</span><span class="material-symbols-outlined text-tertiary-fixed text-[20px]">public</span></div>
+          <div class="font-display-hero text-headline-lg text-on-surface font-bold" id="sum-regions">--</div>
+          <span class="font-telemetry-sm text-telemetry-sm text-on-surface-variant uppercase" id="sum-regions-sub">--</span>
+        </div>
+      </div>
+      <p class="font-telemetry-sm text-telemetry-sm text-outline" id="sum-line">--</p>
+    </div>
+  </section>
+
+  <!-- SECTION 1: DOCUMENTED PAIRS -->
+  <section class="w-full px-gutter py-space-xl bg-surface border-b border-outline-variant/30">
+    <div class="max-w-7xl mx-auto space-y-space-lg">
+      <div>
+        <div class="font-telemetry-sm text-telemetry-sm text-primary uppercase tracking-widest mb-1 flex items-center gap-2 font-bold"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span>Documented</div>
+        <h2 class="font-headline-lg text-2xl md:text-headline-lg text-on-surface uppercase font-bold tracking-tight">Where the documented analogs landed</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          For each target we score every place in our data with that target's profile, then look up the Earth sites that a source ties to it.
+          <strong class="text-on-surface">Direct</strong> means the source names the target.
+          <strong class="text-on-surface">General</strong> means the source calls the site an analog of the same body (for example Mars) without naming the target.
+          Thresholds are our own choice: <span class="text-primary font-semibold">Hit</span> = best <span id="t-hit">10</span>%,
+          <span class="text-secondary font-semibold">Partial</span> = best <span id="t-mid">50</span>%, <span class="text-error font-semibold">Miss</span> = below that.
+          By chance, about 10% of pairs would be Hits.
+        </p>
+      </div>
+      <div id="doc-targets" class="flex flex-col gap-space-xl"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TALLY + RANKING CHART -->
+  <section class="w-full px-gutter py-space-xl bg-surface-container-low border-b border-outline-variant/30">
+    <div class="max-w-7xl mx-auto space-y-space-lg">
+      <div>
+        <div class="font-telemetry-sm text-telemetry-sm text-secondary uppercase tracking-widest mb-1 flex items-center gap-2 font-bold"><span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>Summary</div>
+        <h2 class="font-headline-lg text-2xl md:text-headline-lg text-on-surface uppercase font-bold tracking-tight">All documented pairs, best to worst</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">Longer bar = ranked closer to the top of everything we scored. Some sites appear in more than one pair.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+        <div class="lg:col-span-4 bg-surface-container/90 p-space-lg rounded-xl border border-outline-variant/30 space-y-space-md shadow-2xl">
+          <div class="border-b border-outline-variant/20 pb-3"><span class="font-headline-sm text-headline-sm text-on-surface font-bold uppercase tracking-wide">Tally</span></div>
+          <div id="tally" class="space-y-space-md"></div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant" id="tally-note"></p>
+        </div>
+        <div class="lg:col-span-8 bg-surface-container/90 p-space-lg rounded-xl border border-outline-variant/30 space-y-3 shadow-2xl">
+          <div class="border-b border-outline-variant/20 pb-3"><span class="font-headline-sm text-headline-sm text-on-surface font-bold uppercase tracking-wide">Ranking of every pair</span></div>
+          <div id="rank-chart" class="space-y-2.5 font-mono"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: HYPOTHESES -->
+  <section class="w-full px-gutter py-space-xl bg-surface border-b border-outline-variant/30" id="hypotheses-section">
+    <div class="max-w-7xl mx-auto space-y-space-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+        <div>
+          <div class="font-telemetry-sm text-telemetry-sm text-secondary uppercase tracking-widest mb-1 flex items-center gap-2 font-bold"><span class="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span>Undocumented</div>
+          <h2 class="font-headline-lg text-2xl md:text-headline-lg text-on-surface uppercase font-bold tracking-tight">Guesses: regions we suspect resemble Earth sites</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+            No published Earth pair was found for these regions. For each one we wrote down, <strong class="text-on-surface">before running the model</strong>, which Earth sites we expect to resemble it, using general knowledge rather than a source.
+            Where our four measurements can describe the region we show where those sites landed. Where they cannot (lava tubes, dunes, chemistry) we say so and show no ranking.
+            These are hypotheses. They are <strong class="text-on-surface">not</strong> validation and are not counted above.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button type="button" class="hyp-filter px-3 py-1.5 rounded-lg font-label-caps text-label-caps uppercase border" data-b="All">All</button>
+          <button type="button" class="hyp-filter px-3 py-1.5 rounded-lg font-label-caps text-label-caps uppercase border" data-b="Moon">Moon</button>
+          <button type="button" class="hyp-filter px-3 py-1.5 rounded-lg font-label-caps text-label-caps uppercase border" data-b="Mars">Mars</button>
+        </div>
+      </div>
+      <div id="hyp-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TARGET SIMILARITY + UNTESTED -->
+  <section class="w-full px-gutter py-space-xl bg-surface-container-low border-b border-outline-variant/30">
+    <div class="max-w-7xl mx-auto space-y-space-xl">
+      <div class="space-y-space-md">
+        <div>
+          <div class="font-telemetry-sm text-telemetry-sm text-primary uppercase tracking-widest mb-1 flex items-center gap-2 font-bold"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span>Do the targets differ?</div>
+          <h2 class="font-headline-lg text-2xl md:text-headline-lg text-on-surface uppercase font-bold tracking-tight">Do the targets rank Earth differently?</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">Rank correlation between targets (Spearman, computed in your browser). Values near 1 mean two targets rank Earth almost identically, so passing the test for one says little about the other.</p>
+        </div>
+        <div class="overflow-x-auto rounded-xl bg-surface-container/90 border border-outline-variant/30"><table class="w-full text-sm font-mono" id="sim-table"></table></div>
+      </div>
+
+      <div class="space-y-space-md">
+        <div>
+          <h2 class="font-headline-md text-headline-md text-on-surface uppercase font-bold tracking-tight">On the map but not tested</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">A source calls these planetary analogs but does not tie them to one of our targets, so they are not part of the score.</p>
+        </div>
+        <div id="untested" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PROTOCOL + LIMITS -->
+  <section class="w-full px-gutter py-space-xl bg-surface border-b border-outline-variant/30">
+    <div class="max-w-7xl mx-auto space-y-space-lg">
+      <div>
+        <div class="font-telemetry-sm text-telemetry-sm text-outline uppercase tracking-widest mb-1 flex items-center gap-2 font-bold"><span class="inline-block w-2 h-2 rounded-full bg-outline"></span>Integrity</div>
+        <h2 class="font-headline-lg text-2xl md:text-headline-lg text-on-surface uppercase font-bold tracking-tight">How this works, and what it cannot show</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+        <div class="bg-surface-container/90 rounded-xl p-space-lg border border-outline-variant/30 space-y-space-md shadow-xl">
+          <div class="flex items-center gap-space-sm border-b border-outline-variant/20 pb-3">
+            <div class="w-8 h-8 rounded-lg bg-surface-container-high text-primary flex items-center justify-center border border-primary/30"><span class="material-symbols-outlined text-[20px]">calculate</span></div>
+            <h3 class="font-headline-md text-xl text-on-surface font-bold uppercase">The method</h3>
+          </div>
+          <div class="space-y-space-md">
+            <div class="flex items-start gap-space-sm"><div class="w-7 h-7 rounded bg-primary/20 text-primary border border-primary/40 font-mono text-telemetry-sm font-bold flex items-center justify-center flex-shrink-0 mt-0.5">01</div>
+              <div class="space-y-1"><h4 class="font-headline-sm text-base text-on-surface font-bold">Measure Earth</h4>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Four values per place: terrain slope (NASADEM, GMTED2010 at the poles), temperature and vegetation (MODIS), rainfall (GPM IMERG). Terrain at 250 m, climate layers at their native 1 to 10 km.</p></div></div>
+            <div class="flex items-start gap-space-sm"><div class="w-7 h-7 rounded bg-primary/20 text-primary border border-primary/40 font-mono text-telemetry-sm font-bold flex items-center justify-center flex-shrink-0 mt-0.5">02</div>
+              <div class="space-y-1"><h4 class="font-headline-sm text-base text-on-surface font-bold">Score with a target profile</h4>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Each value becomes a percentile rank among the places we scored. A target profile says which direction is a better match and how much each criterion matters. The weights are our own assumptions.</p></div></div>
+            <div class="flex items-start gap-space-sm"><div class="w-7 h-7 rounded bg-primary/20 text-primary border border-primary/40 font-mono text-telemetry-sm font-bold flex items-center justify-center flex-shrink-0 mt-0.5">03</div>
+              <div class="space-y-1"><h4 class="font-headline-sm text-base text-on-surface font-bold">Look up the documented pairs</h4>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">We did not tune the profiles to make documented sites rank well. We read off where they landed and show it as it came out, misses included.</p></div></div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container/90 rounded-xl p-space-lg border border-outline-variant/30 space-y-space-md shadow-xl">
+          <div class="flex items-center gap-space-sm border-b border-outline-variant/20 pb-3">
+            <div class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center border border-secondary/30"><span class="material-symbols-outlined text-[20px]">warning</span></div>
+            <h3 class="font-headline-md text-xl text-on-surface font-bold uppercase">Limits</h3>
+          </div>
+          <ul class="list-disc pl-5 font-body-md text-body-md text-on-surface-variant leading-relaxed space-y-1.5">
+            <li>Very few pairs. One or two sites can change the picture, and some sites appear in more than one pair.</li>
+            <li>Most Hits come from very dry sites (Atacama, Haughton, Qaidam), so the result mostly reflects how much the profiles weight dryness.</li>
+            <li>Many misses are sites cited for chemistry or deposits (sulfates at Rio Tinto, lake carbonates at Lake Salda), which our four measurements do not see. This is our interpretation, not a proven cause.</li>
+            <li>Meridiani and Mare Tranquillitatis share the same profile, so they rank Earth the same way.</li>
+            <li>Most scored places are grid cells from one pilot region (Arabian Peninsula, Levant and neighboring regions, 12 to 34°N, 34 to 60°E). A top rank means best among the places we scored, not best on Earth.</li>
+            <li>"Cold", "dry" and "steep" are percentile ranks inside our data, not absolute values. No place on Earth matches the Moon's polar temperatures.</li>
+            <li>Each named site is averaged over a 10 km circle, which can mix it with its surroundings.</li>
+            <li>Shackleton has only one documented pair (Haughton Crater), so it is barely testable.</li>
+            <li>Minerals, chemistry, lava tubes and resources are not scored.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold uppercase mb-2">Sources for the pairs</h3>
+        <ul class="list-disc pl-5 text-xs font-mono text-on-surface-variant leading-relaxed space-y-1.5" id="sources"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="w-full px-gutter py-space-xl bg-gradient-to-b from-surface-container-low to-surface-container-lowest">
+    <div class="max-w-6xl mx-auto rounded-2xl bg-surface-container-high/90 border border-primary/30 p-space-lg md:p-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg shadow-[0_0_36px_rgba(76,215,246,0.15)] relative overflow-hidden">
+      <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="space-y-2 text-center md:text-left z-10">
+        <h3 class="font-headline-lg text-2xl md:text-headline-lg text-on-surface font-bold uppercase tracking-tight">See the rankings yourself</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Pick a target, change its criteria, and watch where Earth sites move.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-space-sm z-10 flex-shrink-0 w-full sm:w-auto">
+        <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-space-md py-3 rounded border border-outline hover:border-primary text-on-surface font-label-caps text-label-caps uppercase transition-colors tracking-wider font-semibold" href="results.html"><span class="material-symbols-outlined text-[18px]">bar_chart</span><span>Results</span></a>
+        <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded bg-primary-container text-on-primary font-bold font-label-caps text-label-caps uppercase transition-all shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:bg-primary tracking-wider" href="mission-builder.html"><span class="material-symbols-outlined text-[18px]">rocket_launch</span><span>Mission Builder</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="w-full bg-surface-container-lowest shadow-[0_-1px_12px_rgba(0,0,0,0.5)] border-t border-outline-variant/30">
+  <div class="w-full px-gutter py-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm font-telemetry-sm text-telemetry-sm text-on-surface-variant">
+    <span>DATASETS: NASADEM // MODIS // GPM IMERG // GMTED2010 (USGS, POLAR GAPS)</span>
+    <span>Built for NASA Space Apps Challenge 2026</span>
+  </div>
+</footer>
+
+<script src="scores_data.js"></script>
+<script src="twinworld.js"></script>
+<script src="site_images.js"></script>
+<script>
+(function () {
+  var HIT = 10, MID = 50;   // percent thresholds: our own choice, shown on the page
+  var DIMS = ['topography', 'thermal', 'dryness', 'vegetation'];
+  var DIMLAB = { topography: ['Flatter', 'Steeper'], thermal: ['Colder', 'Hotter'], dryness: ['Drier', 'Wetter'], vegetation: ['Barer', 'Greener'] };
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  var TIERS = {
+    hit: { label: 'Hit',     dot: 'bg-primary',   bar: 'bg-primary',   txt: 'text-primary',   chip: 'bg-primary/15 text-primary border-primary/40' },
+    mid: { label: 'Partial', dot: 'bg-secondary', bar: 'bg-secondary', txt: 'text-secondary', chip: 'bg-secondary/15 text-secondary border-secondary/40' },
+    low: { label: 'Miss',    dot: 'bg-error',     bar: 'bg-error',     txt: 'text-error',     chip: 'bg-error/10 text-error border-error/30' }
+  };
+  function tier(p) { return p <= HIT ? 'hit' : p <= MID ? 'mid' : 'low'; }
+  $('t-hit').textContent = HIT; $('t-mid').textContent = MID;
+
+  function fail(msg) {
+    $('doc-targets').innerHTML = '<div class="p-4 rounded-xl bg-surface-container border border-outline-variant/30 text-error font-mono text-xs">' + msg + '</div>';
+  }
+  if (typeof TW === 'undefined') { fail('twinworld.js not found in the site folder.'); return; }
+
+  function count(list) {
+    var c = { n: list.length, hit: 0, mid: 0, low: 0 };
+    list.forEach(function (x) { c[tier(x.v.top_percent)]++; });
+    return c;
+  }
+
+  function track(p, key) {
+    var pos = Math.max(0.8, Math.min(99.2, p));
+    return '<div class="relative mt-3">' +
+      '<div class="relative h-2 rounded-full bg-surface-container-highest overflow-hidden">' +
+        '<div class="absolute inset-y-0 left-0 bg-primary/25" style="width:' + HIT + '%"></div>' +
+        '<div class="absolute inset-y-0 bg-secondary/20" style="left:' + HIT + '%;width:' + (MID - HIT) + '%"></div>' +
+      '</div>' +
+      '<div class="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full ring-2 ring-surface-container shadow ' + TIERS[key].dot + '" style="left:calc(' + pos + '% - 7px)"></div>' +
+      '<div class="flex justify-between font-mono text-[9px] text-outline mt-1.5"><span>best</span><span>top ' + HIT + '%</span><span>top ' + MID + '%</span><span>worst</span></div>' +
+    '</div>';
+  }
+
+  function pairCard(v) {
+    if (v.rank == null) {
+      return '<div class="p-4 rounded-xl bg-surface-container border border-outline-variant/30 text-sm text-on-surface-variant">' + esc(v.site) + ': not scored in the current data.</div>';
+    }
+    var key = tier(v.top_percent), T = TIERS[key];
+    var strength = v.strength === 'direct'
+      ? '<span class="px-2 py-0.5 rounded font-mono text-[10px] uppercase tracking-wider border bg-primary-container/20 text-primary border-primary/40">Direct</span>'
+      : '<span class="px-2 py-0.5 rounded font-mono text-[10px] uppercase tracking-wider border bg-surface-container-highest text-tertiary border-outline-variant/40">General</span>';
+    var photo = (window.TWIMG && TWIMG.forName(v.site)) || null;
+    var img = photo
+      ? '<div class="relative w-full h-28 rounded-lg overflow-hidden bg-surface-container-highest mb-3"><img src="' + esc(encodeURI(photo)) + '" alt="' + esc(v.site) + '" loading="lazy" class="w-full h-full object-cover" onerror="this.parentNode.style.display=\'none\'"/></div>'
+      : '';
+    return '<div class="bg-surface-container/80 backdrop-blur-md rounded-xl border border-outline-variant/30 hover:border-primary/50 transition-colors p-space-md shadow-xl">' + img +
+      '<div class="flex items-start justify-between gap-2 flex-wrap">' +
+        '<div class="flex items-center gap-2 flex-wrap">' + strength + '</div>' +
+        '<span class="px-2.5 py-1 rounded font-mono text-[11px] font-bold border ' + T.chip + '">' + T.label + '</span>' +
+      '</div>' +
+      '<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-2">' + esc(v.site) + '</h4>' +
+      '<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">' + esc(v.note) + '</p>' +
+      '<div class="flex items-baseline justify-between mt-3 font-mono"><span class="text-sm text-on-surface font-bold">#' + v.rank + ' of ' + v.of + '</span><span class="text-xs ' + T.txt + '">best ' + v.top_percent + '%</span></div>' +
+      track(v.top_percent, key) +
+      '<p class="mt-3 font-mono text-[10px] text-outline leading-snug">Source: ' + esc(v.source) + '</p>' +
+    '</div>';
+  }
+
+  function targetSection(d, id) {
+    var t = d.targets[id];
+    var list = (d.validation && d.validation[id]) || [];
+    var scored = list.filter(function (v) { return v.rank != null; }).map(function (v) { return { id: id, v: v }; });
+    var c = count(scored);
+    var head = '<div class="flex items-center justify-between gap-3 flex-wrap border-b border-outline-variant/30 pb-2">' +
+      '<h3 class="font-headline-md text-headline-md text-on-surface font-bold">' + esc(t.name) +
+      ' <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-container-highest text-tertiary border border-outline-variant/40 align-middle uppercase">' + esc(t.body) + '</span></h3>' +
+      '<span class="font-telemetry-sm text-telemetry-sm text-on-surface-variant">' +
+        (scored.length ? c.hit + ' hit, ' + c.mid + ' partial, ' + c.low + ' miss (of ' + c.n + ')' : 'no documented pair') + '</span></div>';
+    var body = list.length
+      ? '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">' + list.map(pairCard).join('') + '</div>'
+      : '<div class="p-4 rounded-xl bg-surface-container border border-outline-variant/30 text-sm text-on-surface-variant leading-relaxed">' +
+        'No documented Earth pair was found for this target, so it cannot be tested yet. Its ranking describes our assumed profile; it is not a validated result.</div>';
+    return '<div class="flex flex-col gap-3">' + head + body + '</div>';
+  }
+
+  // ---------- hypotheses ----------
+  var hypBody = 'All';
+  function paintHypFilter() {
+    document.querySelectorAll('.hyp-filter').forEach(function (b) {
+      var on = b.dataset.b === hypBody;
+      b.className = 'hyp-filter px-3 py-1.5 rounded-lg font-label-caps text-label-caps uppercase border transition-colors ' +
+        (on ? 'bg-primary-container text-on-primary border-primary-container font-bold' : 'bg-surface-container text-on-surface-variant border-outline-variant/40 hover:border-primary/50');
+    });
+  }
+  function hypCard(h) {
+    var chips = '';
+    if (h.scored && h.weights) {
+      chips = Object.keys(h.weights).map(function (k) {
+        var m = DIMLAB[k]; if (!m) return '';
+        var dir = (h.directions && h.directions[k]) || -1;
+        return '<span class="px-2 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/40 font-mono text-[10px] text-on-surface-variant">' + (dir > 0 ? m[1] : m[0]) + ' ' + Math.round(h.weights[k] * 100) + '%</span>';
+      }).join('');
+    }
+    var rows = h.expected.map(function (e) {
+      var right = (e.rank != null)
+        ? '<div class="font-mono text-xs text-on-surface font-bold">#' + e.rank + ' of ' + e.of + '</div><div class="font-mono text-[10px] text-outline">best ' + e.top_percent + '%</div>'
+        : '<div class="font-mono text-[10px] text-outline">no ranking</div>';
+      return '<li class="flex items-start justify-between gap-3 py-2 border-t border-outline-variant/20 first:border-t-0">' +
+        '<div class="min-w-0"><div class="font-headline-sm text-sm text-on-surface font-bold">' + esc(e.site) + '</div><div class="text-xs text-on-surface-variant">' + esc(e.why) + '</div></div>' +
+        '<div class="text-right flex-shrink-0">' + right + '</div></li>';
+    }).join('');
+    var rankTag = h.scored
+      ? '<span class="px-2 py-0.5 rounded font-mono text-[9px] uppercase tracking-wider border bg-primary/10 text-primary border-primary/30">Ranked by the model</span>'
+      : '<span class="px-2 py-0.5 rounded font-mono text-[9px] uppercase tracking-wider border bg-surface-container-highest text-tertiary border-outline-variant/40">Not ranked: model cannot describe it</span>';
+    return '<div class="rounded-xl bg-surface-container/80 border border-dashed border-secondary/40 p-space-md flex flex-col gap-3 shadow-lg">' +
+      '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+        '<span class="px-2 py-0.5 rounded font-mono text-[9px] uppercase tracking-wider font-bold border bg-secondary-container/30 text-secondary border-secondary/50">Undocumented guess</span>' +
+        '<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-surface-container-highest text-tertiary border border-outline-variant/40 uppercase">' + esc(h.body) + '</span></div>' +
+      '<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">' + esc(h.name) + '</h3>' +
+      rankTag +
+      '<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">' + esc(h.basis) + '</p>' +
+      (chips ? '<div class="flex flex-wrap gap-1.5">' + chips + '</div>' : '') +
+      '<div><div class="font-mono text-[10px] uppercase tracking-wider text-secondary font-semibold">Expected Earth sites (our guess)</div><ul class="mt-1">' + rows + '</ul></div>' +
+    '</div>';
+  }
+  var hypData = {};
+  function renderHyp() {
+    var ids = Object.keys(hypData).filter(function (id) { return hypBody === 'All' || hypData[id].body === hypBody; });
+    $('hyp-grid').innerHTML = ids.length ? ids.map(function (id) { return hypCard(hypData[id]); }).join('')
+      : '<p class="text-sm text-on-surface-variant">None.</p>';
+    paintHypFilter();
+  }
+
+  // ---------- Spearman between targets ----------
+  function scoreVec(d, t) {
+    var total = 0;
+    DIMS.forEach(function (k) { total += (t.weights[k] || 0); });
+    return d.pool.map(function (r) {
+      var s = 0;
+      DIMS.forEach(function (k) {
+        var dir = (t.directions && t.directions[k]) || -1;
+        var f = dir > 0 ? r[k] : 1 - r[k];
+        s += (t.weights[k] || 0) * f;
+      });
+      return s / total;
+    });
+  }
+  function ranks(a) {
+    var idx = a.map(function (v, i) { return [v, i]; }).sort(function (x, y) { return x[0] - y[0]; });
+    var r = new Array(a.length), i = 0;
+    while (i < idx.length) {
+      var j = i;
+      while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+      var avg = (i + j) / 2 + 1;
+      for (var k = i; k <= j; k++) r[idx[k][1]] = avg;
+      i = j + 1;
+    }
+    return r;
+  }
+  function pearson(x, y) {
+    var n = x.length, mx = 0, my = 0, i;
+    for (i = 0; i < n; i++) { mx += x[i]; my += y[i]; }
+    mx /= n; my /= n;
+    var sxy = 0, sxx = 0, syy = 0;
+    for (i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) * (x[i] - mx); syy += (y[i] - my) * (y[i] - my); }
+    return sxy / Math.sqrt(sxx * syy);
+  }
+
+  TW.load().then(function (d) {
+    if (!d.validation || !d.targets) { fail('No validation data. Run <code>python 10_profiles.py</code> and reload.'); return; }
+    var ids = Object.keys(d.targets);
+    hypData = d.hypotheses || {};
+    var hids = Object.keys(hypData);
+
+    var all = [], direct = [];
+    ids.forEach(function (id) {
+      (d.validation[id] || []).forEach(function (v) {
+        if (v.rank != null) { var o = { id: id, v: v }; all.push(o); if (v.strength === 'direct') direct.push(o); }
+      });
+    });
+    var c = count(all), cd = count(direct);
+
+    // hero numbers
+    $('sum-pairs').textContent = c.n;
+    $('sum-pairs-sub').textContent = cd.n + ' direct, ' + (c.n - cd.n) + ' general';
+    $('sum-hit').textContent = c.hit;
+    $('sum-hit-sub').textContent = 'of ' + c.n + ' pairs';
+    $('sum-direct').textContent = cd.hit + ' / ' + cd.n;
+    $('sum-regions').textContent = ids.length + hids.length;
+    $('sum-regions-sub').textContent = ids.length + ' documented · ' + hids.length + ' guesses';
+    $('sum-line').textContent = 'About ' + (c.n * HIT / 100).toFixed(1) + ' of ' + c.n + ' pairs would be Hits by chance. Small sample: treat this as a sanity check, not as proof.';
+
+    // documented targets
+    $('doc-targets').innerHTML = ids.map(function (id) { return targetSection(d, id); }).join('');
+
+    // tally
+    $('tally').innerHTML = ['hit', 'mid', 'low'].map(function (k) {
+      var n = c[k], w = c.n ? (100 * n / c.n) : 0;
+      return '<div class="space-y-1.5"><div class="flex justify-between font-telemetry-sm text-telemetry-sm"><span class="text-on-surface font-medium">' + TIERS[k].label + '</span><span class="' + TIERS[k].txt + ' font-bold font-mono">' + n + ' of ' + c.n + '</span></div>' +
+        '<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden"><div class="' + TIERS[k].bar + ' h-full rounded-full" style="width:' + w + '%"></div></div></div>';
+    }).join('');
+    $('tally-note').textContent = 'Direct pairs only: ' + cd.hit + ' hit, ' + cd.mid + ' partial, ' + cd.low + ' miss (of ' + cd.n + ').';
+
+    // ranking chart
+    var sorted = all.slice().sort(function (a, b) { return a.v.top_percent - b.v.top_percent; });
+    $('rank-chart').innerHTML = sorted.map(function (o) {
+      var key = tier(o.v.top_percent), w = Math.max(2, 100 - o.v.top_percent);
+      var tname = d.targets[o.id].name.split(' (')[0];
+      return '<div class="space-y-1"><div class="flex justify-between gap-2 text-[12px] text-on-surface"><span class="font-bold truncate">' + esc(o.v.site) + ' <span class="text-outline font-normal">→ ' + esc(tname) + (o.v.strength === 'direct' ? ' (direct)' : '') + '</span></span>' +
+        '<span class="' + TIERS[key].txt + ' font-bold flex-shrink-0">#' + o.v.rank + ' of ' + o.v.of + '</span></div>' +
+        '<div class="w-full bg-surface-container-lowest h-3 rounded overflow-hidden border border-outline-variant/30"><div class="' + TIERS[key].bar + ' h-full rounded opacity-90" style="width:' + w + '%"></div></div></div>';
+    }).join('');
+
+    // hypotheses
+    if (!hids.length) {
+      $('hyp-grid').innerHTML = '<p class="text-sm text-on-surface-variant">No hypotheses found. Run <code>python 10_profiles.py</code> and reload.</p>';
+    } else {
+      renderHyp();
+      document.querySelectorAll('.hyp-filter').forEach(function (b) {
+        b.addEventListener('click', function () { hypBody = b.dataset.b; renderHyp(); });
+      });
+    }
+
+    // similarity table
+    if (d.pool && d.pool.length) {
+      var rk = {};
+      ids.forEach(function (id) { rk[id] = ranks(scoreVec(d, d.targets[id])); });
+      var short = function (id) { return esc(d.targets[id].name.split(' (')[0]); };
+      var head = '<tr class="bg-surface-container-highest text-on-surface text-[11px]"><th class="text-left p-3"></th>' +
+        ids.map(function (id) { return '<th class="p-3 text-right">' + short(id) + '</th>'; }).join('') + '</tr>';
+      var rows = ids.map(function (a) {
+        return '<tr class="border-t border-outline-variant/30"><td class="p-3 text-on-surface font-bold text-xs">' + short(a) + '</td>' +
+          ids.map(function (b) {
+            var r = a === b ? 1 : pearson(rk[a], rk[b]);
+            var hot = a !== b && r >= 0.8;
+            return '<td class="p-3 text-right text-xs ' + (hot ? 'bg-secondary/15 text-secondary font-bold' : 'text-on-surface-variant') + '">' + r.toFixed(2) + '</td>';
+          }).join('') + '</tr>';
+      }).join('');
+      $('sim-table').innerHTML = head + rows;
+    }
+
+    // untested reference sites
+    var refs = d.reference || {};
+    var untested = Object.keys(refs).filter(function (s) { return !refs[s].links.length && refs[s].body !== 'Expectation only'; });
+    $('untested').innerHTML = untested.length ? untested.map(function (s) {
+      return '<div class="p-4 rounded-xl bg-surface-container/80 border border-outline-variant/30">' +
+        '<div class="flex items-center gap-2 flex-wrap"><span class="font-headline-sm text-sm text-on-surface font-bold">' + esc(s) + '</span>' +
+        '<span class="font-mono text-[9px] px-2 py-0.5 rounded bg-surface-container-highest text-tertiary border border-outline-variant/40 uppercase">' + esc(refs[s].body) + '</span></div>' +
+        '<p class="text-xs text-on-surface-variant mt-1">' + esc(refs[s].why) + '</p></div>';
+    }).join('') : '<p class="text-sm text-on-surface-variant">None.</p>';
+
+    // sources
+    var seen = {}, srcs = [];
+    all.forEach(function (x) { if (!seen[x.v.source]) { seen[x.v.source] = 1; srcs.push(x.v.source); } });
+    $('sources').innerHTML = srcs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+
+    paintHypFilter();
+  }).catch(function () {
+    fail('Could not read scores_data.js. Run <code>python 10_profiles.py</code> and reload.');
+  });
+})();
+</script>
+</body>
+</html>

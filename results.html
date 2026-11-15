@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TwinWorld | Results</title>
+
+<!-- ========== نوت: الخطوط (Space Grotesk للعناوين، Inter للنص، JetBrains Mono للأرقام) - شلت Manrope ========== -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<!-- نوت: خط الأيقونات الوظيفية (tune, rotate, download, arrow). لا تحذفه -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+<style>
+  /* نوت: خلفية الصفحة الغامقة واللون الأساسي للنص */
+  html, body { margin: 0; padding: 0; background-color: #0f131f; color: #dfe2f3; font-family: 'Inter', sans-serif; }
+  body { overscroll-behavior: none; }
+
+  /* نوت: السكرول بار الغامق */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0e1a; }
+  ::-webkit-scrollbar-thumb { background: #262a37; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+  /* نوت: شبكة خفيفة بالخلفية بلون سيان */
+  .bg-grid-subtle {
+    background-image: linear-gradient(to right, rgba(76,215,246,.04) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(76,215,246,.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* نوت: عشان قوائم الـ select تطلع غامقة مش بيضاء */
+  select { color-scheme: dark; }
+
+  /* نوت: مؤشر الماوس على الكرة (يد تمسك) - متل ما كان */
+  #globe canvas { display: block; cursor: grab; }
+  #globe canvas:active { cursor: grabbing; }
+</style>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+/* ========== نوت: إعدادات Tailwind (ألوان Stitch الغامقة + الخطوط) ========== */
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "primary": "#4cd7f6", "primary-container": "#06b6d4",
+      "on-primary": "#003640",
+      "secondary": "#ffb5a0", "secondary-container": "#a72d00",
+      "tertiary": "#c2c7cf",
+      "surface": "#0f131f",
+      "surface-container-lowest": "#0a0e1a", "surface-container-low": "#171b28",
+      "surface-container": "#1b1f2c", "surface-container-high": "#262a37",
+      "surface-container-highest": "#313442",
+      "on-surface": "#dfe2f3", "on-surface-variant": "#bcc9cd",
+      "outline": "#869397", "outline-variant": "#3d494c"
+    },
+    fontFamily: {
+      heading: ["Space Grotesk", "sans-serif"], display: ["Space Grotesk", "sans-serif"],
+      body: ["Inter", "sans-serif"], mono: ["JetBrains Mono", "monospace"]
+    }
+  } }
+};
+</script>
+</head>
+
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary bg-grid-subtle min-h-screen flex flex-col">
+
+<!-- نوت: الهيدر من nav.js (موحّد مع كل الصفحات). data-active="results" يعني زر Results هو المفعّل -->
+<script src="nav.js" data-active="results"></script>
+
+<main class="w-full pt-24 flex-1 flex flex-col">
+
+  <!-- ================= الشريط العلوي: العنوان + الشرح + شيبس الأهداف ================= -->
+  <section class="w-full bg-surface-container-lowest/80 backdrop-blur-md border-y border-outline-variant/30 px-4 sm:px-6 py-5">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+      <div class="flex flex-col gap-1.5">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-primary/10 text-primary font-mono text-[10px] font-bold tracking-widest uppercase border border-primary/30 w-fit">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>Results
+        </span>
+        <!-- نوت: res-n (عدد النتايج) و res-target (اسم الهدف) بيتعبوا من الـ JS -->
+        <h1 class="font-heading font-bold text-2xl lg:text-3xl text-on-surface tracking-tight">
+          Top <span id="res-n">10</span> Earth twins for <span id="res-target" class="text-primary">--</span>
+        </h1>
+        <p class="font-body text-xs sm:text-sm text-on-surface-variant max-w-4xl leading-relaxed">
+          Pilot scope: Arabian Peninsula and Levant (1° grid) plus well-known analog sites worldwide, scored on NASA terrain slope, temperature, rainfall and vegetation data.
+          The score is a <strong class="text-primary font-semibold">0 to 1 index</strong>, not a percentage match.
+          Rank is inside the filtered list; "overall" is the rank among every place scored.
+        </p>
+      </div>
+      <div class="flex items-center gap-2.5 flex-wrap self-start xl:self-center">
+        <!-- نوت: target-chips بيعبيها الـ JS بأزرار الأهداف (Shackleton, Jezero...) -->
+        <div id="target-chips" class="flex items-center gap-2 flex-wrap"></div>
+        <!-- نوت: الرابط لسا على mission-builder.html. weights-chip بيتعبى بنص الأوزان -->
+        <a href="mission-builder.html" class="group flex items-center gap-2.5 px-3 py-2 rounded-xl bg-surface-container border border-outline-variant/40 hover:border-primary/60 transition-colors text-left shadow-sm">
+          <span class="material-symbols-outlined text-[18px] text-primary">tune</span>
+          <div class="flex flex-col">
+            <span class="font-mono text-[9px] uppercase tracking-wider text-on-surface-variant">Profile weights</span>
+            <span class="font-heading text-xs text-on-surface font-bold" id="weights-chip">--</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= الكرة (يسار) + القائمة (يمين) ================= -->
+  <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- نوت: العمود الشمال: الكرة الأرضية ثلاثية الأبعاد (Three.js) -->
+    <div class="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24">
+      <div class="relative w-full h-[420px] sm:h-[520px] lg:h-[640px] bg-surface-container-lowest rounded-2xl overflow-hidden shadow-2xl border border-outline-variant/40">
+        <!-- نوت: توهج سيان ونقط خفيفة بالخلفية -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(6,182,212,0.14)_0%,rgba(10,14,26,0.96)_75%)] pointer-events-none"></div>
+        <div class="absolute inset-0 opacity-30 bg-[radial-gradient(#4cd7f6_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+
+        <!-- نوت: id=globe هون بينرسم الـ canvas من الجافاسكربت، لا تغيره -->
+        <div id="globe" class="absolute inset-0"></div>
+
+        <!-- نوت: ليبل بيمشي مع النقطة المختارة (globe-label) وتولتيب لما تمرر الماوس (globe-tip) -->
+        <div id="globe-label" class="absolute z-30 pointer-events-none hidden whitespace-nowrap bg-surface-container-high/95 border border-primary/30 px-2.5 py-0.5 rounded shadow-lg font-mono text-[10px] text-primary font-bold" style="transform:translate(10px,-24px)"></div>
+        <div id="globe-tip" class="absolute z-30 pointer-events-none hidden whitespace-nowrap bg-surface-container-high/95 border border-outline-variant/50 px-2.5 py-0.5 rounded shadow-lg font-mono text-[10px] text-on-surface" style="transform:translate(12px,12px)"></div>
+
+        <!-- نوت: كرت معلومات المكان المختار (فوق شمال). كل الـ hud-* بتتعبى من الـ JS -->
+        <div class="absolute top-4 left-4 z-40 max-w-xs sm:max-w-sm p-3.5 bg-surface-container-lowest/90 backdrop-blur-md rounded-xl shadow-xl border border-outline-variant/50">
+          <div class="flex items-center gap-1.5 pb-1 border-b border-outline-variant/30 mb-1.5 font-mono text-[10px] text-primary font-bold tracking-widest uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>Selected site
+          </div>
+          <p class="font-heading text-xs text-on-surface uppercase font-bold tracking-tight" id="hud-name">--</p>
+          <div class="font-mono text-[11px] text-on-surface-variant flex flex-col gap-1 mt-1.5">
+            <div class="flex justify-between gap-4"><span>COORDINATES:</span><span class="text-on-surface font-semibold" id="hud-coords">--</span></div>
+            <div class="flex justify-between gap-4"><span>TYPE:</span><span class="text-on-surface" id="hud-kind">--</span></div>
+            <div class="flex justify-between gap-4"><span>OVERALL RANK:</span><span class="text-on-surface" id="hud-overall">--</span></div>
+          </div>
+        </div>
+
+        <!-- نوت: الرادار الصغير + الاندكس (تحت شمال). hud-radar و hud-score بيتعبوا من الـ JS -->
+        <div class="absolute bottom-4 left-4 z-40 p-3 bg-surface-container-lowest/90 backdrop-blur-md rounded-xl shadow-xl border border-outline-variant/50 hidden sm:flex items-center gap-3">
+          <svg class="w-20 h-20 flex-shrink-0" viewBox="0 0 120 120">
+            <polygon fill="none" points="60,22 98,60 60,98 22,60" stroke="#313442" stroke-width="1"></polygon>
+            <polygon fill="none" points="60,41 79,60 60,79 41,60" stroke="#313442" stroke-width="0.75"></polygon>
+            <polygon id="hud-radar" fill="rgba(6,182,212,0.25)" stroke="#4cd7f6" stroke-width="1.5" points="60,60 60,60 60,60 60,60"></polygon>
+            <text x="60" y="10" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="#bcc9cd">SLOPE</text>
+            <text x="118" y="63" text-anchor="end" font-size="8" font-family="JetBrains Mono" fill="#bcc9cd">TEMP</text>
+            <text x="60" y="117" text-anchor="middle" font-size="8" font-family="JetBrains Mono" fill="#bcc9cd">RAIN</text>
+            <text x="2" y="63" text-anchor="start" font-size="8" font-family="JetBrains Mono" fill="#bcc9cd">VEG</text>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-mono text-[9px] text-on-surface-variant uppercase tracking-wider">Index (0 to 1)</span>
+            <span class="font-heading text-2xl text-primary font-bold" id="hud-score">--</span>
+            <span class="font-mono text-[9px] text-secondary font-semibold">Radar = fit per criterion</span>
+          </div>
+        </div>
+
+        <!-- نوت: زر Auto-rotate (id=btn-reset-view) بيرجع الكرة تلف لحالها -->
+        <div class="absolute bottom-4 right-4 z-40">
+          <button id="btn-reset-view" type="button" class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-high/90 backdrop-blur-md rounded-lg shadow-lg border border-outline-variant/40 text-primary font-mono text-[11px] font-bold hover:bg-surface-container-highest transition-colors">
+            <span class="material-symbols-outlined text-[16px]">rotate_right</span>Auto-rotate
+          </button>
+        </div>
+      </div>
+
+      <!-- نوت: شرح ألوان النقط على الكرة (سيان / أصفر / مرجاني) -->
+      <div class="w-full bg-surface-container-low px-4 py-2.5 rounded-xl border border-outline-variant/30 flex items-center justify-between text-xs font-mono text-on-surface-variant flex-wrap gap-2">
+        <div class="flex items-center gap-4 flex-wrap">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_6px_#4cd7f6]"></span>Ranks 1-3</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b]"></span>Ranks 4-7</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-secondary-container shadow-[0_0_6px_#e2562b]"></span>Ranks 8+</span>
+        </div>
+        <span class="text-[10px] text-outline">Drag to rotate, click a dot to select</span>
+      </div>
+    </div>
+
+    <!-- نوت: العمود اليمين: الفلاتر + كروت الترتيب -->
+    <div class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- نوت: صندوق الفلاتر. الـ IDs (f-kind, f-region, f-sort, f-n, count-label) لا تغيرها -->
+      <div class="w-full bg-surface-container-low p-3.5 rounded-xl border border-outline-variant/40 shadow-sm flex flex-col gap-2.5">
+        <div class="flex items-center justify-between font-mono text-xs">
+          <span class="text-on-surface font-bold uppercase tracking-wider flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span id="count-label">--</span>
+          </span>
+          <span class="text-outline text-[11px]">PERCENTILE-WEIGHTED INDEX</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <select id="f-kind" class="w-full bg-surface-container-high text-on-surface font-mono text-[11px] py-1.5 px-2 rounded-lg border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+            <option value="all">Type: all places</option>
+            <option value="known">Type: named sites only</option>
+            <option value="grid">Type: pilot grid cells only</option>
+          </select>
+          <select id="f-region" class="w-full bg-surface-container-high text-on-surface font-mono text-[11px] py-1.5 px-2 rounded-lg border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+            <option value="all">Region: all</option>
+            <option value="polar">Polar (60° and beyond)</option>
+            <option value="americas">Americas &amp; Hawaii</option>
+            <option value="afroeurasia">Africa, Europe &amp; Asia</option>
+            <option value="oceania">Australia &amp; Oceania</option>
+          </select>
+          <select id="f-sort" class="w-full bg-surface-container-high text-on-surface font-mono text-[11px] py-1.5 px-2 rounded-lg border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+            <option value="score">Sort: best match</option>
+            <option value="topography">Sort: slope fit</option>
+            <option value="thermal">Sort: temperature fit</option>
+            <option value="dryness">Sort: rainfall fit</option>
+            <option value="vegetation">Sort: vegetation fit</option>
+          </select>
+                    <select id="f-n" class="w-full bg-surface-container-high text-on-surface font-mono text-[11px] py-1.5 px-2 rounded-lg border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+            <option value="10">Show: top 10</option>
+            <option value="20" selected>Show: top 20</option>
+            <option value="30">Show: top 30</option>
+            <option value="50">Show: top 50</option>
+          </select>
+        </div>
+        <p class="font-mono text-[10px] text-on-surface-variant">Region boxes are approximate. Bars show how well each criterion fits the target (1 = best fit).</p>
+      </div>
+
+      <!-- نوت: id=cards هون بينرسم كروت النتايج من الـ JS -->
+      <div id="cards" class="relative flex flex-col gap-3.5 max-h-[760px] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ================= الشريط السفلي: تحميل CSV + رجوع للـ Mission Builder ================= -->
+  <section class="w-full mt-auto py-4 bg-surface-container-lowest/90 backdrop-blur-md border-t border-outline-variant/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-on-surface-variant">Weights are our own assumptions, documented in Methodology. Minerals and resources are not scored yet.</p>
+      <div class="flex items-center gap-3 flex-wrap">
+        <!-- نوت: id=btn-csv بينزّل النتايج كملف CSV -->
+        <button id="btn-csv" type="button" class="px-4 py-2 rounded-xl bg-surface-container border border-outline-variant/40 hover:border-primary/60 text-on-surface font-heading text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 shadow-sm">
+          <span class="material-symbols-outlined text-[17px] text-primary">download</span><span>Download results (.csv)</span>
+        </button>
+        <a href="mission-builder.html" class="px-5 py-2.5 rounded-xl bg-primary-container text-on-primary font-heading text-xs font-bold uppercase tracking-wider hover:bg-primary transition-all shadow-[0_0_20px_rgba(6,182,212,0.35)] flex items-center gap-2">
+          <span>Tune the criteria</span><span class="material-symbols-outlined text-[17px]">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="w-full bg-surface-container-lowest border-t border-surface-container-highest">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-2 font-mono text-xs text-on-surface-variant">
+    <span>DATASETS: NASADEM // MODIS // GPM IMERG // GMTED2010 (USGS, POLAR GAPS)</span>
+    <span class="text-primary font-medium">Built for NASA Space Apps Challenge 2026</span>
+  </div>
+</footer>
+
+<!-- نوت: مكتبة Three.js للكرة. بدون إنترنت الكرة ما بتشتغل بس القائمة بتضل شغالة -->
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<!-- نوت: ملفات الداتا. الترتيب مهم: scores_data.js أول وبعدين twinworld.js -->
+<script src="scores_data.js"></script>
+<script src="twinworld.js"></script>
+<script src="site_images.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // نوت: الأبعاد الأربعة
+  var DIMS = [
+    { k: 'topography', title: 'Terrain slope',    short: 'SLOPE', lo: 'Flatter', hi: 'Steeper' },
+    { k: 'thermal',    title: 'Temperature',      short: 'TEMP',  lo: 'Colder',  hi: 'Hotter'  },
+    { k: 'dryness',    title: 'Rainfall',         short: 'RAIN',  lo: 'Drier',   hi: 'Wetter'  },
+    { k: 'vegetation', title: 'Vegetation cover', short: 'VEG',   lo: 'Barer',   hi: 'Greener' }
+  ];
+
+  // نوت: ألوان نقط الكرة حسب الترتيب: سيان (1-3) / أصفر (4-7) / مرجاني (8+)
+  var COLORS = { top: 0x4cd7f6, mid: 0xfbbf24, low: 0xe2562b };
+  function rankColor(i) { return i < 3 ? COLORS.top : i < 7 ? COLORS.mid : COLORS.low; }
+
+  function fmtCoord(lat, lon) {
+    return Math.abs(lat).toFixed(2) + '°' + (lat >= 0 ? 'N' : 'S') + ', ' +
+           Math.abs(lon).toFixed(2) + '°' + (lon >= 0 ? 'E' : 'W');
+  }
+  function pretty(r) { return r.kind === 'grid' ? 'Grid cell ' + fmtCoord(r.lat, r.lon) : r.site; }
+  function region(r) {
+    if (Math.abs(r.lat) >= 60) return 'polar';
+    if (r.lon < -30) return 'americas';
+    if (r.lat < -5 && r.lon > 110) return 'oceania';
+    return 'afroeurasia';
+  }
+
+  // ======================= الكرة الأرضية (Three.js) =======================
+  // نوت: غيرت بس ألوان الكرة والغلاف والنجوم لألوان غامقة/سيان. الحركة والسحب والكبس نفسها بالظبط
+  var GL = { onPick: null, setMarkers: function () {}, setSelected: function () {}, focus: function () {}, reset: function () {} };
+
+  (function initGlobe() {
+    var container = $('globe');
+    if (typeof THREE === 'undefined') {
+      container.innerHTML = '<div class="w-full h-full flex items-center justify-center text-center p-6 text-on-surface-variant font-mono text-xs">3D globe library could not load (internet needed). The ranked list still works.</div>';
+      return;
+    }
+    var R = 68;
+    var w = container.clientWidth || 600, h = container.clientHeight || 520;
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
+    camera.position.set(0, 20, 210);
+    var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    // نوت: الإضاءة (الريم سيان)
+    scene.add(new THREE.AmbientLight(0x0f172a, 1.8));
+    var sun = new THREE.DirectionalLight(0xecfeff, 2.5); sun.position.set(120, 80, 100); scene.add(sun);
+    var rim = new THREE.DirectionalLight(0x4cd7f6, 1.2); rim.position.set(-100, -50, -80); scene.add(rim);
+
+    var globe = new THREE.Group(); scene.add(globe);
+    // نوت: جسم الكرة (أزرق غامق) + شبكة خطوط سيان + هالة سيان
+    var globeMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(R, 64, 64),
+      new THREE.MeshPhongMaterial({ color: 0x0d1b2e, emissive: 0x050c18, specular: 0x4cd7f6, shininess: 25 }));
+    globe.add(globeMesh);
+    globe.add(new THREE.Mesh(
+      new THREE.SphereGeometry(R + 0.3, 36, 18),
+      new THREE.MeshBasicMaterial({ color: 0x4cd7f6, wireframe: true, transparent: true, opacity: 0.18 })));
+    globe.add(new THREE.Mesh(
+      new THREE.SphereGeometry(R + 4, 32, 32),
+      new THREE.MeshBasicMaterial({ color: 0x4cd7f6, transparent: true, opacity: 0.08, side: THREE.BackSide })));
+
+    // نوت: النجوم
+    var starPos = new Float32Array(450 * 3);
+    for (var i = 0; i < starPos.length; i += 3) {
+      starPos[i] = (Math.random() - 0.5) * 500;
+      starPos[i + 1] = (Math.random() - 0.5) * 500;
+      starPos[i + 2] = (Math.random() - 0.5) * 500 - 50;
+    }
+    var sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    var stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xdfe2f3, size: 1.2, transparent: true, opacity: 0.5 }));
+    scene.add(stars);
+
+    // نوت: بيحوّل lat/lon لنقطة 3D على الكرة
+    function ll(lat, lon, r) {
+      var phi = (90 - lat) * Math.PI / 180, theta = (lon + 180) * Math.PI / 180;
+      return new THREE.Vector3(-(r * Math.sin(phi) * Math.cos(theta)), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
+    }
+
+    var markers = new THREE.Group(); globe.add(markers);
+    var dots = [], selRing = null, selDot = null, selInfo = null;
+
+    // نوت: الحلقة البيضا حوالين النقطة المختارة
+    var ringMesh = new THREE.Mesh(
+      new THREE.RingGeometry(2.4, 3.4, 32),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.8 }));
+    ringMesh.visible = false;
+    globe.add(ringMesh);
+    selRing = ringMesh;
+
+    // نوت: بيحط نقط النتايج على الكرة
+    GL.setMarkers = function (items) {
+      while (markers.children.length) markers.remove(markers.children[0]);
+      dots = [];
+      items.forEach(function (it) {
+        var pos = ll(it.lat, it.lon, R + 0.6);
+        var dot = new THREE.Mesh(new THREE.SphereGeometry(1.6, 16, 16), new THREE.MeshBasicMaterial({ color: it.color }));
+        dot.position.copy(pos);
+        dot.userData = { site: it.site, rank: it.rank, name: it.name };
+        markers.add(dot);
+        dots.push(dot);
+        var lg = new THREE.BufferGeometry().setFromPoints([pos.clone().multiplyScalar(0.98), pos.clone().multiplyScalar(1.1)]);
+        markers.add(new THREE.Line(lg, new THREE.LineBasicMaterial({ color: it.color, transparent: true, opacity: 0.45 })));
+      });
+    };
+
+    // نوت: بيكبّر النقطة المختارة وبيحط الحلقة عليها
+    GL.setSelected = function (site) {
+      selDot = null;
+      dots.forEach(function (d) {
+        var on = d.userData.site === site;
+        d.scale.set(on ? 1.7 : 1, on ? 1.7 : 1, on ? 1.7 : 1);
+        if (on) selDot = d;
+      });
+      if (selDot) {
+        var n = selDot.position.clone().normalize();
+        selRing.position.copy(n.clone().multiplyScalar(R + 0.8));
+        selRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+        selRing.visible = true;
+        selInfo = selDot.userData;
+      } else {
+        selRing.visible = false; selInfo = null;
+        $('globe-label').classList.add('hidden');
+      }
+    };
+
+    var target = null, auto = true, dragging = false, moved = 0;
+    // نوت: بيلف الكرة لحد ما يواجه المكان المختار
+    GL.focus = function (lat, lon) {
+      var v = ll(lat, lon, R);
+      target = { y: -Math.atan2(v.x, v.z), x: lat * Math.PI / 180 };
+      auto = false;
+    };
+    GL.reset = function () { target = null; auto = true; };
+
+    // نوت: التقاط النقطة بالماوس (raycaster)
+    var ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+    function pick(e) {
+      var rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      ray.setFromCamera(mouse, camera);
+      var hits = ray.intersectObjects(dots.concat([globeMesh]), false);
+      if (hits.length && hits[0].object.userData && hits[0].object.userData.site) return hits[0].object.userData;
+      return null;
+    }
+
+    // نوت: السحب للتدوير + التولتيب + الكبس لاختيار نقطة
+    var prev = { x: 0, y: 0 }, tip = $('globe-tip');
+    renderer.domElement.addEventListener('pointerdown', function (e) {
+      dragging = true; moved = 0; prev = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (dragging) {
+        var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+        moved += Math.abs(dx) + Math.abs(dy);
+        if (moved > 4) { target = null; auto = false; }
+        globe.rotation.y += dx * 0.006;
+        globe.rotation.x = Math.max(-1.2, Math.min(1.2, globe.rotation.x + dy * 0.006));
+        prev = { x: e.clientX, y: e.clientY };
+        tip.classList.add('hidden');
+        return;
+      }
+      var rect = renderer.domElement.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+        tip.classList.add('hidden'); return;
+      }
+      var hit = pick(e);
+      if (hit) {
+        tip.textContent = '#' + hit.rank + ' ' + hit.name;
+        tip.style.left = (e.clientX - rect.left) + 'px';
+        tip.style.top = (e.clientY - rect.top) + 'px';
+        tip.classList.remove('hidden');
+        renderer.domElement.style.cursor = 'pointer';
+      } else {
+        tip.classList.add('hidden');
+        renderer.domElement.style.cursor = '';
+      }
+    });
+    window.addEventListener('pointerup', function (e) {
+      if (dragging && moved <= 4) {
+        var hit = pick(e);
+        if (hit && GL.onPick) GL.onPick(hit.site);
+      }
+      dragging = false;
+    });
+
+    window.addEventListener('resize', function () {
+      var nw = container.clientWidth || 600, nh = container.clientHeight || 520;
+      camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh);
+    });
+
+    // نوت: حلقة الأنيميشن (دوران تلقائي + نبض الحلقة + ليبل يتبع النقطة)
+    var label = $('globe-label'), t = 0, tmp = new THREE.Vector3();
+    (function animate() {
+      requestAnimationFrame(animate);
+      t += 0.02;
+      if (!dragging) {
+        if (target) {
+          var dy = target.y - globe.rotation.y;
+          dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+          globe.rotation.y += dy * 0.08;
+          globe.rotation.x += (target.x - globe.rotation.x) * 0.08;
+        } else if (auto) {
+          globe.rotation.y += 0.0025;
+          globe.rotation.x = Math.sin(t * 0.2) * 0.05 + 0.15;
+        }
+      }
+      if (selRing.visible) {
+        var s = 1 + Math.sin(t * 3) * 0.25;
+        selRing.scale.set(s, s, s);
+      }
+      stars.rotation.y += 0.0003;
+      renderer.render(scene, camera);
+
+      // نوت: الليبل بيبين بس لما النقطة مواجهة للكاميرا
+      if (selDot && selInfo) {
+        selDot.getWorldPosition(tmp);
+        var toCam = camera.position.clone().sub(tmp).normalize();
+        var facing = tmp.clone().normalize().dot(toCam) > 0.1;
+        if (facing) {
+          var p = tmp.clone().project(camera);
+          var cw = container.clientWidth, ch = container.clientHeight;
+          label.style.left = ((p.x * 0.5 + 0.5) * cw) + 'px';
+          label.style.top = ((-p.y * 0.5 + 0.5) * ch) + 'px';
+          label.textContent = '#' + selInfo.rank + ' ' + selInfo.name;
+          label.classList.remove('hidden');
+        } else {
+          label.classList.add('hidden');
+        }
+      }
+    })();
+  })();
+
+  // ======================= الداتا والترتيب =======================
+  // نوت: صندوق الخطأ (غامق ونص مرجاني)
+  function fail(msg) {
+    $('cards').innerHTML = '<div class="p-4 rounded-xl bg-surface-container border border-secondary/30 text-secondary font-mono text-xs">' + msg + '</div>';
+    $('count-label').textContent = 'No data';
+  }
+  if (typeof TW === 'undefined') { fail('twinworld.js not found in the site folder.'); return; }
+
+  var data, pool = [], scoredAll = [], view = [], overall = {};
+  var state = { target: 'shackleton', kind: 'all', region: 'all', sort: 'score', n: 20, selected: null };
+
+  // نوت: بيحسب سكور كل الأماكن للهدف الحالي ويرتبهم (نفس المعادلة بالظبط)
+  function scoreAll() {
+    var t = data.targets[state.target], total = 0;
+    DIMS.forEach(function (d) { total += (t.weights[d.k] || 0); });
+    var arr = pool.map(function (r) {
+      var s = 0, fit = {};
+      DIMS.forEach(function (d) {
+        var dir = (t.directions && t.directions[d.k]) || -1;
+        var f = dir > 0 ? r[d.k] : 1 - r[d.k];
+        fit[d.k] = f;
+        s += (t.weights[d.k] || 0) * f;
+      });
+      return { r: r, score: s / total, fit: fit };
+    });
+    arr.sort(function (a, b) { return b.score - a.score; });
+    overall = {};
+    arr.forEach(function (o, i) { overall[o.r.site] = i + 1; });
+    return arr;
+  }
+
+  // نوت: سطر "أقوى توافق / أضعف توافق" تحت كل كرت
+  function whyLine(o) {
+    var sorted = DIMS.slice().sort(function (a, b) { return o.fit[b.k] - o.fit[a.k]; });
+    var best = sorted.slice(0, 2).map(function (d) { return d.title + ' ' + o.fit[d.k].toFixed(2); }).join(', ');
+    var worst = sorted[sorted.length - 1];
+    return '<strong class="text-primary font-semibold">Strongest fit:</strong> ' + best +
+           '. <strong class="text-primary font-semibold">Weakest:</strong> ' + worst.title + ' ' + o.fit[worst.k].toFixed(2) + '.';
+  }
+
+  // نوت: أزرار الأهداف فوق (المختار سيان، الباقي غامق)
+  function renderTargetChips() {
+    $('target-chips').innerHTML = Object.keys(data.targets).map(function (id) {
+      var t = data.targets[id], on = id === state.target;
+      return '<button type="button" data-t="' + id + '" class="t-chip group flex items-center gap-2.5 px-3 py-2 rounded-xl border transition-colors text-left shadow-sm ' +
+        (on ? 'bg-surface-container-high border-primary/70 text-on-surface shadow-[0_0_14px_rgba(6,182,212,0.25)]' : 'bg-surface-container border-outline-variant/40 hover:border-primary/50 text-on-surface') + '">' +
+        '<div class="w-2.5 h-2.5 rounded-full ' + (on ? 'bg-primary shadow-[0_0_8px_#4cd7f6]' : 'bg-secondary') + '"></div>' +
+        '<div class="flex flex-col"><span class="font-mono text-[9px] uppercase tracking-wider ' + (on ? 'text-primary' : 'text-on-surface-variant') + '">' + t.body + '</span>' +
+        '<span class="font-heading text-xs font-bold">' + t.name + '</span></div></button>';
+    }).join('');
+    document.querySelectorAll('.t-chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.target = b.dataset.t; state.selected = null;
+        try { history.replaceState(null, '', '?target=' + state.target); } catch (e) {}
+        recompute();
+      });
+    });
+  }
+
+  // نوت: نص الأوزان اللي بيطلع بالشيب (مثل: Colder 40% · Drier 30%)
+  function weightsText() {
+    var t = data.targets[state.target];
+    return DIMS.filter(function (d) { return (t.weights[d.k] || 0) > 0; }).map(function (d) {
+      var dir = (t.directions && t.directions[d.k]) || -1;
+      return (dir > 0 ? d.hi : d.lo) + ' ' + Math.round(t.weights[d.k] * 100) + '%';
+    }).join(' · ');
+  }
+
+  // نوت: بيطبق الفلاتر (النوع/المنطقة/الترتيب/العدد) وبيختار أول نتيجة إذا ما في مختار
+  function updateView() {
+    var list = scoredAll.filter(function (o) {
+      if (state.kind !== 'all' && o.r.kind !== state.kind) return false;
+      if (state.region !== 'all' && region(o.r) !== state.region) return false;
+      return true;
+    });
+    if (state.sort !== 'score') {
+      list = list.slice().sort(function (a, b) { return b.fit[state.sort] - a.fit[state.sort]; });
+    }
+    view = list.slice(0, state.n);
+    if (!view.length) { state.selected = null; }
+    else if (!state.selected || !view.some(function (o) { return o.r.site === state.selected; })) {
+      state.selected = view[0].r.site;
+    }
+    renderAll();
+  }
+
+  // نوت: بيرسم كروت النتايج. لون الدايرة والشرائط: سيان (1-3) / أصفر (4-7) / مرجاني (8+). الكرت المختار إطاره سيان
+  function renderCards() {
+    if (!view.length) {
+      $('cards').innerHTML = '<div class="p-4 rounded-xl bg-surface-container border border-outline-variant text-on-surface-variant font-body text-sm">No places match these filters.</div>';
+      return;
+    }
+    $('cards').innerHTML = view.map(function (o, i) {
+      var sel = o.r.site === state.selected;
+      var ring = i < 3 ? 'text-primary' : i < 7 ? 'text-amber-400' : 'text-secondary';
+      var bar = i < 3 ? 'bg-primary' : i < 7 ? 'bg-amber-400' : 'bg-secondary-container';
+      var bars = DIMS.map(function (d) {
+        return '<div class="flex flex-col gap-1"><div class="flex justify-between text-on-surface-variant"><span>' + d.short + '</span>' +
+          '<span class="text-on-surface font-semibold">' + o.fit[d.k].toFixed(2) + '</span></div>' +
+          '<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden"><div class="' + bar + ' h-full rounded-full" style="width:' + Math.round(o.fit[d.k] * 100) + '%"></div></div></div>';
+      }).join('');
+            var src = (window.TWIMG && TWIMG.forSite(o.r)) || null;
+      var photo = src ? '<div class="w-full h-24 rounded-lg mb-3 bg-cover bg-center border border-outline-variant/30" style="background-image:url(\'' + encodeURI(src) + '\')"></div>' : '';
+      return '<article data-site="' + o.r.site.replace(/"/g, '&quot;') + '" class="card p-4 rounded-xl shadow-md relative overflow-hidden cursor-pointer transition-all duration-200 ' +
+        (sel ? 'bg-surface-container-high border-2 border-primary/80 shadow-[0_0_20px_rgba(6,182,212,0.15)]' : 'bg-surface-container border border-outline-variant/30 hover:bg-surface-container-high hover:border-primary/40') + '">' +
+        (sel ? '<div class="absolute top-0 left-0 bottom-0 w-1.5 bg-primary"></div>' : '') +
+        photo + '<div class="flex items-start justify-between gap-3">' +
+          '<div class="flex flex-col gap-0.5 min-w-0">' +
+            '<div class="flex items-center gap-2 flex-wrap">' +
+              '<span class="font-heading text-sm text-on-surface font-bold">#' + (i + 1) + ' ' + pretty(o.r) + '</span>' +
+              '<span class="px-2 py-0.5 rounded-full font-mono text-[9px] font-bold uppercase tracking-wider border ' +
+                (o.r.kind === 'known' ? 'bg-primary/10 text-primary border-primary/30' : 'bg-surface-container-lowest text-on-surface-variant border-outline-variant/40') + '">' +
+                (o.r.kind === 'known' ? 'Named site' : 'Pilot grid cell') + '</span>' +
+            '</div>' +
+            '<span class="font-mono text-xs text-on-surface-variant">' + fmtCoord(o.r.lat, o.r.lon) + ' • overall #' + overall[o.r.site] + ' of ' + scoredAll.length + '</span>' +
+          '</div>' +
+          '<div class="relative w-12 h-12 flex-shrink-0 flex items-center justify-center">' +
+            '<svg class="w-12 h-12 -rotate-90" viewBox="0 0 36 36">' +
+              '<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>' +
+              '<path class="' + ring + '" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="' + (o.score * 100).toFixed(1) + ', 100" stroke-linecap="round" stroke-width="3.5"></path>' +
+            '</svg>' +
+            '<span class="absolute font-heading text-[11px] font-bold ' + ring + '">' + o.score.toFixed(2) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mt-3 grid grid-cols-4 gap-2 text-[10px] font-mono">' + bars + '</div>' +
+        '<p class="mt-3 pt-2 border-t border-outline-variant/30 font-body text-xs text-on-surface-variant leading-snug">' + whyLine(o) + '</p>' +
+      '</article>';
+    }).join('');
+    document.querySelectorAll('.card').forEach(function (c) {
+      c.addEventListener('click', function () { select(c.dataset.site, true); });
+    });
+  }
+
+  // نوت: بيعبي كرت معلومات المكان المختار والرادار الصغير
+  function renderHud() {
+    var o = view.filter(function (x) { return x.r.site === state.selected; })[0];
+    if (!o) {
+      ['hud-name', 'hud-coords', 'hud-kind', 'hud-overall', 'hud-score'].forEach(function (id) { $(id).textContent = '--'; });
+      $('hud-radar').setAttribute('points', '60,60 60,60 60,60 60,60');
+      return;
+    }
+    var idx = view.indexOf(o) + 1;
+    $('hud-name').textContent = '#' + idx + ' ' + pretty(o.r);
+    $('hud-coords').textContent = fmtCoord(o.r.lat, o.r.lon);
+    $('hud-kind').textContent = o.r.kind === 'known' ? 'NAMED SITE' : 'PILOT GRID CELL';
+    $('hud-overall').textContent = '#' + overall[o.r.site] + ' OF ' + scoredAll.length;
+    $('hud-score').textContent = o.score.toFixed(2);
+    var f = o.fit, k = 38;
+    $('hud-radar').setAttribute('points',
+      '60,' + (60 - k * f.topography).toFixed(1) + ' ' +
+      (60 + k * f.thermal).toFixed(1) + ',60 ' +
+      '60,' + (60 + k * f.dryness).toFixed(1) + ' ' +
+      (60 - k * f.vegetation).toFixed(1) + ',60');
+  }
+
+  // نوت: بيحدّث نقط الكرة
+  function renderGlobe() {
+    GL.setMarkers(view.map(function (o, i) {
+      return { site: o.r.site, lat: o.r.lat, lon: o.r.lon, rank: i + 1, name: pretty(o.r), color: rankColor(i) };
+    }));
+    GL.setSelected(state.selected);
+  }
+
+  // نوت: بيحدّث كل شي بالصفحة مرة وحدة
+  function renderAll() {
+    var t = data.targets[state.target];
+    $('res-n').textContent = view.length;
+    $('res-target').textContent = t.name;
+    $('weights-chip').textContent = weightsText();
+    $('count-label').textContent = view.length + ' of ' + scoredAll.length + ' places shown';
+    renderCards(); renderHud(); renderGlobe();
+  }
+
+  // نوت: اختيار مكان (من كرت أو من نقطة على الكرة)
+  function select(site, focus) {
+    state.selected = site;
+    renderCards(); renderHud();
+    GL.setSelected(site);
+    var o = view.filter(function (x) { return x.r.site === site; })[0];
+    if (o && focus) GL.focus(o.r.lat, o.r.lon);
+    var el = document.querySelector('.card[data-site="' + site.replace(/"/g, '\\"') + '"]');
+    var box = $('cards');
+    if (el) box.scrollTop = Math.max(0, el.offsetTop - 8);
+  }
+  GL.onPick = function (site) { select(site, true); };
+
+  // نوت: إعادة الحساب كاملة (لما تغير الهدف)
+  function recompute() {
+    scoredAll = scoreAll();
+    renderTargetChips();
+    updateView();
+    if (state.selected) {
+      var o = view.filter(function (x) { return x.r.site === state.selected; })[0];
+      if (o) GL.focus(o.r.lat, o.r.lon);
+    }
+  }
+
+  // نوت: تحميل النتايج كملف CSV
+  function downloadCsv() {
+    var head = ['rank_in_view', 'overall_rank', 'name', 'type', 'lat', 'lon', 'index', 'fit_slope', 'fit_temperature', 'fit_rainfall', 'fit_vegetation'];
+    var rows = view.map(function (o, i) {
+      return [i + 1, overall[o.r.site], '"' + pretty(o.r).replace(/"/g, '""') + '"', o.r.kind, o.r.lat, o.r.lon,
+        o.score.toFixed(4), o.fit.topography.toFixed(4), o.fit.thermal.toFixed(4), o.fit.dryness.toFixed(4), o.fit.vegetation.toFixed(4)].join(',');
+    });
+    var blob = new Blob([head.join(',') + '\n' + rows.join('\n')], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'twinworld_' + state.target + '_results.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // نوت: تحميل الداتا وربط الفلاتر والأزرار. بيقرأ ?target=... من الرابط إذا موجود
+  TW.load().then(function (d) {
+    data = d;
+    pool = d.pool || [];
+    if (!pool.length || !d.targets) { fail('No data found. Run <code>python 10_profiles.py</code> and reload.'); return; }
+
+    var q = /[?&]target=([a-z0-9_-]+)/i.exec(location.search);
+    if (q && d.targets[q[1]]) state.target = q[1];
+    else if (!d.targets[state.target]) state.target = Object.keys(d.targets)[0];
+
+    ['kind', 'region', 'sort'].forEach(function (k) {
+      $('f-' + k).addEventListener('change', function (e) { state[k] = e.target.value; updateView(); });
+    });
+    $('f-n').addEventListener('change', function (e) { state.n = parseInt(e.target.value, 10); updateView(); });
+    $('btn-reset-view').addEventListener('click', function () { GL.reset(); });
+    $('btn-csv').addEventListener('click', downloadCsv);
+
+    recompute();
+  }).catch(function () {
+    fail('Could not read scores_data.js. Run <code>python 10_profiles.py</code> and reload.');
+  });
+})();
+</script>
+</body>
+</html>

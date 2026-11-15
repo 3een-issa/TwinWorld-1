@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8" />
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<title>TwinWorld | Mission Builder</title>
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+<style>
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; background-color: #0f131f; }
+  ::-webkit-scrollbar { width: 7px; }
+  ::-webkit-scrollbar-track { background: #0a0e1a; }
+  ::-webkit-scrollbar-thumb { background: #262a37; border-radius: 4px; border: 1px solid rgba(76,215,246,0.2); }
+  ::-webkit-scrollbar-thumb:hover { background: #4cd7f6; }
+  .grid-bg {
+    background-image: linear-gradient(to right, rgba(76,215,246,.04) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(76,215,246,.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  /* نوت: صور الكروت بتنحط كخلفية، والطبقة الغامقة تحتها عشان الكتابة تبين */
+  .card-media { background-size: cover; background-position: center; }
+  .card-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(10,14,26,.65), rgba(10,14,26,0) 55%); }
+  .card-media > * { z-index: 2; }
+  select { color-scheme: dark; }
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "primary": "#4cd7f6", "primary-container": "#06b6d4", "on-primary": "#003640", "on-primary-container": "#00424f",
+      "secondary": "#ffb5a0", "secondary-container": "#a72d00", "tertiary": "#c2c7cf", "surface": "#0f131f",
+      "surface-container-lowest": "#0a0e1a", "surface-container-low": "#171b28", "surface-container": "#1b1f2c",
+      "surface-container-high": "#262a37", "surface-container-highest": "#313442",
+      "on-surface": "#dfe2f3", "on-surface-variant": "#bcc9cd", "outline": "#869397", "outline-variant": "#3d494c"
+    },
+    fontFamily: {
+      "display-hero": ["Space Grotesk","sans-serif"], "headline-lg": ["Space Grotesk","sans-serif"],
+      "headline-md": ["Space Grotesk","sans-serif"], "headline-sm": ["Space Grotesk","sans-serif"],
+      "label-caps": ["Space Grotesk","sans-serif"],
+      "body-lg": ["Inter","sans-serif"], "body-md": ["Inter","sans-serif"], "body-sm": ["Inter","sans-serif"],
+      "telemetry-sm": ["JetBrains Mono","monospace"], "telemetry-md": ["JetBrains Mono","monospace"], "telemetry-lg": ["JetBrains Mono","monospace"]
+    },
+    fontSize: {
+      "body-lg": ["16px", { lineHeight: "26px" }], "body-md": ["14px", { lineHeight: "22px" }], "body-sm": ["12px", { lineHeight: "18px" }],
+      "telemetry-sm": ["11px", { lineHeight: "16px", letterSpacing: "0.08em" }],
+      "telemetry-md": ["13px", { lineHeight: "18px", letterSpacing: "0.06em" }],
+      "telemetry-lg": ["18px", { lineHeight: "24px", letterSpacing: "0.04em" }]
+    },
+    spacing: { "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "gutter": "1.5rem", "margin": "3rem" }
+  } }
+};
+</script>
+</head>
+
+<body class="bg-surface grid-bg font-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary min-h-screen">
+<script src="nav.js" data-active="builder"></script>
+
+<main class="w-full pt-28 bg-transparent min-h-screen">
+<div class="relative w-full overflow-hidden px-gutter lg:px-margin py-space-lg max-w-7xl mx-auto pb-36">
+  <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-primary/10 rounded-full blur-[140px]"></div>
+  <div class="pointer-events-none absolute top-[500px] -right-40 w-[500px] h-[350px] bg-secondary-container/20 rounded-full blur-[140px]"></div>
+
+  <!-- العنوان -->
+  <div class="flex flex-col gap-space-sm mb-space-lg relative z-10">
+    <div class="flex items-center gap-space-xs font-telemetry-sm text-telemetry-sm text-primary font-bold">
+      <span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="tracking-widest uppercase">Mission Builder</span>
+    </div>
+    <h1 class="font-display-hero text-3xl md:text-5xl font-bold tracking-tight text-on-surface">
+      Pick a place on the <span class="text-primary italic">Moon</span> or <span class="text-secondary italic">Mars</span>
+    </h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+      We rank locations on Earth by how closely they match your target's profile, using NASA Earth observation data: terrain slope, temperature, rainfall and vegetation.
+    </p>
+  </div>
+
+  <!-- تابات الخطوات -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm mb-space-xl relative z-10">
+    <div class="flex flex-col gap-1.5 p-space-md rounded-xl bg-surface-container-high/90 border border-outline-variant/60 shadow-md border-l-4 border-l-primary">
+      <div class="flex items-center justify-between font-telemetry-sm text-telemetry-sm"><span class="text-primary font-bold tracking-wider">STEP 01/02</span><span class="text-on-surface-variant text-[11px] uppercase tracking-wider">TARGET REGION</span></div>
+      <span class="font-headline-sm text-lg font-bold text-on-surface truncate" id="step-preview-target">--</span>
+    </div>
+    <div class="flex flex-col gap-1.5 p-space-md rounded-xl bg-surface-container/90 border border-outline-variant/60 shadow-md border-l-4 border-l-primary/50">
+      <div class="flex items-center justify-between font-telemetry-sm text-telemetry-sm"><span class="text-primary/80 font-bold tracking-wider">STEP 02/02</span><span class="text-on-surface-variant text-[11px] uppercase tracking-wider">CRITERIA WEIGHTS</span></div>
+      <span class="font-headline-sm text-lg font-bold text-on-surface truncate">4 criteria active</span>
+    </div>
+  </div>
+
+  <!-- الخطوة 1: اختيار الهدف -->
+  <section class="flex flex-col gap-space-md mb-space-xl relative z-10" id="section-step-1">
+    <div class="flex items-center justify-between border-b border-surface-container-highest pb-space-sm">
+      <div class="flex items-center gap-space-sm">
+        <span class="px-2.5 py-0.5 rounded-md bg-primary text-on-primary font-telemetry-sm text-telemetry-sm font-bold shadow-[0_0_12px_rgba(6,182,212,0.35)]">01</span>
+        <h2 class="font-headline-md text-xl md:text-2xl font-bold text-on-surface tracking-tight">Search a lunar or Martian region</h2>
+      </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-space-sm">
+      <div class="flex-1 flex items-center gap-space-sm bg-surface-container px-space-md py-space-sm rounded-xl border border-outline-variant/80 shadow-md focus-within:border-primary transition-colors">
+        <span class="material-symbols-outlined text-primary">search</span>
+        <input id="search-input" type="text" placeholder="Search: Shackleton, Jezero, Apollo 11, lava tube, dunes, canyon..."
+               class="w-full bg-transparent outline-none text-on-surface placeholder:text-on-surface-variant/60 font-body-md text-body-md" />
+      </div>
+      <div class="flex gap-space-xs">
+        <button type="button" class="body-chip px-space-md py-space-sm rounded-xl font-label-caps text-[12px] font-bold uppercase transition-all" data-body="All">All</button>
+        <button type="button" class="body-chip px-space-md py-space-sm rounded-xl font-label-caps text-[12px] font-bold uppercase transition-all" data-body="Moon">Moon</button>
+        <button type="button" class="body-chip px-space-md py-space-sm rounded-xl font-label-caps text-[12px] font-bold uppercase transition-all" data-body="Mars">Mars</button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-3 flex-wrap font-telemetry-sm text-xs text-on-surface-variant">
+      <span id="region-count">--</span>
+      <button id="btn-guesses" type="button" class="px-3 py-1.5 rounded-lg border border-secondary/40 text-secondary hover:bg-secondary-container/20 transition-colors font-semibold"></button>
+    </div>
+
+    <div id="target-msg" class="items-start gap-space-sm p-space-md rounded-xl bg-surface-container-high text-on-surface-variant font-body-md text-body-md border-l-4 border-secondary shadow-md" style="display:none"></div>
+
+    <!-- نوت: الكروت بتنبني من الـ JS من بيانات scores_data.js -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-md" id="target-cards-container"></div>
+  </section>
+
+  <!-- الخطوة 2: المعايير -->
+  <section class="flex flex-col gap-space-md relative z-10" id="section-step-2">
+    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-surface-container-highest pb-space-sm gap-space-xs">
+      <div class="flex items-center gap-space-sm">
+        <span class="px-2.5 py-0.5 rounded-md bg-primary text-on-primary font-telemetry-sm text-telemetry-sm font-bold shadow-[0_0_12px_rgba(6,182,212,0.35)]">02</span>
+        <h2 class="font-headline-md text-xl md:text-2xl font-bold text-on-surface tracking-tight">Tune the criteria</h2>
+      </div>
+      <button class="font-telemetry-sm text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant" id="btn-reset" type="button">
+        <span class="material-symbols-outlined text-[16px]">refresh</span><span>RESTORE TARGET PRESET</span>
+      </button>
+    </div>
+    <p class="font-body-md text-body-md text-on-surface-variant max-w-4xl">
+      Each criterion has a <strong class="text-primary font-semibold">weight</strong> (how much it matters) and a <strong class="text-secondary font-semibold">direction</strong> (which end counts as a better match). Results update instantly.
+    </p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+      <div class="lg:col-span-8 flex flex-col gap-space-md bg-surface-container p-space-md md:p-space-lg rounded-2xl border border-outline-variant/50 shadow-xl" id="weights-list"></div>
+
+      <div class="lg:col-span-4 flex flex-col gap-space-md">
+        <div class="bg-surface-container-high/90 p-space-md rounded-2xl border border-outline-variant/60 shadow-xl flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between"><span class="font-telemetry-sm text-xs text-primary font-bold tracking-wider">WEIGHT RADAR</span><span class="font-telemetry-sm text-[10px] text-outline">4 CRITERIA</span></div>
+          <div class="w-full flex items-center justify-center py-2 bg-surface-container-lowest/80 rounded-xl border border-outline-variant/40">
+            <svg class="w-56 h-56 text-primary" fill="none" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="80" stroke="#869397" stroke-opacity="0.2" stroke-dasharray="3 3"></circle>
+              <circle cx="100" cy="100" r="55" stroke="#869397" stroke-opacity="0.2"></circle>
+              <circle cx="100" cy="100" r="30" stroke="#869397" stroke-opacity="0.25"></circle>
+              <line stroke="#869397" stroke-opacity="0.2" x1="100" x2="100" y1="20" y2="180"></line>
+              <line stroke="#869397" stroke-opacity="0.2" x1="20" x2="180" y1="100" y2="100"></line>
+              <polygon id="radar-polygon" class="transition-all duration-300" fill="#06b6d4" fill-opacity="0.25" stroke="#4cd7f6" stroke-width="2.5" points="100,100 100,100 100,100 100,100"></polygon>
+              <circle cx="100" cy="100" fill="#4cd7f6" r="3"></circle>
+              <text fill="#bcc9cd" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="middle" x="100" y="14">SLOPE</text>
+              <text fill="#bcc9cd" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="start" x="162" y="96">TEMP</text>
+              <text fill="#bcc9cd" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="middle" x="100" y="196">RAIN</text>
+              <text fill="#bcc9cd" font-family="JetBrains Mono" font-size="8.5" font-weight="600" text-anchor="end" x="38" y="96">VEG</text>
+            </svg>
+          </div>
+          <div class="bg-surface-container-lowest/90 border border-outline-variant/40 p-space-sm rounded-xl font-telemetry-sm text-xs flex flex-col gap-1.5">
+            <div class="flex justify-between text-on-surface-variant"><span>EARTH CANDIDATES:</span><span class="text-primary font-bold" id="metric-count">--</span></div>
+            <div class="flex justify-between text-on-surface-variant gap-2"><span>BEST MATCH:</span><span class="text-primary font-bold text-right" id="metric-top">--</span></div>
+          </div>
+        </div>
+        <div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant/50 shadow-md flex items-start gap-space-sm">
+          <span class="material-symbols-outlined text-secondary text-[22px] flex-shrink-0 mt-0.5">info</span>
+          <div class="flex flex-col gap-1 font-body-sm text-xs text-on-surface-variant">
+            <span class="font-label-caps text-xs font-bold text-on-surface uppercase tracking-wider">How to read this</span>
+            <p>Values are percentile ranks among the candidates, not absolute numbers. No place on Earth is as cold as the Moon's poles, so "colder" means the coldest places available.</p>
+            <p>The weights are our own assumptions, not published values. Minerals and resources are not scored yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- النتايج الحية -->
+  <section class="flex flex-col gap-space-md mt-space-xl relative scroll-mt-28 z-10" id="live-results">
+    <div class="flex flex-col gap-space-xs border-b border-surface-container-highest pb-space-sm">
+      <div class="flex items-end justify-between gap-3 flex-wrap">
+        <div class="flex flex-col gap-space-xs">
+          <div class="font-telemetry-sm text-xs text-secondary uppercase tracking-widest font-bold">LIVE RESULTS</div>
+          <h2 class="font-headline-lg text-2xl md:text-3xl font-bold text-on-surface tracking-tight" id="results-title">Top Earth twins</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="f-kind" class="bg-surface-container-high text-on-surface font-telemetry-sm text-xs py-1.5 px-2 rounded-lg border border-outline-variant/40 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+            <option value="all">All places</option><option value="known">Named sites only</option><option value="grid">Pilot grid cells only</option>
+          </select>
+          <select id="f-n" class="bg-surface-container-high text-on-surface font-telemetry-sm text-xs py-1.5 px-2 rounded-lg border border-outline-variant/40 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+            <option value="10">Show top 10</option><option value="20" selected>Show top 20</option><option value="30">Show top 30</option><option value="50">Show top 50</option>
+          </select>
+        </div>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant" id="scope-line">--</p>
+    </div>
+    <div id="guess-banner" class="items-start gap-space-sm p-space-md rounded-xl bg-secondary-container/20 border border-secondary/40 text-secondary font-body-sm text-xs" style="display:none">
+      <span class="material-symbols-outlined text-[20px] flex-shrink-0">warning</span>
+      <span>This region is an <strong>undocumented guess</strong>. Its profile is our own description, not a published result, and it is not part of Validation.</span>
+    </div>
+    <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-md"></div>
+  </section>
+</div>
+
+<!-- الشريط الثابت تحت -->
+<div class="sticky bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_-4px_24px_rgba(0,0,0,0.7)] border-t border-surface-container-highest">
+  <div class="max-w-7xl mx-auto px-gutter lg:px-margin py-3.5 flex flex-col md:flex-row items-center justify-between gap-space-md">
+    <div class="flex items-center gap-space-md flex-wrap">
+      <div class="flex flex-col">
+        <span class="font-telemetry-sm text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">SELECTED REGION</span>
+        <span class="font-headline-sm text-base font-bold text-on-surface" id="dock-target">--</span>
+      </div>
+      <span class="hidden lg:inline text-outline">|</span>
+      <div class="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-primary font-telemetry-sm text-xs border border-primary/20">
+        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-semibold">4 CRITERIA // PERCENTILE WEIGHTED</span>
+      </div>
+    </div>
+    <a href="#live-results" class="font-label-caps text-xs px-6 py-3 uppercase bg-primary-container text-on-primary font-bold rounded-xl tracking-wider shadow-[0_0_24px_rgba(6,182,212,0.4)] hover:bg-primary transition-all flex items-center gap-2">
+      <span>Find Earth Twins</span><span class="material-symbols-outlined text-[18px]">explore</span>
+    </a>
+  </div>
+</div>
+</main>
+
+<footer class="w-full bg-surface-container-lowest border-t border-surface-container-highest">
+  <div class="max-w-7xl mx-auto px-gutter lg:px-margin py-6 flex flex-col md:flex-row items-center justify-between gap-space-sm font-telemetry-sm text-xs">
+    <span class="text-on-surface-variant">DATASETS: NASADEM // MODIS // GPM IMERG // GMTED2010 (USGS, POLAR GAPS)</span>
+    <span class="text-primary font-medium">NASA Space Apps Challenge 2026 // TwinWorld</span>
+  </div>
+</footer>
+
+<script src="scores_data.js"></script>
+<script src="twinworld.js"></script>
+<script src="site_images.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var IMGS = window.TWIMG || { forTarget: function () { return null; }, forSite: function () { return null; } };
+
+  var DIMS = [
+    { k: 'topography', title: 'Terrain slope',    src: 'NASADEM',    lo: 'Flatter', hi: 'Steeper', short: 'SLOPE' },
+    { k: 'thermal',    title: 'Temperature',      src: 'MODIS LST',  lo: 'Colder',  hi: 'Hotter',  short: 'TEMP'  },
+    { k: 'dryness',    title: 'Rainfall',         src: 'GPM IMERG',  lo: 'Drier',   hi: 'Wetter',  short: 'RAIN'  },
+    { k: 'vegetation', title: 'Vegetation cover', src: 'MODIS NDVI', lo: 'Barer',   hi: 'Greener', short: 'VEG'   }
+  ];
+
+  // نوت: معلومات البطاقات للأهداف الموثّقة (للتعديل: غيّري النص هون)
+  var FACTS = {
+    shackleton: { coords: '89.9°S (Lunar South Pole)', label: 'MOON // SOUTH POLE',
+      lines: ['21 km wide, ~4.1 km deep (LOLA)', 'Inner walls ~30° (KAGUYA)', 'Floor ~90 K (estimate)'],
+      extra: 'south pole ice permanently shadowed psr polar artemis' },
+    jezero: { coords: '18.38°N, 77.58°E', label: 'MARS // ISIDIS PLANITIA',
+      lines: ['~45 km impact crater', 'Ancient river delta, clay-rich', 'Perseverance landing site'],
+      extra: 'delta lake river clay perseverance carbonate' },
+    gale: { coords: '~5.4°S, ~137.8°E', label: 'MARS // AEOLIS PALUS',
+      lines: ['Layered Mount Sharp', 'Curiosity rover landing site'],
+      extra: 'mount sharp curiosity layered sulfate' },
+    tranquillitatis: { coords: '~0.67°N, ~23.47°E', label: 'MOON // MARE',
+      lines: ['Flat basaltic lunar plain', 'Apollo 11 landing region'],
+      extra: 'apollo 11 mare basalt plain sea of tranquility landing' },
+    meridiani: { coords: '~2°S, ~354.5°E', label: 'MARS // TERRA MERIDIANI',
+      lines: ['Flat plains with hematite and sulfate-rich terrain', 'Opportunity rover landing site'],
+      extra: 'opportunity hematite sulfate plains terra meridiani' }
+  };
+
+  var data = null, pool = [], regions = [], byId = {};
+  var bodyFilter = 'All', showGuesses = false, kindFilter = 'all', topN = 20;
+  var state = { id: 'shackleton', kind: 'documented', name: '', body: '', modified: false, weights: {}, dirs: {} };
+
+  function fmtCoord(lat, lon) {
+    return Math.abs(lat).toFixed(2) + '°' + (lat >= 0 ? 'N' : 'S') + ', ' + Math.abs(lon).toFixed(2) + '°' + (lon >= 0 ? 'E' : 'W');
+  }
+  function pretty(r) { return r.kind === 'grid' ? 'Grid cell ' + fmtCoord(r.lat, r.lon) : r.site; }
+
+  // صفوف المعايير (سلايدر + زرين اتجاه)
+  $('weights-list').innerHTML = DIMS.map(function (d) {
+    return '<div class="flex flex-col gap-2.5 bg-surface-container-low border border-outline-variant/40 p-space-md rounded-xl">' +
+      '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+        '<div class="flex items-center gap-2.5"><span class="font-headline-sm text-base font-bold text-on-surface">' + d.title + '</span>' +
+        '<span class="font-telemetry-sm text-xs text-on-surface-variant font-semibold">[' + d.src + ']</span></div>' +
+        '<div class="flex items-center gap-space-sm">' +
+          '<div class="flex rounded-lg overflow-hidden border border-outline-variant font-telemetry-sm text-xs bg-surface-container-lowest">' +
+            '<button type="button" class="dir-btn px-3 py-1.5 transition-colors" data-dim="' + d.k + '" data-dir="-1">' + d.lo + '</button>' +
+            '<button type="button" class="dir-btn px-3 py-1.5 transition-colors" data-dim="' + d.k + '" data-dir="1">' + d.hi + '</button>' +
+          '</div>' +
+          '<div class="font-telemetry-lg text-base text-primary font-bold w-12 text-right" id="val-' + d.k + '">0</div>' +
+        '</div></div>' +
+      '<input type="range" min="0" max="100" value="0" id="slider-' + d.k + '" class="w-full h-2 rounded-lg bg-surface-container-highest appearance-none cursor-pointer accent-primary-container focus:outline-none" />' +
+    '</div>';
+  }).join('');
+
+  // ---------- بناء المناطق من البيانات ----------
+  function buildRegions(d) {
+    var out = [];
+    Object.keys(d.targets).forEach(function (id) {
+      var t = d.targets[id], f = FACTS[id] || {};
+      out.push({ id: id, type: 'documented', name: t.name, body: t.body, coords: f.coords || '', label: f.label || '',
+        lines: f.lines || [], ranked: true, pairs: ((d.validation && d.validation[id]) || []).length,
+        keywords: [id, t.name, t.body, (f.lines || []).join(' '), f.label || '', f.extra || ''].join(' ').toLowerCase() });
+    });
+    Object.keys(d.hypotheses || {}).forEach(function (id) {
+      var h = d.hypotheses[id];
+      out.push({ id: id, type: 'guess', name: h.name, body: h.body, ranked: !!h.scored, basis: h.basis, expected: h.expected || [],
+        keywords: [id, h.name, h.body, h.basis, (h.expected || []).map(function (e) { return e.site; }).join(' ')].join(' ').toLowerCase() });
+    });
+    return out;
+  }
+
+  function cardHtml(rg) {
+    var img = IMGS.forTarget(rg.id);
+    var bg = img ? ' style="background-image:url(\'' + encodeURI(img) + '\')"' : '';
+    var mars = rg.body === 'Mars';
+    var badge = rg.label || (rg.body.toUpperCase() + ' // REGION');
+    var tag = rg.type === 'documented'
+      ? '<span class="px-2 py-0.5 rounded-full font-telemetry-sm text-[10px] font-bold uppercase tracking-wider bg-primary/15 text-primary border border-primary/40">Documented target</span>'
+      : '<span class="px-2 py-0.5 rounded-full font-telemetry-sm text-[10px] font-bold uppercase tracking-wider bg-secondary-container/30 text-secondary border border-secondary/40">Undocumented guess</span>';
+    var body;
+    if (rg.type === 'documented') {
+      body = '<div class="font-telemetry-sm text-xs font-semibold ' + (mars ? 'text-secondary' : 'text-primary') + ' mb-space-sm">' + esc(rg.coords) + '</div>' +
+        '<div class="flex flex-col gap-1 mt-auto bg-surface-container-low border border-outline-variant/30 p-2.5 rounded-xl font-telemetry-sm text-[11px] text-on-surface-variant">' +
+        rg.lines.map(function (l) { return '<span>• ' + esc(l) + '</span>'; }).join('') +
+        '<span class="text-primary mt-1">' + (rg.pairs ? rg.pairs + ' documented Earth pair' + (rg.pairs > 1 ? 's' : '') : 'No documented Earth pair yet') + '</span></div>';
+    } else {
+      body = '<p class="font-body-sm text-xs text-on-surface-variant line-clamp-3 mb-space-sm">' + esc(rg.basis) + '</p>' +
+        '<div class="mt-auto font-telemetry-sm text-[11px] ' + (rg.ranked ? 'text-primary' : 'text-outline') + '">' +
+        (rg.ranked ? 'Ranked by the model' : 'Not ranked: model cannot describe it') + '</div>';
+    }
+    return '<div class="target-card relative flex flex-col rounded-2xl bg-surface-container border ' + (rg.type === 'guess' ? 'border-dashed border-secondary/40' : 'border-outline-variant/50') +
+      ' p-space-md transition-all duration-200 cursor-pointer group shadow-lg hover:shadow-xl hover:border-primary/50" data-id="' + esc(rg.id) + '">' +
+      '<div class="selection-pill absolute top-3 right-3 z-20 items-center gap-1 bg-primary text-on-primary px-2.5 py-1 rounded-full font-telemetry-sm text-[11px] font-bold" style="display:none"><span class="material-symbols-outlined text-[14px]">check_circle</span><span>ACTIVE</span></div>' +
+      '<div class="card-media relative w-full h-28 rounded-xl mb-space-sm bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-lowest border border-outline-variant/40 overflow-hidden"' + bg + '>' +
+        '<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-surface-container-lowest/85 ' + (mars ? 'text-secondary border-secondary/20' : 'text-primary border-primary/20') + ' font-telemetry-sm text-[11px] font-semibold border">' + esc(badge) + '</div></div>' +
+      '<div class="mb-1">' + tag + '</div>' +
+      '<h3 class="font-headline-sm text-lg font-bold text-on-surface group-hover:text-primary transition-colors">' + esc(rg.name) + '</h3>' + body + '</div>';
+  }
+
+  var CUSTOM_CARD =
+    '<div class="target-card relative flex flex-col rounded-2xl bg-surface-container border border-outline-variant/50 p-space-md transition-all duration-200 cursor-pointer group shadow-lg hover:shadow-xl hover:border-primary/50" data-id="custom">' +
+      '<div class="selection-pill absolute top-3 right-3 z-20 items-center gap-1 bg-primary text-on-primary px-2.5 py-1 rounded-full font-telemetry-sm text-[11px] font-bold" style="display:none"><span class="material-symbols-outlined text-[14px]">check_circle</span><span>ACTIVE</span></div>' +
+      '<div class="card-media relative w-full h-28 rounded-xl mb-space-sm bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-lowest border border-outline-variant/40 overflow-hidden">' +
+        '<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-surface-container-lowest/85 text-primary font-telemetry-sm text-[11px] font-semibold border border-primary/20">CUSTOM // YOUR PROFILE</div></div>' +
+      '<h3 class="font-headline-sm text-lg font-bold text-on-surface group-hover:text-primary transition-colors">Custom target</h3>' +
+      '<div class="font-telemetry-sm text-xs font-semibold text-primary mb-space-sm">ANY MOON OR MARS SITE</div>' +
+      '<div class="mt-auto bg-surface-container-low border border-outline-variant/30 p-2.5 rounded-xl font-telemetry-sm text-[11px] text-on-surface-variant">Describe any place yourself: steeper or flatter, colder or hotter, drier or wetter, barer or greener.</div></div>';
+
+  function renderCardGrid() {
+    var docs = regions.filter(function (r) { return r.type === 'documented'; });
+    var guesses = regions.filter(function (r) { return r.type === 'guess'; });
+    $('target-cards-container').innerHTML = docs.map(cardHtml).join('') + CUSTOM_CARD + guesses.map(cardHtml).join('');
+  }
+
+  // ---------- رسم وتلوين ----------
+  function paintDirs() {
+    document.querySelectorAll('.dir-btn').forEach(function (b) {
+      var on = state.dirs[b.dataset.dim] === parseInt(b.dataset.dir, 10);
+      b.className = 'dir-btn px-3 py-1.5 transition-colors ' + (on ? 'bg-primary text-on-primary font-bold' : 'text-on-surface-variant hover:bg-surface-container-high');
+    });
+  }
+  function paintChips() {
+    document.querySelectorAll('.body-chip').forEach(function (b) {
+      var on = b.dataset.body === bodyFilter;
+      b.className = 'body-chip px-space-md py-space-sm rounded-xl font-label-caps text-[12px] uppercase transition-all ' +
+        (on ? 'bg-primary text-on-primary font-bold shadow-[0_0_12px_rgba(6,182,212,0.35)]' : 'bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high');
+    });
+  }
+  function paintCards() {
+    document.querySelectorAll('.target-card').forEach(function (c) {
+      var on = c.dataset.id === state.id;
+      c.classList.toggle('ring-2', on); c.classList.toggle('ring-primary', on);
+      var pill = c.querySelector('.selection-pill'); if (pill) pill.style.display = on ? 'flex' : 'none';
+    });
+  }
+  function updateRadar() {
+    var v = function (k) { return (state.weights[k] || 0) / 100; };
+    $('radar-polygon').setAttribute('points', [
+      '100,' + (100 - 80 * v('topography')).toFixed(1), (100 + 80 * v('thermal')).toFixed(1) + ',100',
+      '100,' + (100 + 80 * v('dryness')).toFixed(1), (100 - 80 * v('vegetation')).toFixed(1) + ',100'].join(' '));
+  }
+
+  function scorePool() {
+    var total = 0;
+    DIMS.forEach(function (d) { total += state.weights[d.k]; });
+    if (!total) return null;
+    var out = pool.map(function (r) {
+      var s = 0, fit = {};
+      DIMS.forEach(function (d) {
+        var f = state.dirs[d.k] > 0 ? r[d.k] : 1 - r[d.k];
+        fit[d.k] = f; s += state.weights[d.k] * f;
+      });
+      return { r: r, score: s / total, fit: fit };
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
+
+  function renderResults() {
+    var label = state.name + (state.kind === 'guess' ? ' (undocumented guess)' : '') + (state.modified ? ' (customized)' : '');
+    var scored = scorePool();
+    if (!scored) {
+      $('results-title').textContent = 'Top Earth twins for ' + label;
+      $('results-grid').innerHTML = '<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant text-on-surface-variant">Set at least one weight above zero.</div>';
+      $('metric-top').textContent = '--'; return;
+    }
+    var overall = {};
+    scored.forEach(function (o, i) { overall[o.r.site] = i + 1; });
+    var view = scored.filter(function (o) { return kindFilter === 'all' || o.r.kind === kindFilter; }).slice(0, topN);
+    $('results-title').textContent = 'Top ' + view.length + ' Earth twins for ' + label;
+    $('metric-top').textContent = pretty(scored[0].r) + ' (' + scored[0].score.toFixed(2) + ')';
+    if (!view.length) { $('results-grid').innerHTML = '<div class="p-space-md rounded-2xl bg-surface-container border border-outline-variant text-on-surface-variant">No places match this filter.</div>'; return; }
+
+    $('results-grid').innerHTML = view.map(function (o, i) {
+      var bars = DIMS.map(function (d) {
+        return '<div class="flex items-center gap-2 font-telemetry-sm text-xs"><span class="w-14 text-outline font-semibold">' + d.short + '</span>' +
+          '<div class="flex-1 h-2 rounded-full bg-surface-container-lowest overflow-hidden"><div class="h-full rounded-full bg-primary shadow-[0_0_6px_rgba(76,215,246,0.5)]" style="width:' + Math.round(o.fit[d.k] * 100) + '%"></div></div>' +
+          '<span class="w-10 text-right text-primary font-bold">' + o.fit[d.k].toFixed(2) + '</span></div>';
+      }).join('');
+      var src = IMGS.forSite(o.r);
+      var bg = src ? ' style="background-image:url(\'' + encodeURI(src) + '\')"' : '';
+      var tag = o.r.kind === 'known' ? 'NAMED SITE' : 'PILOT GRID CELL (NO PHOTO)';
+      return '<div class="rounded-2xl bg-surface-container border border-outline-variant/60 p-space-md flex flex-col gap-space-sm shadow-lg hover:shadow-xl hover:border-primary/40 transition-all">' +
+        '<div class="card-media relative w-full h-36 rounded-xl bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-lowest border border-outline-variant/40 overflow-hidden"' + bg + '>' +
+          '<div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-surface-container-lowest/85 border border-primary/30 font-telemetry-sm text-xs text-primary font-bold">RANK #' + (i + 1) + '</div>' +
+          '<div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-on-primary/90 border border-primary/40 text-primary px-2.5 py-1 rounded-md"><span class="font-headline-sm font-extrabold text-sm">' + o.score.toFixed(2) + '</span><span class="font-telemetry-sm text-[9px] uppercase tracking-wider text-primary/80">INDEX</span></div>' +
+          '<div class="absolute bottom-3 left-3 px-2 py-0.5 rounded bg-surface-container-lowest/80 border border-outline-variant/40 font-telemetry-sm text-[9px] text-on-surface-variant uppercase">' + tag + '</div>' +
+        '</div>' +
+        '<div><h3 class="font-headline-sm text-lg font-bold text-on-surface">' + esc(pretty(o.r)) + '</h3>' +
+        '<div class="font-telemetry-sm text-xs text-outline mt-0.5">' + fmtCoord(o.r.lat, o.r.lon) + ' • overall #' + overall[o.r.site] + ' of ' + scored.length + '</div></div>' +
+        '<div class="flex flex-col gap-1.5 pt-2 border-t border-outline-variant/30">' + bars + '</div></div>';
+    }).join('');
+  }
+
+  function refresh() {
+    DIMS.forEach(function (d) { $('slider-' + d.k).value = state.weights[d.k]; $('val-' + d.k).textContent = state.weights[d.k]; });
+    var label = state.name + (state.body && state.body !== 'Any' ? ' [' + state.body + ']' : '');
+    $('dock-target').textContent = label; $('step-preview-target').textContent = label;
+    $('guess-banner').style.display = state.kind === 'guess' ? 'flex' : 'none';
+    paintDirs(); paintCards(); updateRadar(); renderResults();
+  }
+
+  function showMsg(html) {
+    var m = $('target-msg');
+    if (!html) { m.style.display = 'none'; return; }
+    m.innerHTML = '<span class="material-symbols-outlined text-secondary text-[22px] flex-shrink-0 mt-0.5">info</span><div>' + html + '</div>';
+    m.style.display = 'flex';
+  }
+  function bindCustomLink() { var g = $('go-custom'); if (g) g.onclick = function (e) { e.preventDefault(); selectRegion('custom'); }; }
+
+  function selectRegion(id) {
+    if (id === 'custom') {
+      state.name = 'Custom target'; state.body = 'Any'; state.kind = 'custom';
+      DIMS.forEach(function (d) { state.weights[d.k] = 25; if (!state.dirs[d.k]) state.dirs[d.k] = -1; });
+    } else {
+      var rg = byId[id]; if (!rg) return;
+      var t = rg.type === 'documented' ? data.targets[id] : data.hypotheses[id];
+      if (rg.type === 'guess' && !rg.ranked) {
+        showMsg('<strong>' + esc(rg.name) + '</strong> is an undocumented guess that our four measurements cannot describe, so it is not ranked. ' + esc(rg.basis) +
+          ' Our guess for matching Earth sites: ' + rg.expected.map(function (e) { return esc(e.site); }).join(', ') + '. These are not validated. ' +
+          'You can still explore with <a href="#" id="go-custom" class="text-primary font-bold underline">Custom target</a>.');
+        bindCustomLink(); return;
+      }
+      if (!t.directions) { showMsg('This region has no directions in the data. Run <code>python 10_profiles.py</code> again and reload.'); return; }
+      state.name = t.name; state.body = t.body; state.kind = rg.type;
+      DIMS.forEach(function (d) {
+        state.weights[d.k] = Math.round((t.weights[d.k] || 0) * 100);
+        state.dirs[d.k] = (t.directions && t.directions[d.k]) || -1;
+      });
+    }
+    state.id = id; state.modified = false; showMsg(''); refresh();
+  }
+
+  function paintToggle() {
+    var n = regions.filter(function (r) { return r.type === 'guess'; }).length;
+    $('btn-guesses').textContent = showGuesses ? 'Hide undocumented guesses (' + n + ')' : 'Show undocumented guesses (' + n + ')';
+  }
+  function applyFilter() {
+    var q = $('search-input').value.trim().toLowerCase(), shown = 0, docs = 0, guesses = 0;
+    document.querySelectorAll('.target-card').forEach(function (c) {
+      var rg = byId[c.dataset.id], isCustom = c.dataset.id === 'custom';
+      var okBody = isCustom || bodyFilter === 'All' || rg.body === bodyFilter;
+      var okText = isCustom || !q || rg.keywords.indexOf(q) !== -1;
+      var okGuess = isCustom || rg.type !== 'guess' || showGuesses || q;
+      var show = !!(okBody && okText && okGuess);
+      c.style.display = show ? '' : 'none';
+      if (show && !isCustom) { shown++; if (rg.type === 'documented') docs++; else guesses++; }
+    });
+    $('region-count').textContent = docs + ' documented target' + (docs === 1 ? '' : 's') + ' · ' + guesses + ' undocumented guess' + (guesses === 1 ? '' : 'es') + ' shown';
+    if (q && shown === 0) {
+      showMsg('No region found for "<strong>' + esc(q) + '</strong>". Pick <a href="#" id="go-custom" class="text-primary font-bold underline">Custom target</a> and describe the place yourself.');
+      bindCustomLink();
+    } else if (!q) { showMsg(''); }
+    paintToggle();
+  }
+
+  if (typeof TW === 'undefined') {
+    $('results-grid').innerHTML = '<div class="p-space-md rounded-2xl bg-surface-container border border-secondary/30 text-secondary">twinworld.js not found in the site folder.</div>'; return;
+  }
+
+  TW.load().then(function (d) {
+    data = d; pool = d.pool || [];
+    if (!pool.length || !d.targets) {
+      $('results-grid').innerHTML = '<div class="p-space-md rounded-2xl bg-surface-container border border-secondary/30 text-secondary">No data found. Run <code>python 10_profiles.py</code> and reload.</div>'; return;
+    }
+    regions = buildRegions(d);
+    regions.forEach(function (r) { byId[r.id] = r; });
+    renderCardGrid();
+
+    var grid = pool.filter(function (r) { return r.kind === 'grid'; }).length;
+    $('metric-count').textContent = pool.length;
+    $('scope-line').textContent = 'Pilot scope: Arabian Peninsula and Levant (1° grid, ' + grid + ' cells) plus ' + (pool.length - grid) +
+      ' named sites worldwide. Scores are a 0 to 1 index, not a percentage match. Bars show how well each criterion fits (1 = best fit).';
+
+    $('target-cards-container').addEventListener('click', function (e) {
+      var c = e.target.closest('.target-card'); if (c) selectRegion(c.dataset.id);
+    });
+    document.querySelectorAll('.dir-btn').forEach(function (b) {
+      b.addEventListener('click', function () { state.dirs[b.dataset.dim] = parseInt(b.dataset.dir, 10); state.modified = true; refresh(); });
+    });
+    DIMS.forEach(function (dm) {
+      $('slider-' + dm.k).addEventListener('input', function (e) {
+        state.weights[dm.k] = parseInt(e.target.value, 10); state.modified = true;
+        $('val-' + dm.k).textContent = e.target.value; updateRadar(); renderResults();
+      });
+    });
+    $('btn-reset').addEventListener('click', function () { selectRegion(state.id); });
+    $('search-input').addEventListener('input', applyFilter);
+    $('btn-guesses').addEventListener('click', function () { showGuesses = !showGuesses; applyFilter(); });
+    document.querySelectorAll('.body-chip').forEach(function (b) {
+      b.addEventListener('click', function () { bodyFilter = b.dataset.body; paintChips(); applyFilter(); });
+    });
+    $('f-n').addEventListener('change', function (e) { topN = parseInt(e.target.value, 10); renderResults(); });
+    $('f-kind').addEventListener('change', function (e) { kindFilter = e.target.value; renderResults(); });
+
+    paintChips(); applyFilter(); selectRegion('shackleton');
+  }).catch(function () {
+    $('results-grid').innerHTML = '<div class="p-space-md rounded-2xl bg-surface-container border border-secondary/30 text-secondary">Could not read scores_data.js. Run <code>python 10_profiles.py</code> and reload.</div>';
+  });
+})();
+</script>
+</body>
+</html>
